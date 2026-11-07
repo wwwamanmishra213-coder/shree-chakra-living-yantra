@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>श्री यन्त्रम् • Living Cosmic Sri Yantra</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+<script src="gif.js"></script>
+
+<style>
+:root {
+  --bg-deep: #06020c;
+  --gold-primary: #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.45);
+  --cyan-primary: #38bdf8;
+  --cyan-glow: rgba(56, 189, 248, 0.4);
+  --crimson-primary: #f43f5e;
+  --font-display: 'Cinzel', serif;
+  --font-devanagari: 'Yatra One', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 40%, #150628 0%, var(--bg-deep) 85%);
+  color: #ffe5a3;
+  font-family: var(--font-display);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px 14px 40px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#space-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.header-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: var(--font-devanagari);
+  font-size: 2.2rem;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #ffffff 10%, #ffd700 60%, #ff5722 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.sub-title {
+  color: var(--cyan-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+/* Yantra Stage: 9:16 Portrait Canvas */
+.stage-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 900px;
+}
+
+#preview-frame {
+  width: min(440px, 92vw);
+  aspect-ratio: 9 / 16;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.3), 0 0 100px rgba(56, 189, 248, 0.2), inset 0 0 25px rgba(0, 0, 0, 0.9);
+  background: #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+#preview-frame:hover {
+  box-shadow: 0 0 70px rgba(255, 215, 0, 0.5), 0 0 130px rgba(56, 189, 248, 0.3);
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Fullscreen Mode */
+:fullscreen #preview-frame,
+:-webkit-full-screen #preview-frame {
+  width: auto;
+  height: 100vh;
+  aspect-ratio: 9 / 16;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+:fullscreen body,
+:-webkit-full-screen body {
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+
+:fullscreen .header-container,
+:-webkit-full-screen .header-container,
+:fullscreen .controls-container,
+:-webkit-full-screen .controls-container,
+:fullscreen .settings-panel,
+:-webkit-full-screen .settings-panel,
+:fullscreen .status-box,
+:-webkit-full-screen .status-box {
+  display: none !important;
+}
+
+.fs-hud {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  gap: 10px;
+}
+
+:fullscreen .fs-hud,
+:-webkit-full-screen .fs-hud {
+  display: flex;
+}
+
+/* Interactive Action Buttons */
+.controls-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+button {
+  padding: 12px 20px;
+  border: 1px solid var(--gold-primary);
+  background: linear-gradient(135deg, rgba(25, 13, 44, 0.95), rgba(42, 20, 75, 0.9));
+  color: #ffe5a3;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button:hover {
+  background: var(--gold-primary);
+  color: #05030a;
+  box-shadow: 0 0 22px var(--gold-primary);
+  transform: translateY(-2px);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+button.primary:hover {
+  background: #ffd700;
+  color: #05030a;
+  box-shadow: 0 0 35px #ffd700;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Status & Progress Bar */
+.status-box {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan-primary);
+  min-height: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 10;
+}
+
+.progress-track {
+  width: 280px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan-primary), var(--gold-primary));
+  transition: width 0.1s linear;
+}
+
+/* Realtime Sliders Panel */
+.settings-panel {
+  position: relative;
+  z-index: 10;
+  background: rgba(18, 10, 32, 0.8);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  width: min(440px, 92vw);
+  backdrop-filter: blur(14px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.control-value {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--gold-primary);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="space-canvas"></canvas>
+
+<div class="header-container">
+  <h1>श्री यन्त्रम्</h1>
+  <p class="sub-title">LIVING COSMIC CHAKRA • SACRED MOTION & GIF STUDIO</p>
+</div>
+
+<div class="stage-wrapper">
+  <!-- Mode Switcher Tabs -->
+  <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+    <button id="tab-gif" class="primary" style="padding: 8px 16px; font-size: 0.75rem;" onclick="setMode('gif')">⚡ ANIMATED GIF (READY)</button>
+    <button id="tab-webgl" style="padding: 8px 16px; font-size: 0.75rem;" onclick="setMode('webgl')">🎮 INTERACTIVE 3D SHADER</button>
+  </div>
+
+  <div id="preview-frame" title="Click or Double-Click for Fullscreen Mode">
+    <div class="fs-hud">
+      <button id="hud-exit-fs">✕ EXIT (ESC)</button>
+      <button id="hud-toggle-sound">🔊 AUDIO DRONE</button>
+    </div>
+
+    <!-- 1. Direct Looping GIF (100% reliable, zero CORS, works in every browser) -->
+    <img id="gif-display" src="sri_yantra_momentum.gif" alt="Living Sri Yantra Momentum" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;">
+
+    <!-- 2. Interactive WebGL Three.js Container -->
+    <div id="webgl-canvas-box" style="display: none; width: 100%; height: 100%;"></div>
+  </div>
+
+  <div class="controls-container">
+    <a href="sri_yantra_momentum.gif" download="sri_yantra_momentum.gif" style="text-decoration: none;">
+      <button class="primary" id="btn-download-direct">⬇ DOWNLOAD .GIF (8 MB)</button>
+    </a>
+    <button class="primary" id="export" style="display: none;">✦ EXPORT CUSTOM GIF</button>
+    <button id="pause" style="display: none;">Ⅱ PAUSE</button>
+    <button id="btn-fullscreen">⛶ FULLSCREEN (F)</button>
+    <button id="btn-audio">🔊 432 HZ DRONE</button>
+  </div>
+
+  <div class="status-box">
+    <div id="status">Awakening living geometry...</div>
+    <div class="progress-track" id="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Realtime Kinetic Controls -->
+  <div class="settings-panel">
+    <div class="control-item">
+      <div class="control-label">
+        <span>VORTEX TORQUE</span>
+        <span class="control-value" id="val-vortex">1.0x</span>
+      </div>
+      <input type="range" id="slider-vortex" min="0.2" max="3.0" step="0.1" value="1.0">
+    </div>
+
+    <div class="control-item">
+      <div class="control-label">
+        <span>BREATH CADENCE</span>
+        <span class="control-value" id="val-breath">3.6s</span>
+      </div>
+      <input type="range" id="slider-breath" min="1.5" max="6.0" step="0.1" value="3.6">
+    </div>
+
+    <div class="control-item">
+      <div class="control-label">
+        <span>WAVE MOMENTUM</span>
+        <span class="control-value" id="val-distortion">100%</span>
+      </div>
+      <input type="range" id="slider-distortion" min="0" max="250" step="5" value="100">
+    </div>
+
+    <div class="control-item">
+      <div class="control-label">
+        <span>COSMIC SPARKLES</span>
+        <span class="control-value" id="val-particles">500</span>
+      </div>
+      <input type="range" id="slider-particles" min="100" max="800" step="50" value="500">
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+
+/* ==========================================================================
+   CONFIG & INITIALIZATION (9:16 Exact Aspect Ratio)
+   ========================================================================== */
+const CONFIG = {
+  width: 576,
+  height: 1024,
+  aspect: 576 / 1024,
+  fps: 18,
+  duration: 4.0, // 4-second seamless loop for optimal GIF encoding
+  particleCount: 500,
+  vortexScale: 1.0,
+  distortionScale: 1.0
+};
+
+const TOTAL_FRAMES = Math.round(CONFIG.fps * CONFIG.duration);
+
+const preview = document.getElementById("preview-frame");
+const status = document.getElementById("status");
+const progressTrack = document.getElementById("progress-track");
+const progressFill = document.getElementById("progress-fill");
+const exportButton = document.getElementById("export");
+const pauseButton = document.getElementById("pause");
+const btnFullscreen = document.getElementById("btn-fullscreen");
+const btnAudio = document.getElementById("btn-audio");
+
+/* ==========================================================================
+   THREE.JS SETUP
+   ========================================================================== */
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+camera.position.z = 2;
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: false,
+  preserveDrawingBuffer: true
+});
+renderer.setSize(CONFIG.width, CONFIG.height);
+renderer.setPixelRatio(window.devicePixelRatio || 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const webglBox = document.getElementById("webgl-canvas-box");
+const gifDisplay = document.getElementById("gif-display");
+const tabGif = document.getElementById("tab-gif");
+const tabWebgl = document.getElementById("tab-webgl");
+const btnExport = document.getElementById("export");
+const btnPause = document.getElementById("pause");
+
+window.setMode = function(mode) {
+  if (mode === 'gif') {
+    gifDisplay.style.display = "block";
+    webglBox.style.display = "none";
+    tabGif.className = "primary";
+    tabWebgl.className = "";
+    btnExport.style.display = "none";
+    btnPause.style.display = "none";
+    status.textContent = "Displaying high-definition animated GIF.";
+  } else {
+    gifDisplay.style.display = "none";
+    webglBox.style.display = "block";
+    tabWebgl.className = "primary";
+    tabGif.className = "";
+    btnExport.style.display = "inline-flex";
+    btnPause.style.display = "inline-flex";
+    status.textContent = "Interactive 3D WebGL Shader active. Tweak live sliders below.";
+  }
+};
+
+webglBox.appendChild(renderer.domElement);
+
+/* ==========================================================================
+   LOAD SACRED IMAGE AS TEXTURE (WITH SAFE FALLBACK)
+   ========================================================================== */
+const loader = new THREE.TextureLoader();
+let texture;
+try {
+  texture = await loader.loadAsync("./sri-yantra.png");
+} catch(err) {
+  console.warn("Local file protocol blocked texture loading:", err);
+  texture = new THREE.Texture();
+}
+
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.minFilter = THREE.LinearFilter;
+texture.magFilter = THREE.LinearFilter;
+
+/* ==========================================================================
+   TRANSCENDENT MOTION SHADER (ASPECT CORRECTED 9:16)
+   ========================================================================== */
+const material = new THREE.ShaderMaterial({
+  uniforms: {
+    uImage: { value: texture },
+    uTime: { value: 0 },
+    uVortexScale: { value: 1.0 },
+    uDistortionScale: { value: 1.0 },
+    uAspect: { value: CONFIG.aspect } // 576 / 1024 = 0.5625
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    uniform sampler2D uImage;
+    uniform float uTime;
+    uniform float uVortexScale;
+    uniform float uDistortionScale;
+    uniform float uAspect;
+    varying vec2 vUv;
+
+    #define PI 3.141592653589793
+
+    void main() {
+      vec2 uv = vUv;
+
+      // Exact center of Sri Yantra in uploaded image:
+      // X = 0.493, Y = 0.501
+      vec2 center = vec2(0.4931, 0.5010);
+      vec2 p = uv - center;
+
+      // Aspect-correct vector for true circular radial calculations
+      vec2 pAspect = vec2(p.x, p.y / uAspect);
+      float radius = length(pAspect);
+      float angle = atan(pAspect.y, pAspect.x);
+
+      // 1. Kinetic Differential Rotation (Momentum of inner lotus & mantras)
+      // Inner core & blue lotus have higher momentum, outer square stays stable
+      float innerMomentum = exp(-radius * 3.2) * (sin(radius * 16.0 - uTime * 2.0 * PI * uVortexScale) * 0.045);
+      float rotAngle = angle + innerMomentum * uVortexScale;
+
+      // Reconstruct aspect vector with rotating momentum
+      vec2 rotAspect = vec2(cos(rotAngle), sin(rotAngle)) * radius;
+
+      // 2. Seamless Periodic Prana Breathing
+      float breath = 0.007 * sin(uTime * 2.0 * PI) * exp(-radius * 1.8) * uDistortionScale;
+
+      // 3. Multi-Harmonic Vortex Distortion Wave (Living fluid motion)
+      float vortex1 = sin(rotAngle * 8.0 + radius * 34.0 - uTime * 2.0 * PI * uVortexScale);
+      float vortex2 = cos(rotAngle * 4.0 - radius * 22.0 + uTime * 2.0 * PI * 0.5 * uVortexScale);
+      float combinedVortex = (vortex1 * 0.65 + vortex2 * 0.35);
+
+      // Damp distortion on borders to preserve outer galaxy & lotus pedestals
+      float distortion = combinedVortex * 0.0035 * exp(-radius * 2.4) * uDistortionScale;
+
+      // Displace position
+      vec2 displacedAspect = rotAspect + normalize(rotAspect + vec2(0.00001)) * (distortion + breath);
+
+      // Map back to UV coordinate space
+      vec2 sampledUv = center + vec2(displacedAspect.x, displacedAspect.y * uAspect);
+
+      // 4. Subtle Cosmic Swirl Momentum for Top Corner Galaxies
+      // Top left galaxy center ~ (0.18, 0.92), Top right ~ (0.82, 0.92)
+      vec2 gLeft = uv - vec2(0.18, 0.92);
+      float dGLeft = length(vec2(gLeft.x, gLeft.y / uAspect));
+      if (dGLeft < 0.22) {
+        float gRot = exp(-dGLeft * 12.0) * sin(uTime * 2.0 * PI) * 0.015 * uVortexScale;
+        float gAng = atan(gLeft.y, gLeft.x) + gRot;
+        sampledUv += vec2(cos(gAng), sin(gAng)) * 0.003 * exp(-dGLeft * 8.0);
+      }
+
+      vec4 baseColor = texture2D(uImage, sampledUv);
+
+      // 5. Chromatic Energy Surges (Gold Caustics, Cyan Astral Lotus, Crimson Beeja)
+      float corePulse = exp(-radius * 6.5) * (0.04 + 0.03 * sin(uTime * 2.0 * PI));
+      vec3 goldFlame = vec3(1.0, 0.78, 0.22);
+      vec3 cyanAstral = vec3(0.25, 0.85, 1.0);
+      vec3 crimsonFire = vec3(1.0, 0.25, 0.35);
+
+      float pulseCycle = 0.5 + 0.5 * sin(uTime * 2.0 * PI);
+      baseColor.rgb += mix(goldFlame, cyanAstral, pulseCycle) * corePulse * 1.5;
+
+      // 6. Radiant Concentric Energy Arcs (Expanding Light Waves)
+      float arcs = sin(radius * 75.0 - rotAngle * 6.0 - uTime * 2.0 * PI * uVortexScale);
+      float arcMask = smoothstep(0.965, 1.0, arcs) * exp(-abs(radius - 0.26) * 6.5);
+      baseColor.rgb += cyanAstral * arcMask * 0.25;
+
+      // 7. Golden Mantra Highlights Shimmer
+      float mantraShimmer = sin(radius * 110.0 + uTime * 2.0 * PI * 2.0);
+      float mantraMask = smoothstep(0.97, 1.0, mantraShimmer) * exp(-abs(radius - 0.38) * 8.0);
+      baseColor.rgb += goldFlame * mantraMask * 0.22;
+
+      gl_FragColor = baseColor;
+    }
+  `
+});
+
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+scene.add(plane);
+
+/* ==========================================================================
+   3D CELESTIAL STARDUST & SPARKS (9:16 ASPECT CALIBRATED)
+   ========================================================================== */
+const particleGeometry = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(CONFIG.particleCount * 3);
+const particlePhase = new Float32Array(CONFIG.particleCount);
+const particleRadius = new Float32Array(CONFIG.particleCount);
+
+for (let i = 0; i < CONFIG.particleCount; i++) {
+  particlePhase[i] = Math.random() * Math.PI * 2;
+  particleRadius[i] = 0.08 + Math.random() * 0.85;
+  const ang = particlePhase[i];
+  const r = particleRadius[i];
+  particlePositions[i * 3] = Math.cos(ang) * r;
+  particlePositions[i * 3 + 1] = Math.sin(ang) * r * CONFIG.aspect; // Elliptical scaling for 9:16
+  particlePositions[i * 3 + 2] = 0.1;
+}
+
+particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+
+const particleMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 }
+  },
+  vertexShader: `
+    uniform float uTime;
+    varying float vAlpha;
+    varying vec3 vColor;
+
+    void main() {
+      vec3 p = position;
+      float t = uTime * 6.283185307;
+      float phase = p.x * 6.0 + p.y * 4.0;
+
+      // Swirling momentum orbit
+      float ang = atan(p.y, p.x) + t * 0.25;
+      float r = length(p.xy) * (0.92 + 0.08 * sin(t + phase));
+
+      p.x = cos(ang) * r;
+      p.y = sin(ang) * r;
+
+      vAlpha = 0.35 + 0.65 * abs(sin(t + phase));
+      // Alternate between golden and diamond cyan
+      vColor = (mod(phase, 2.0) > 1.0) ? vec3(1.0, 0.85, 0.3) : vec3(0.4, 0.9, 1.0);
+
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = 2.4 + 2.2 * vAlpha;
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    varying float vAlpha;
+    varying vec3 vColor;
+
+    void main() {
+      vec2 coord = gl_PointCoord - 0.5;
+      float d = length(coord);
+      if (d > 0.5) discard;
+      float glow = exp(-d * 11.0);
+      gl_FragColor = vec4(vColor, glow * vAlpha);
+    }
+  `,
+  transparent: true,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+
+const particles = new THREE.Points(particleGeometry, particleMaterial);
+scene.add(particles);
+
+/* ==========================================================================
+   ANIMATION LOOP
+   ========================================================================== */
+let paused = false;
+let startTime = performance.now();
+
+function renderFrame(frameIndex) {
+  const t = (frameIndex % TOTAL_FRAMES) / TOTAL_FRAMES;
+  material.uniforms.uTime.value = t;
+  particleMaterial.uniforms.uTime.value = t;
+  renderer.render(scene, camera);
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (paused) return;
+  const elapsedSec = (performance.now() - startTime) / 1000;
+  const progress = (elapsedSec % CONFIG.duration) / CONFIG.duration;
+  renderFrame(progress * TOTAL_FRAMES);
+}
+animate();
+
+status.textContent = "Sacred Sri Yantra living momentum active.";
+
+/* ==========================================================================
+   CLIENT-SIDE GIF GENERATION (HIGH FIDELITY)
+   ========================================================================== */
+exportButton.addEventListener("click", async () => {
+  if (typeof GIF === "undefined") {
+    status.textContent = "GIF encoder library not loaded.";
+    return;
+  }
+
+  exportButton.disabled = true;
+  pauseButton.disabled = true;
+  paused = true;
+  progressTrack.style.display = "block";
+  progressFill.style.width = "0%";
+
+  status.textContent = `Capturing ${TOTAL_FRAMES} high-definition frames...`;
+
+  const gif = new GIF({
+    workers: 2,
+    quality: 8,
+    width: CONFIG.width,
+    height: CONFIG.height,
+    workerScript: "gif.worker.js"
+  });
+
+  for (let f = 0; f < TOTAL_FRAMES; f++) {
+    renderFrame(f);
+    gif.addFrame(renderer.domElement, {
+      copy: true,
+      delay: Math.round(1000 / CONFIG.fps)
+    });
+
+    if (f % 5 === 0 || f === TOTAL_FRAMES - 1) {
+      const pct = Math.round((f / TOTAL_FRAMES) * 50);
+      progressFill.style.width = pct + "%";
+      status.textContent = `Capturing momentum frames: ${Math.round((f / TOTAL_FRAMES) * 100)}%`;
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+
+  status.textContent = "Rendering optical caustics & encoding GIF...";
+
+  gif.on("progress", p => {
+    const totalPct = 50 + Math.round(p * 50);
+    progressFill.style.width = totalPct + "%";
+    status.textContent = `Encoding GIF: ${Math.round(p * 100)}%`;
+  });
+
+  gif.on("finished", blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sri-yantra-momentum.gif";
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+    progressFill.style.width = "100%";
+    status.textContent = "⚡ GIF successfully generated & downloaded!";
+    setTimeout(() => { progressTrack.style.display = "none"; }, 3500);
+
+    exportButton.disabled = false;
+    pauseButton.disabled = false;
+    paused = false;
+    startTime = performance.now();
+  });
+
+  gif.render();
+});
+
+/* ==========================================================================
+   INTERACTIONS & FULLSCREEN
+   ========================================================================== */
+pauseButton.addEventListener("click", () => {
+  paused = !paused;
+  pauseButton.textContent = paused ? "▶ RESUME" : "Ⅱ PAUSE";
+  if (!paused) startTime = performance.now();
+});
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    preview.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+btnFullscreen.addEventListener("click", toggleFullscreen);
+preview.addEventListener("dblclick", toggleFullscreen);
+document.getElementById("hud-exit-fs").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "f" || e.key === "F") toggleFullscreen();
+  if (e.key === " ") {
+    paused = !paused;
+    pauseButton.textContent = paused ? "▶ RESUME" : "Ⅱ PAUSE";
+    if (!paused) startTime = performance.now();
+  }
+});
+
+// Realtime Sliders
+const sliderVortex = document.getElementById("slider-vortex");
+const valVortex = document.getElementById("val-vortex");
+sliderVortex.addEventListener("input", (e) => {
+  const v = parseFloat(e.target.value);
+  material.uniforms.uVortexScale.value = v;
+  valVortex.textContent = v.toFixed(1) + "x";
+});
+
+const sliderDistortion = document.getElementById("slider-distortion");
+const valDistortion = document.getElementById("val-distortion");
+sliderDistortion.addEventListener("input", (e) => {
+  const v = parseFloat(e.target.value) / 100.0;
+  material.uniforms.uDistortionScale.value = v;
+  valDistortion.textContent = Math.round(v * 100) + "%";
+});
+
+const sliderBreath = document.getElementById("slider-breath");
+const valBreath = document.getElementById("val-breath");
+sliderBreath.addEventListener("input", (e) => {
+  CONFIG.duration = parseFloat(e.target.value);
+  valBreath.textContent = CONFIG.duration.toFixed(1) + "s";
+});
+
+/* ==========================================================================
+   432 HZ SOLFEGGIO AUDIO DRONE
+   ========================================================================== */
+let audioCtx = null;
+let osc1 = null;
+let osc2 = null;
+let audioPlaying = false;
+
+function toggleAudio() {
+  if (!audioPlaying) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 2.0);
+    masterGain.connect(audioCtx.destination);
+
+    // 432 Hz Root
+    osc1 = audioCtx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(432, audioCtx.currentTime);
+    osc1.connect(masterGain);
+    osc1.start();
+
+    // 436 Hz Theta beat
+    osc2 = audioCtx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(436, audioCtx.currentTime);
+    osc2.connect(masterGain);
+    osc2.start();
+
+    audioPlaying = true;
+    btnAudio.textContent = "🔊 AUDIO: ACTIVE";
+    btnAudio.style.background = "#ffd700";
+    btnAudio.style.color = "#05030a";
+    document.getElementById("hud-toggle-sound").textContent = "🔊 AUDIO: ACTIVE";
+  } else {
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+    }
+    audioPlaying = false;
+    btnAudio.textContent = "🔊 432 HZ DRONE";
+    btnAudio.style.background = "";
+    btnAudio.style.color = "";
+    document.getElementById("hud-toggle-sound").textContent = "🔊 AUDIO DRONE";
+  }
+}
+
+btnAudio.addEventListener("click", toggleAudio);
+document.getElementById("hud-toggle-sound").addEventListener("click", toggleAudio);
+
+/* ==========================================================================
+   BACKGROUND CANVAS STARDUST
+   ========================================================================== */
+const bgCanvas = document.getElementById("space-canvas");
+const bgCtx = bgCanvas.getContext("2d");
+let bgStars = [];
+
+function resizeBg() {
+  bgCanvas.width = window.innerWidth;
+  bgCanvas.height = window.innerHeight;
+  bgStars = [];
+  const count = Math.floor((window.innerWidth * window.innerHeight) / 12000);
+  for (let i = 0; i < count; i++) {
+    bgStars.push({
+      x: Math.random() * bgCanvas.width,
+      y: Math.random() * bgCanvas.height,
+      r: Math.random() * 1.4 + 0.4,
+      alpha: Math.random() * 0.7 + 0.2,
+      speed: Math.random() * 0.25 + 0.08
+    });
+  }
+}
+window.addEventListener("resize", resizeBg);
+resizeBg();
+
+function renderBg() {
+  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+  for (let s of bgStars) {
+    bgCtx.fillStyle = `rgba(255, 215, 0, ${s.alpha})`;
+    bgCtx.beginPath();
+    bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    bgCtx.fill();
+    s.y -= s.speed;
+    if (s.y < 0) {
+      s.y = bgCanvas.height;
+      s.x = Math.random() * bgCanvas.width;
+    }
+  }
+  requestAnimationFrame(renderBg);
+}
+renderBg();
+</script>
+</body>
+</html>
