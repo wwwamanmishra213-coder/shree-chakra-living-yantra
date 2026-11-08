@@ -1257,7 +1257,10 @@ function setEngineMode(mode) {
     return;
   }
 
+  const previewFrame = document.getElementById('preview-frame');
+
   if (mode === '3d') {
+    if (previewFrame) previewFrame.classList.add('cover-mode');
     btnModeCanvas.classList.remove('active');
     btnModeGif.classList.remove('active');
     if (btnModeSlides) btnModeSlides.classList.remove('active');
@@ -1273,6 +1276,7 @@ function setEngineMode(mode) {
   }
 
   if (mode === 'slides') {
+    if (previewFrame) previewFrame.classList.add('cover-mode');
     btnModeCanvas.classList.remove('active');
     btnModeGif.classList.remove('active');
     if (btnMode3D) btnMode3D.classList.remove('active');
@@ -1288,6 +1292,7 @@ function setEngineMode(mode) {
   }
 
   if (mode === 'canvas') {
+    if (previewFrame) previewFrame.classList.remove('cover-mode');
     btnModeCanvas.classList.add('active');
     btnModeGif.classList.remove('active');
     if (btnMode3D) btnMode3D.classList.remove('active');
@@ -1295,6 +1300,7 @@ function setEngineMode(mode) {
     hideAllHeroMedia();
     sacredCanvas.style.display = 'block';
   } else {
+    if (previewFrame) previewFrame.classList.remove('cover-mode');
     btnModeGif.classList.add('active');
     btnModeCanvas.classList.remove('active');
     if (btnMode3D) btnMode3D.classList.remove('active');
