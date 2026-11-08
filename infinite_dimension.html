@@ -48,22 +48,32 @@ body, html {
   z-index: 1;
 }
 
-/* Cinematic Header Overlay */
-.header-overlay {
+/* Cinematic Header Overlay & Top Bar */
+.top-bar {
   position: absolute;
-  top: 24px;
-  left: 32px;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
   z-index: 10;
   pointer-events: none;
 }
 
+.header-overlay {
+  pointer-events: auto;
+}
+
 .brand-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 3px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
   color: var(--cyan-primary);
   text-transform: uppercase;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -81,7 +91,7 @@ body, html {
 
 .title-main {
   font-family: var(--font-devanagari);
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   line-height: 1.1;
   background: linear-gradient(135deg, #ffffff 10%, #ffd700 60%, #e0aa3e 100%);
   -webkit-background-clip: text;
@@ -91,30 +101,35 @@ body, html {
 
 .title-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 4px;
+  font-size: 0.68rem;
+  letter-spacing: 3px;
   color: #c084fc;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 /* Control Hub HUD (Sleek Glassmorphic Bottom Dock) */
 .hud-panel {
   position: absolute;
-  bottom: 18px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
-  background: rgba(10, 4, 20, 0.9);
+  background: rgba(10, 4, 20, 0.92);
   border: 1px solid rgba(255, 215, 0, 0.35);
   backdrop-filter: blur(18px);
   border-radius: 16px;
-  padding: 10px 16px;
+  padding: 8px 14px;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.88);
-  max-width: 96vw;
+  max-width: 98vw;
+  overflow-x: auto;
+}
+
+.hud-panel::-webkit-scrollbar {
+  display: none;
 }
 
 .hud-views-grid {
@@ -240,12 +255,11 @@ input[type="range"]::-webkit-slider-thumb {
 
 /* Top-Right Quick Links */
 .nav-actions {
-  position: absolute;
-  top: 24px;
-  right: 32px;
-  z-index: 10;
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  pointer-events: auto;
 }
 
 .nav-link-btn {
@@ -285,19 +299,20 @@ input[type="range"]::-webkit-slider-thumb {
 
 <div id="canvas-container"></div>
 
-<!-- Header -->
-<div class="header-overlay">
-  <div class="brand-badge">SACRED ARCHITECTURAL MATRIX • RUTHLESS PRECISION</div>
-  <h1 class="title-main">श्री चक्रम् • महामेरु</h1>
-  <div class="title-sub">SHREE CHAKRA — THE INFINITE DIMENSION</div>
-</div>
+<!-- Unified Top Navigation Bar -->
+<header class="top-bar">
+  <div class="header-overlay">
+    <div class="brand-badge">SACRED ARCHITECTURAL MATRIX • RUTHLESS PRECISION • <span id="fps-counter" style="color: #38bdf8; font-weight: bold;">60 FPS</span></div>
+    <h1 class="title-main">श्री चक्रम् • महामेरु</h1>
+    <div class="title-sub">SHREE CHAKRA — THE INFINITE DIMENSION</div>
+  </div>
 
-<!-- Navigation Links -->
-<div class="nav-actions">
-  <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
-  <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
-  <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
-</div>
+  <div class="nav-actions">
+    <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
+    <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
+    <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
+  </div>
+</header>
 
 <!-- Control Dock HUD (Bottom Floating Glassmorphic Pill Bar) -->
 <div class="hud-panel">
@@ -828,16 +843,6 @@ function buildPetalRing(group, count, rOuter, rInner, zBase, petalThickness, mat
     group.add(line);
   }
 }
-    petal.position.z = zBase;
-    petal.castShadow = true;
-    group.add(petal);
-
-    const edges = new THREE.EdgesGeometry(extGeo, 20);
-    const line = new THREE.LineSegments(edges, edgeMat);
-    line.position.z = zBase;
-    group.add(line);
-  }
-}
 
 /* 4. Authentic 9 Nava-Yoni Triangles (4 Shiva, 5 Shakti) -> 43 Sub-Triangles */
 function buildNavaYoniTriangles() {
@@ -1243,7 +1248,7 @@ function animate() {
   const now = performance.now();
   if (now - lastFpsTime >= 1000) {
     const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
-    fpsCounter.textContent = fps + " FPS";
+    if (fpsCounter) fpsCounter.textContent = fps + " FPS";
     frameCount = 0;
     lastFpsTime = now;
   }
