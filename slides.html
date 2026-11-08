@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>श्री यन्त्र महाचक्रम् | Sacred Geometry 16:9 Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Rozha+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #030008;
+      --bg-panel: rgba(14, 8, 26, 0.88);
+      --border-gold: rgba(255, 215, 0, 0.35);
+      --gold-primary: #ffd700;
+      --gold-bright: #fff275;
+      --ruby-core: #ff2a6d;
+      --emerald-accent: #05ffa1;
+      --sapphire-accent: #00f0ff;
+      --amethyst-accent: #b026ff;
+      --font-display: 'Cinzel', serif;
+      --font-ornate: 'Cinzel Decorative', serif;
+      --font-devanagari: 'Tiro Devanagari Sanskrit', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Ambient Cosmic Stardust Background */
+    .cosmic-nebula {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 30%, rgba(176, 38, 255, 0.18) 0%, rgba(3, 0, 8, 0.95) 75%),
+                  radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Navigation Toolbar */
+    .deck-topbar {
+      position: relative;
+      z-index: 20;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      background: rgba(8, 4, 16, 0.85);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-devanagari);
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #fff 15%, var(--gold-primary) 65%, #ff8c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--sapphire-accent);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deck-btn {
+      background: rgba(25, 14, 45, 0.85);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .deck-btn:hover {
+      background: rgba(255, 215, 0, 0.15);
+      border-color: var(--gold-primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .deck-btn.primary {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 140, 0, 0.3));
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    /* 16:9 Presentation Stage Viewport */
+    .deck-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      max-width: 1540px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 130px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 215, 0, 0.12);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+
+    /* Slide Card Anatomy */
+    .slide-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(40px);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide-card.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* Left Column: Interactive Sacred Blueprint */
+    .slide-left {
+      position: relative;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 215, 0, 0.2);
+      background: radial-gradient(circle at center, rgba(30, 15, 55, 0.4) 0%, rgba(10, 5, 20, 0.85) 100%);
+      overflow: hidden;
+    }
+
+    .blueprint-svg-container {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.35));
+    }
+
+    .blueprint-caption {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .blueprint-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 4px;
+      font-size: 0.65rem;
+      color: var(--gold-bright);
+    }
+
+    /* Right Column: Architectural Specification & Tantra */
+    .slide-right {
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      background: linear-gradient(135deg, rgba(16, 9, 32, 0.95) 0%, rgba(8, 4, 18, 0.98) 100%);
+    }
+
+    .slide-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .avarana-number {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sapphire-accent);
+      letter-spacing: 2.5px;
+    }
+
+    .avarana-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 42, 109, 0.4);
+      background: rgba(255, 42, 109, 0.12);
+      color: #ff85a2;
+    }
+
+    .slide-title-sanskrit {
+      font-family: var(--font-devanagari);
+      font-size: 2.4rem;
+      line-height: 1.15;
+      color: #fff;
+      text-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+      margin-bottom: 4px;
+    }
+
+    .slide-title-english {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      margin-bottom: 20px;
+    }
+
+    /* Sacred Spec Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .spec-item {
+      background: rgba(24, 12, 46, 0.75);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .spec-val {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .spec-val.sanskrit {
+      font-family: var(--font-devanagari);
+      font-size: 1rem;
+      color: var(--gold-bright);
+    }
+
+    /* Esoteric Interpretation Text */
+    .esoteric-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .verse-box {
+      background: rgba(30, 15, 58, 0.65);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .verse-text-devanagari {
+      font-family: var(--font-devanagari);
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .verse-meaning {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Bottom Slide Footer */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 215, 0, 0.15);
+      padding-top: 14px;
+    }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #64748b;
+    }
+
+    .slide-cta-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mini-cta {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mini-cta:hover {
+      background: rgba(255, 215, 0, 0.25);
+      color: #fff;
+    }
+
+    /* Bottom Slide Navigation Bar */
+    .deck-bottombar {
+      position: relative;
+      z-index: 20;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      background: rgba(8, 4, 16, 0.85);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .nav-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(25, 14, 45, 0.85);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #e2e8f0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: var(--gold-primary);
+      color: #fff;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot-indicator {
+      width: 22px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot-indicator.active {
+      background: var(--gold-primary);
+      width: 36px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .keyboard-hint {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #64748b;
+      display: flex;
+      gap: 12px;
+    }
+
+    .kbd-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: #cbd5e1;
+    }
+
+    /* Modal Popups: Google Slides Guide & Speaker Notes */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(3, 1, 8, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0f071f;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.2);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      color: #fff;
+    }
+
+    .guide-step {
+      background: rgba(24, 12, 46, 0.75);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .guide-step-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sapphire-accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-step-body {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .code-block {
+      background: #080312;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 10px 0;
+      user-select: text;
+    }
+
+    /* SVG Layer Highlighting styles */
+    .geo-dim {
+      opacity: 0.15;
+      stroke: #475569 !important;
+      fill: none !important;
+      transition: all 0.4s ease;
+    }
+
+    .geo-active {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
+      transition: all 0.4s ease;
+    }
+
+    .pulse-glow {
+      animation: svgPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes svgPulse {
+      0% { opacity: 0.7; transform: scale(0.99); transform-origin: 200px 200px; }
+      100% { opacity: 1; transform: scale(1.01); transform-origin: 200px 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cosmic-nebula"></div>
+
+  <!-- Top Navigation Toolbar -->
+  <header class="deck-topbar">
+    <div class="brand-group">
+      <span class="brand-title">श्री यन्त्रम् • नवावरण चक्र</span>
+      <span class="brand-tag">16:9 WIDESCREEN DECK</span>
+    </div>
+
+    <div class="deck-actions">
+      <button class="deck-btn" onclick="openModal('slides-modal')">📊 GOOGLE SLIDES GUIDE</button>
+      <button class="deck-btn" onclick="openModal('notes-modal')">📝 SPEAKER NOTES</button>
+      <button class="deck-btn" onclick="openModal('grid-modal')">▦ SLIDE OVERVIEW</button>
+      <a href="index.html" class="deck-btn">⚡ STUDIO</a>
+      <a href="infinite_dimension.html" class="deck-btn primary">🌌 3D WEBGL TOUR</a>
+      <button class="deck-btn" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
+    </div>
+  </header>
+
+  <!-- 16:9 Presentation Stage -->
+  <main class="deck-stage">
+    <div class="slide-viewport" id="viewport">
+
+      <!-- SLIDE 1: Master Title & Esoteric Cosmology -->
+      <section class="slide-card active" data-index="1">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg pulse-glow" viewBox="0 0 400 400">
+              <!-- Sacred Sri Yantra Full Construct SVG -->
+              <rect x="20" y="20" width="360" height="360" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.8"/>
+              <rect x="35" y="35" width="330" height="330" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+              <rect x="50" y="50" width="300" height="300" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.8"/>
+              <!-- Circles -->
+              <circle cx="200" cy="200" r="140" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.7"/>
+              <circle cx="200" cy="200" r="120" fill="none" stroke="#00f0ff" stroke-width="1.2" opacity="0.6"/>
+              <circle cx="200" cy="200" r="95" fill="none" stroke="#05ffa1" stroke-width="1.2" opacity="0.6"/>
+              <!-- 16 Petals Schematic -->
+              <g stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.5">
+                <circle cx="200" cy="90" r="15"/>
+                <circle cx="200" cy="310" r="15"/>
+                <circle cx="90" cy="200" r="15"/>
+                <circle cx="310" cy="200" r="15"/>
+              </g>
+              <!-- 9 Interlocking Triangles -->
+              <!-- 4 Upward Shiva -->
+              <polygon points="200,105 130,240 270,240" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.9"/>
+              <polygon points="200,125 145,260 255,260" fill="none" stroke="#ffd700" stroke-width="1.6" opacity="0.8"/>
+              <polygon points="200,140 155,275 245,275" fill="none" stroke="#ffd700" stroke-width="1.4" opacity="0.8"/>
+              <polygon points="200,155 165,290 235,290" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.7"/>
+              <!-- 5 Downward Shakti -->
+              <polygon points="200,295 120,150 280,150" fill="none" stroke="#ff2a6d" stroke-width="2" opacity="0.9"/>
+              <polygon points="200,275 135,165 265,165" fill="none" stroke="#ff2a6d" stroke-width="1.6" opacity="0.8"/>
+              <polygon points="200,260 145,180 255,180" fill="none" stroke="#ff2a6d" stroke-width="1.4" opacity="0.8"/>
+              <polygon points="200,245 155,190 245,190" fill="none" stroke="#ff2a6d" stroke-width="1.2" opacity="0.7"/>
+              <polygon points="200,225 170,205 230,205" fill="none" stroke="#ff2a6d" stroke-width="1.2" opacity="0.7"/>
+              <!-- Central Bindu -->
+              <circle cx="200" cy="200" r="4.5" fill="#ffffff" filter="drop-shadow(0 0 8px #ffd700)"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">नवावरण महायन्त्रम् • SACRED BLUEPRINT</div>
+          <span class="blueprint-badge">43 CONCENTRIC TRIANGLES • 9 AVARANAS</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 01 / 10 • ARCHITECTURAL PROLOGUE</span>
+              <span class="avarana-badge">COSMIC SINGULARITY</span>
+            </div>
+            <h1 class="slide-title-sanskrit">श्री यन्त्र : द इन्फिनिट डायमेन्शन</h1>
+            <h2 class="slide-title-english">SHREE CHAKRA: THE MULTI-DIMENSIONAL VORTEX</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Architectural Form</span>
+                <span class="spec-val">Nava-Yoni Meru Prasthana</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Total Elements</span>
+                <span class="spec-val">43 Triangles • 2 Lotus Rings • 1 Bindu</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Goddess</span>
+                <span class="spec-val sanskrit">महात्रिपुरसुन्दरी (Maha Tripura Sundari)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Mathematical Ratio</span>
+                <span class="spec-val">Golden Mean Φ = 1.6180339</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The Sri Yantra is not a decorative mandala. It is an authentic <strong>topological projection of cosmic consciousness</strong> evolving from the unmanifest singular point (Bindu) into the multifaceted phenomenal multiverse (Bhupura), and the reverse path of spiritual involution.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">चतुर्भिः शिवचक्रैश्च शक्तिचक्रैश्च पञ्चभिः । नवचक्रैश्च संसिद्धं श्रीचक्रं शिवयोर्वपुः ॥</div>
+              <div class="verse-meaning">"With 4 Shiva triangles and 5 Shakti triangles, the nine enclosures are perfected — the Sri Chakra is the living embodiment of Shiva and Shakti in non-dual union." — Yogini Hridaya Tantra</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] OR [SPACE] FOR AVARANA 1</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 EXPLORE 3D CHAKRA</a>
+              <button class="mini-cta" onclick="openModal('slides-modal')">📥 SLIDES EXPORT</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Avarana 1 (Trailokya Mohana Chakra) -->
+      <section class="slide-card" data-index="2">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <!-- Outer 3 Squares Glowing, Inner Dim -->
+              <rect x="20" y="20" width="360" height="360" fill="none" stroke="#ff2a6d" stroke-width="4" class="geo-active"/>
+              <rect x="35" y="35" width="330" height="330" fill="none" stroke="#ffd700" stroke-width="3" class="geo-active"/>
+              <rect x="50" y="50" width="300" height="300" fill="none" stroke="#00f0ff" stroke-width="2.5" class="geo-active"/>
+              <!-- Gates -->
+              <line x1="170" y1="20" x2="230" y2="20" stroke="#0f071f" stroke-width="6"/>
+              <line x1="170" y1="380" x2="230" y2="380" stroke="#0f071f" stroke-width="6"/>
+              <line x1="20" y1="170" x2="20" y2="230" stroke="#0f071f" stroke-width="6"/>
+              <line x1="380" y1="170" x2="380" y2="230" stroke="#0f071f" stroke-width="6"/>
+              <!-- Inner dimmed elements -->
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <polygon points="200,105 130,240 270,240" class="geo-dim"/>
+              <polygon points="200,295 120,150 280,150" class="geo-dim"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">त्रैलोक्यमोहन चक्रम् • THE OUTER CITADEL</div>
+          <span class="blueprint-badge" style="border-color: #ff2a6d; color: #ff85a2;">3 CONCENTRIC SQUARES • 4 PORTALS</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 02 / 10 • AVARANA 1</span>
+              <span class="avarana-badge">EARTH TATTVA (पृथिवी)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">त्रैलोक्यमोहन चक्र</h1>
+            <h2 class="slide-title-english">THE THREE-TIERED EARTH CITADEL (BHUPURA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">प्रकट योगिनी (Prakata Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरा (Tripura Devi)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Muladhara Chakra (Root)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Governing Shaktis</span>
+                <span class="spec-val">10 Siddhis • 8 Matrikas • 10 Mudras</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The outer square enclosure (Bhupura) represents the solid foundation of phenomenal existence. It consists of three concentric perimeter lines with four cardinal gates, warding off chaotic astral influences and stabilizing the sacred geometry.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">अणिमादि सिद्धिसमेतायै प्रकटयोगिनी परिवारितायै श्रीत्रिपुरामहादेव्यै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Devi, surrounded by the manifested Prakata Yoginis and the ten sovereign attainments (Anima, Laghima, Mahima, etc.)."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 2 (16 PETALS)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW BHUPURA IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Avarana 2 (Sarvasha Paripuraka Chakra) -->
+      <section class="slide-card" data-index="3">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <!-- 16 Petals Ring Glowing -->
+              <circle cx="200" cy="200" r="140" fill="none" stroke="#00f0ff" stroke-width="2" class="geo-active"/>
+              <g stroke="#00f0ff" stroke-width="2" fill="rgba(0, 240, 255, 0.15)" class="geo-active">
+                <!-- 16 Radial Petals -->
+                <circle cx="200" cy="70" r="18"/>
+                <circle cx="249" cy="80" r="18"/>
+                <circle cx="292" cy="108" r="18"/>
+                <circle cx="320" cy="151" r="18"/>
+                <circle cx="330" cy="200" r="18"/>
+                <circle cx="320" cy="249" r="18"/>
+                <circle cx="292" cy="292" r="18"/>
+                <circle cx="249" cy="320" r="18"/>
+                <circle cx="200" cy="330" r="18"/>
+                <circle cx="151" cy="320" r="18"/>
+                <circle cx="108" cy="292" r="18"/>
+                <circle cx="80" cy="249" r="18"/>
+                <circle cx="70" cy="200" r="18"/>
+                <circle cx="80" cy="151" r="18"/>
+                <circle cx="108" cy="108" r="18"/>
+                <circle cx="151" cy="80" r="18"/>
+              </g>
+              <polygon points="200,105 130,240 270,240" class="geo-dim"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वाशापरिपूरक चक्रम् • SIXTEEN PETALS</div>
+          <span class="blueprint-badge" style="border-color: #00f0ff; color: #70f3ff;">16 MOON KALAS • SAPPHIRE LOTUS</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 03 / 10 • AVARANA 2</span>
+              <span class="avarana-badge">WATER TATTVA (जल)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वाशापरिपूरक चक्र</h1>
+            <h2 class="slide-title-english">THE SIXTEEN-PETALED LOTUS (SHODASHA DALA PADMA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">गुप्त योगिनी (Gupta Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरेशी (Tripureshi Devi)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Svadhisthana Chakra (Sacral)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Esoteric Attribute</span>
+                <span class="spec-val">Full Satisfaction of Pure Desires</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The 16 lotus petals symbolize the 16 Kalas of the waxing Moon and the sensory capacities (5 senses of perception, 5 action organs, 5 elements, and the mind). Here, subconscious attachments are sublimated into pure aspiration.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">कामाकर्षिण्यादि षोडश शक्तिसहितायै गुप्तयोगिनी परिवारितायै त्रिपुरेश्यै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripureshi, enveloped by the sixteen desire-drawing Shaktis (Kamakarsini, etc.) and the concealed Gupta Yoginis."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 3 (8 PETALS)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW 16 PETALS IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Avarana 3 (Sarva Sankshobhana Chakra) -->
+      <section class="slide-card" data-index="4">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <!-- 8 Petals Ring Glowing -->
+              <circle cx="200" cy="200" r="105" fill="none" stroke="#05ffa1" stroke-width="2.5" class="geo-active"/>
+              <g stroke="#05ffa1" stroke-width="2" fill="rgba(5, 255, 161, 0.2)" class="geo-active">
+                <circle cx="200" cy="100" r="22"/>
+                <circle cx="270" cy="130" r="22"/>
+                <circle cx="300" cy="200" r="22"/>
+                <circle cx="270" cy="270" r="22"/>
+                <circle cx="200" cy="300" r="22"/>
+                <circle cx="130" cy="270" r="22"/>
+                <circle cx="100" cy="200" r="22"/>
+                <circle cx="130" cy="130" r="22"/>
+              </g>
+              <polygon points="200,105 130,240 270,240" class="geo-dim"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वसंक्षोभण चक्रम् • EIGHT PETALS</div>
+          <span class="blueprint-badge" style="border-color: #05ffa1; color: #62ffc4;">8 ANANGA SHAKTIS • EMERALD LOTUS</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 04 / 10 • AVARANA 3</span>
+              <span class="avarana-badge">FIRE TATTVA (अग्नि)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वसंक्षोभण चक्र</h1>
+            <h2 class="slide-title-english">THE EIGHT-PETALED LOTUS (ASHTA DALA PADMA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">गुप्ततर योगिनी (Guptatara Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरसुन्दरी (Tripura Sundari)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Manipura Chakra (Solar Plexus)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Esoteric Catalyst</span>
+                <span class="spec-val">Agitation of Inward Consciousness</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The 8 petals awaken the inner primordial fire (Jatharagni & Kundalini). The 8 Ananga Shaktis break through inertia (Tamas) and activate higher spiritual discrimination (Buddhi).
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">अनङ्गकुसुमादि अष्टशक्तिसहितायै गुप्ततरयोगिनी परिवारितायै त्रिपुरसुन्दर्यै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Sundari, attended by the eight Ananga Shaktis (Anangakusuma, etc.) and the more-concealed Guptatara Yoginis."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 4 (14 TRIANGLES)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW 8 PETALS IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Avarana 4 (Sarva Saubhagya Dayaka Chakra) -->
+      <section class="slide-card" data-index="5">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <circle cx="200" cy="200" r="105" class="geo-dim"/>
+              <!-- 14 Outer Triangles Glowing -->
+              <polygon points="200,90 110,250 290,250" fill="none" stroke="#ffd700" stroke-width="3" class="geo-active"/>
+              <polygon points="200,310 110,150 290,150" fill="none" stroke="#ff8c00" stroke-width="3" class="geo-active"/>
+              <circle cx="200" cy="200" r="75" stroke="#ffd700" stroke-width="1.5" fill="none" opacity="0.6"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वसौभाग्यदायक चक्रम् • FOURTEEN TRIANGLES</div>
+          <span class="blueprint-badge" style="border-color: #ffd700; color: #fff275;">14 VITAL NADIS • GOLDEN APEX</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 05 / 10 • AVARANA 4</span>
+              <span class="avarana-badge">AIR TATTVA (वायु)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वसौभाग्यदायक चक्र</h1>
+            <h2 class="slide-title-english">THE FOURTEEN TRIANGLES (CHATURDASHA KONA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">सम्प्रदाय योगिनी (Sampradaya Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरवासिनी (Tripura Vasini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Anahata Chakra (Spiritual Heart)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Anatomical Correlate</span>
+                <span class="spec-val">14 Principal Energy Nadis</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              Entering the triangular core! The 14 outer triangles embody the 14 vital energetic channels (Alambusha, Kuhu, Vishvodara, Varuna, Hastijihva, Yashasvati, Asvini, Gandhari, Pusha, Shankhini, Sarasvati, Ida, Pingala, Sushumna) coursing through the human subtle body.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">सर्वसंक्षोभिण्यादि चतुर्दश शक्तिसहितायै सम्प्रदाययोगिनी परिवारितायै त्रिपुरवासिन्यै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Vasini, dwelling in the 14 triangles, surrounded by the Sampradaya tradition yoginis and conferring all auspicious fortune."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 5 (OUTER 10 TRIANGLES)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW 14 TRIANGLES IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Avarana 5 (Sarvartha Sadhaka Chakra) -->
+      <section class="slide-card" data-index="6">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <!-- Outer 10 Triangles Glowing -->
+              <polygon points="200,120 135,245 265,245" fill="none" stroke="#b026ff" stroke-width="3" class="geo-active"/>
+              <polygon points="200,280 135,155 265,155" fill="none" stroke="#00f0ff" stroke-width="3" class="geo-active"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वार्थसाधक चक्रम् • OUTER TEN TRIANGLES</div>
+          <span class="blueprint-badge" style="border-color: #b026ff; color: #d680ff;">10 PRANAS • AMETHYST VAULT</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 06 / 10 • AVARANA 5</span>
+              <span class="avarana-badge">ETHER TATTVA (आकाश)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वार्थसाधक चक्र</h1>
+            <h2 class="slide-title-english">THE OUTER TEN TRIANGLES (BAHIR DASHA KONA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">कुलोत्तीर्ण योगिनी (Kulottirna Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुराश्री (Tripura Shri)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Vishuddha Chakra (Throat)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Energetic Breath</span>
+                <span class="spec-val">10 Pranas (5 Major + 5 Minor)</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The outer ten triangles govern the 10 vital life-breaths (Prana, Apana, Samana, Udana, Vyana, and Naga, Kurma, Krikara, Devadatta, Dhananjaya). Here, all earthly and celestial endeavors reach effortless fulfillment.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">सर्वसिद्धिप्रदादि दशशक्तिसहितायै कुलोत्तीर्णयोगिनी परिवारितायै त्रिपुराश्रियै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Shri, guarded by the Kulottirna Yoginis who transcend all lineage constraints, granting supreme accomplishment."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 6 (INNER 10 TRIANGLES)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW 10 TRIANGLES IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Avarana 6 (Sarva Rakshakara Chakra) -->
+      <section class="slide-card" data-index="7">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <!-- Inner 10 Triangles Glowing -->
+              <polygon points="200,135 150,235 250,235" fill="none" stroke="#ff2a6d" stroke-width="3" class="geo-active"/>
+              <polygon points="200,265 150,165 250,165" fill="none" stroke="#ffd700" stroke-width="3" class="geo-active"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वरक्षाकर चक्रम् • INNER TEN TRIANGLES</div>
+          <span class="blueprint-badge" style="border-color: #ff2a6d; color: #ff85a2;">10 FIRE PRINCIPLES • RUBY ARMOR</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 07 / 10 • AVARANA 6</span>
+              <span class="avarana-badge">MIND TATTVA (मनस्)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वरक्षाकर चक्र</h1>
+            <h2 class="slide-title-english">THE INNER TEN TRIANGLES (ANTAR DASHA KONA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">निगर्भ योगिनी (Nigarbha Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरमालिनी (Tripura Malini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Ajna Chakra (Third Eye)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Spiritual Shield</span>
+                <span class="spec-val">Invulnerable Protection Against Delusion</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The ten inner triangles represent the ten fires of digestion, assimilation, and cognitive clarity. Known as the All-Protecting Chakra, it dissolves existential fear and builds an impenetrable shield around illuminated consciousness.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">सर्वज्ञादि दशशक्तिसहितायै निगर्भयोगिनी परिवारितायै त्रिपुरमालिन्यै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Malini, accompanied by the omniscient Shaktis and the esoteric Nigarbha Yoginis dwelling within the womb of light."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 7 (8 TRIANGLES)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW INNER 10 IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Avarana 7 (Sarva Rogahara Chakra) -->
+      <section class="slide-card" data-index="8">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <!-- 8 Inmost Triangles Glowing -->
+              <polygon points="200,150 160,225 240,225" fill="none" stroke="#00f0ff" stroke-width="3.5" class="geo-active"/>
+              <polygon points="200,250 160,175 240,175" fill="none" stroke="#05ffa1" stroke-width="3.5" class="geo-active"/>
+              <circle cx="200" cy="200" r="4" class="geo-dim"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वरोगहर चक्रम् • EIGHT TRIANGLES</div>
+          <span class="blueprint-badge" style="border-color: #00f0ff; color: #70f3ff;">8 VAGDEVATAS • CELESTIAL SOUND</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 08 / 10 • AVARANA 7</span>
+              <span class="avarana-badge">INTELLECT TATTVA (बुद्धि)</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वरोगहर चक्र</h1>
+            <h2 class="slide-title-english">THE EIGHT TRIANGLES (ASHTA KONA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">रहस्य योगिनी (Rahasya Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुरासिद्धा (Tripura Siddha)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Subtle Deity Circle</span>
+                <span class="spec-val">8 Vagdevatas (Goddesses of Speech)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Therapeutic Power</span>
+                <span class="spec-val">Eradication of All Spiritual Afflictions</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The Eight Triangles eradicate all spiritual and psychological afflictions (Roga), primarily the illusion of duality. It is governed by the 8 Vagdevatas (Vasini, Kameshvari, Modini, Vimala, Aruna, Jayini, Sarveshvari, Kaulini) who first articulated the sacred <em>Lalita Sahasranama</em>.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">वशिन्यादि अष्टवाग्देवतासहितायै रहस्ययोगिनी परिवारितायै त्रिपुरासिद्धायै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripura Siddha, surrounded by the eight secret Rahasya Yoginis and the eight goddesses of radiant cosmic speech."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 8 (PRIMARY TRIANGLE)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW 8 TRIANGLES IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Avarana 8 (Sarva Siddhiprada Chakra) -->
+      <section class="slide-card" data-index="9">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <circle cx="200" cy="200" r="140" class="geo-dim"/>
+              <!-- Central Inverted Shakti Triangle Radiant -->
+              <polygon points="200,240 165,180 235,180" fill="rgba(255, 42, 109, 0.25)" stroke="#ff2a6d" stroke-width="4.5" class="geo-active pulse-glow"/>
+              <circle cx="200" cy="200" r="4.5" fill="#ffffff" stroke="#ffd700" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वसिद्धिप्रद चक्रम् • THE TRIKONA</div>
+          <span class="blueprint-badge" style="border-color: #ff2a6d; color: #ff85a2;">INVERTED SHAKTI TRIANGLE • 3 GUNAS</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 09 / 10 • AVARANA 8</span>
+              <span class="avarana-badge">EGO / AHAMKARA TATTVA</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वसिद्धिप्रद चक्र</h1>
+            <h2 class="slide-title-english">THE SUPREME SHAKTI TRIANGLE (TRIKONA)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">अतिरहस्य योगिनी (Ati-Rahasya Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Presiding Deity</span>
+                <span class="spec-val sanskrit">त्रिपुराम्बा (Tripuramba)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Three Corner Deities</span>
+                <span class="spec-val">Kameshvari • Vajreshvari • Bhagamalini</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Triple Aspects</span>
+                <span class="spec-val">Iccha (Will) • Jnana (Wisdom) • Kriya (Action)</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The primary inverted Shakti triangle cradles the Bindu. Its three vertices represent the three sacred fires, the three Vedas, the three states of consciousness (waking, dreaming, deep sleep), and the triadic divine powers of Will, Knowledge, and Action.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">कामेश्वरी वज्रेश्वरी भगमालिनी सहितायै अतिरहस्ययोगिनी परिवारितायै त्रिपुरामहाम्बायै नमः ।</div>
+              <div class="verse-meaning">"Reverence to Tripuramba, surrounded by the most secret Ati-Rahasya Yoginis and the primordial trinity of Kameshvari, Vajreshvari, and Bhagamalini."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">PRESS [→] FOR AVARANA 9 (THE BINDU SINGULARITY)</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 VIEW TRIKONA IN 3D</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Avarana 9 (Sarvanandamaya Chakra) -->
+      <section class="slide-card" data-index="10">
+        <div class="slide-left">
+          <div class="blueprint-svg-container">
+            <svg class="blueprint-svg" viewBox="0 0 400 400">
+              <rect x="20" y="20" width="360" height="360" class="geo-dim"/>
+              <polygon points="200,240 165,180 235,180" class="geo-dim"/>
+              <!-- Central Bindu Singularity Radiant Blast -->
+              <circle cx="200" cy="200" r="45" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.6" stroke-dasharray="4,4"/>
+              <circle cx="200" cy="200" r="28" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.8"/>
+              <circle cx="200" cy="200" r="14" fill="rgba(255, 215, 0, 0.4)" stroke="#fff" stroke-width="2" class="pulse-glow"/>
+              <circle cx="200" cy="200" r="6" fill="#ffffff" filter="drop-shadow(0 0 12px #ffffff)" class="geo-active"/>
+            </svg>
+          </div>
+          <div class="blueprint-caption">सर्वानन्दमय चक्रम् • THE COSMIC BINDU</div>
+          <span class="blueprint-badge" style="border-color: #ffd700; color: #fff;">SINGULARITY • INFINITE DIMENSION</span>
+        </div>
+
+        <div class="slide-right">
+          <div>
+            <div class="slide-header-meta">
+              <span class="avarana-number">SLIDE 10 / 10 • AVARANA 9 (APEX)</span>
+              <span class="avarana-badge" style="background: rgba(255, 215, 0, 0.2); color: #fff;">PARAMA SHIVA & SHAKTI</span>
+            </div>
+            <h1 class="slide-title-sanskrit">सर्वानन्दमय चक्र</h1>
+            <h2 class="slide-title-english">THE COSMIC SINGULARITY (MAHA BINDU)</h2>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Presiding Yogini</span>
+                <span class="spec-val sanskrit">परावररहस्य योगिनी (Parapara Rahasya Yogini)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Supreme Goddess</span>
+                <span class="spec-val sanskrit">महात्रिपुरसुन्दरी (Maha Tripura Sundari)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cosmic Body Seat</span>
+                <span class="spec-val">Sahasrara (Thousand-Petaled Crown)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Absolute Reality</span>
+                <span class="spec-val">Pure Ananda (Unconditional Bliss)</span>
+              </div>
+            </div>
+
+            <p class="esoteric-desc">
+              The Bindu is the dimensionless zero-point from which the entire cosmos emanates and into which it dissolves. It represents the unmanifest absolute consciousness where Shiva and Shakti exist in indivisible ecstasy.
+            </p>
+
+            <div class="verse-box">
+              <div class="verse-text-devanagari">श्री ललिता महात्रिपुरसुन्दरी पराभट्टारिका सहितायै परापररहस्ययोगिनी परिवारितायै सर्वानन्दमय चक्रेश्वर्यै नमः ।</div>
+              <div class="verse-meaning">"Salutations to Sri Lalita Maha Tripura Sundari, the Supreme Sovereign Empress presiding in eternal beatitude over the All-Blissful Bindu."</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="footer-note">CONGRATULATIONS: 10/10 NAVA-AVARANA MASTERED</span>
+            <div class="slide-cta-row">
+              <a href="infinite_dimension.html" class="mini-cta">🌌 ENTER THE BINDU IN 3D</a>
+              <button class="mini-cta" onclick="openModal('slides-modal')">📥 GET GOOGLE SLIDES DECK</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="deck-bottombar">
+    <div class="nav-ctrl-group">
+      <button class="nav-arrow-btn" onclick="prevSlide()" title="Previous Slide (Left Arrow)">❮</button>
+      <span class="slide-counter" id="slide-counter-label">01 / 10</span>
+      <button class="nav-arrow-btn" onclick="nextSlide()" title="Next Slide (Right Arrow or Space)">❯</button>
+    </div>
+
+    <!-- Interactive Slide Dots -->
+    <div class="slide-dots" id="dots-container"></div>
+
+    <div class="keyboard-hint">
+      <span>NAVIGATE: <span class="kbd-tag">←</span> <span class="kbd-tag">→</span> / <span class="kbd-tag">SPACE</span></span>
+      <span>FULLSCREEN: <span class="kbd-tag">F</span></span>
+      <span>OVERVIEW: <span class="kbd-tag">O</span></span>
+      <span>NOTES: <span class="kbd-tag">P</span></span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Google Slides Export & Integration Guide -->
+  <div class="modal-backdrop" id="slides-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">📊 Google Slides Integration Architecture</h2>
+        <button class="modal-close-btn" onclick="closeModal('slides-modal')">✕</button>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-title">1. Can we use Google Slides for this sacred geometry structure?</div>
+        <div class="guide-step-body">
+          <strong>YES, absolutely.</strong> Google Slides natively supports 16:9 widescreen canvas, high-resolution SVG/PNG layered elements, animated transparent WebM/GIF looping assets, and Google Apps Script programmatic deck generation.
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-title">2. Recommended Google Slides Setup (3-Step Pipeline)</div>
+        <div class="guide-step-body">
+          <ol style="margin-left: 20px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>Page Setup</strong>: Open Google Slides &gt; <em>File &gt; Page setup &gt; Widescreen 16:9</em> (1920x1080 standard).</li>
+            <li><strong>Background Artwork</strong>: Set each slide background to the dark cosmic obsidian render or insert the 60FPS looping GIF / MP4 as a media layer.</li>
+            <li><strong>Layered Animation</strong>: To showcase each of the 9 Avaranas independently, insert each concentric layer as a transparent SVG/PNG and apply <em>Slide Transition: Dissolve</em> or <em>Object Animation: Fade In with Previous</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-title">3. Instant 1-Click Google Apps Script Generator</div>
+        <div class="guide-step-body">
+          In your Google Slides presentation, open <em>Extensions &gt; Apps Script</em>, paste this script, and click <strong>Run</strong>:
+          <pre class="code-block">// Google Apps Script: Auto-Build Sri Yantra 10-Slide Deck
+function buildSriYantraDeck() {
+  const presentation = SlidesApp.getActivePresentation();
+  const avaranas = [
+    { title: "त्रैलोक्यमोहन चक्रम्", sub: "Avarana 1: Earth Citadel (Bhupura)", yogini: "Prakata Yogini" },
+    { title: "सर्वाशापरिपूरक चक्रम्", sub: "Avarana 2: Sixteen-Petal Lotus", yogini: "Gupta Yogini" },
+    { title: "सर्वसंक्षोभण चक्रम्", sub: "Avarana 3: Eight-Petal Lotus", yogini: "Guptatara Yogini" },
+    { title: "सर्वसौभाग्यदायक चक्रम्", sub: "Avarana 4: Fourteen Triangles", yogini: "Sampradaya Yogini" },
+    { title: "सर्वार्थसाधक चक्रम्", sub: "Avarana 5: Outer Ten Triangles", yogini: "Kulottirna Yogini" },
+    { title: "सर्वरक्षाकर चक्रम्", sub: "Avarana 6: Inner Ten Triangles", yogini: "Nigarbha Yogini" },
+    { title: "सर्वरोगहर चक्रम्", sub: "Avarana 7: Eight Triangles", yogini: "Rahasya Yogini" },
+    { title: "सर्वसिद्धिप्रद चक्रम्", sub: "Avarana 8: Supreme Trikona", yogini: "Ati-Rahasya Yogini" },
+    { title: "सर्वानन्दमय चक्रम्", sub: "Avarana 9: Cosmic Bindu Singularity", yogini: "Parapara Rahasya Yogini" }
+  ];
+
+  avaranas.forEach(function(item, idx) {
+    const slide = presentation.appendSlide(SlidesApp.PredefinedLayout.BLANK);
+    slide.getBackground().setSolidFill("#030008");
+    const titleBox = slide.insertTextBox(item.title + "\n" + item.sub, 60, 50, 600, 120);
+    const style = titleBox.getText().getTextStyle();
+    style.setForegroundColor("#ffd700").setFontSize(26).setBold(true);
+  });
+  Logger.log("Complete 10-slide Sri Yantra structure created!");
+}</pre>
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 18px;">
+        <button class="deck-btn primary" onclick="closeModal('slides-modal')">✓ GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Speaker Notes HUD -->
+  <div class="modal-backdrop" id="notes-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">📝 Tantric Speaker Notes & Presentation Script</h2>
+        <button class="modal-close-btn" onclick="closeModal('notes-modal')">✕</button>
+      </div>
+      <div id="notes-dynamic-content" class="guide-step-body" style="font-size: 0.92rem; line-height: 1.7; color: #cbd5e1;">
+        <!-- Dynamically populated per active slide -->
+      </div>
+      <div style="text-align: right; margin-top: 18px;">
+        <button class="deck-btn primary" onclick="closeModal('notes-modal')">CLOSE NOTES [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Slide Overview Grid -->
+  <div class="modal-backdrop" id="grid-modal">
+    <div class="modal-card" style="max-width: 960px;">
+      <div class="modal-header">
+        <h2 class="modal-title">▦ Slide Overview & Quick Jump</h2>
+        <button class="modal-close-btn" onclick="closeModal('grid-modal')">✕</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;" id="overview-grid-container">
+        <!-- Dynamically rendered slide buttons -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const totalSlides = 10;
+    let currentSlide = 1;
+
+    const speakerNotes = {
+      1: "INTRO CUE: Open with solemnity. Emphasize that the Sri Yantra is not a static mandala, but a dynamic cosmic machine operating on sacred proportions. Point out the nine interlocking triangles producing forty-three smaller triangles.",
+      2: "BHUPURA CUE: Emphasize the grounding earth element. The three concentric lines ward off chaotic lower astral forces. Point out the 4 cardinal gates connecting physical reality to the spiritual realm.",
+      3: "16 PETALS CUE: Explain the 16 Kalas of the Moon. This layer represents the purification of sensory desires into spiritual yearning.",
+      4: "8 PETALS CUE: The element of internal fire (Agni). Emphasize how this lotus dissolves inertia (Tamas) and sparks spiritual inquiry.",
+      5: "14 TRIANGLES CUE: We cross from the outer circular rings into the crystalline triangular core! The 14 triangles correspond to the 14 vital Nadis in human subtle anatomy.",
+      6: "OUTER 10 TRIANGLES CUE: Highlight the ten Pranas. This is where spiritual intent translates into tangible divine accomplishments.",
+      7: "INNER 10 TRIANGLES CUE: The protective armor. Emphasize how this layer guards the seeker's mind from cognitive distortions and existential fears.",
+      8: "8 TRIANGLES CUE: Mention the 8 Vagdevatas who authored the Lalita Sahasranama. This layer cures the fundamental disease of duality (Dvaita).",
+      9: "PRIMARY TRIANGLE (TRIKONA) CUE: The primary inverted Shakti triangle. Point out the three corner Goddesses: Kameshvari, Vajreshvari, and Bhagamalini, representing Will, Knowledge, and Action.",
+      10: "BINDU CUE: The singularity. Absolute non-duality (Advaita). The zero-point where all geometry collapses into luminous pure consciousness."
+    };
+
+    function initDeck() {
+      const dotsContainer = document.getElementById('dots-container');
+      const gridContainer = document.getElementById('overview-grid-container');
+
+      dotsContainer.innerHTML = '';
+      gridContainer.innerHTML = '';
+
+      for (let i = 1; i <= totalSlides; i++) {
+        // Dot indicator
+        const dot = document.createElement('div');
+        dot.className = 'dot-indicator' + (i === 1 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+
+        // Grid thumbnail
+        const tile = document.createElement('button');
+        tile.className = 'deck-btn';
+        tile.style.flexDirection = 'column';
+        tile.style.padding = '12px 8px';
+        tile.style.textAlign = 'center';
+        tile.innerHTML = `<span style="font-size: 0.65rem; color: #ffd700;">SLIDE 0${i}</span><span style="font-size: 0.75rem; margin-top: 4px;">${i === 1 ? 'Prologue' : 'Avarana ' + (i - 1)}</span>`;
+        tile.onclick = () => { goToSlide(i); closeModal('grid-modal'); };
+        gridContainer.appendChild(tile);
+      }
+      updateSlideDisplay();
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      currentSlide = n;
+      updateSlideDisplay();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+      } else {
+        currentSlide = 1; // loop
+      }
+      updateSlideDisplay();
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+      } else {
+        currentSlide = totalSlides;
+      }
+      updateSlideDisplay();
+    }
+
+    function updateSlideDisplay() {
+      const cards = document.querySelectorAll('.slide-card');
+      cards.forEach(card => {
+        const idx = parseInt(card.getAttribute('data-index'), 10);
+        if (idx === currentSlide) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+
+      // Update counter
+      document.getElementById('slide-counter-label').textContent = 
+        (currentSlide < 10 ? '0' + currentSlide : currentSlide) + ' / ' + (totalSlides < 10 ? '0' + totalSlides : totalSlides);
+
+      // Update dots
+      const dots = document.querySelectorAll('.dot-indicator');
+      dots.forEach((dot, idx) => {
+        if (idx + 1 === currentSlide) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+
+      // Update Speaker Notes
+      document.getElementById('notes-dynamic-content').innerHTML = `
+        <h3 style="color: var(--gold-bright); margin-bottom: 8px; font-family: var(--font-display);">Slide ${currentSlide} Guidance:</h3>
+        <p>${speakerNotes[currentSlide] || "Present the geometrical and esoteric dimensions with technical reverence."}</p>
+      `;
+    }
+
+    // Modal controls
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('open');
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (document.querySelector('.modal-backdrop.open')) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+        return;
+      }
+
+      switch (e.key) {
+        case 'ArrowRight':
+        case ' ':
+        case 'PageDown':
+          e.preventDefault();
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          e.preventDefault();
+          prevSlide();
+          break;
+        case 'f':
+        case 'F':
+          toggleFullscreen();
+          break;
+        case 'o':
+        case 'O':
+          openModal('grid-modal');
+          break;
+        case 'p':
+        case 'P':
+          openModal('notes-modal');
+          break;
+        case 'Escape':
+          if (document.fullscreenElement) {
+            document.exitFullscreen();
+          }
+          break;
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initDeck);
+  </script>
+</body>
+</html>
