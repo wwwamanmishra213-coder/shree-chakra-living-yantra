@@ -381,6 +381,7 @@ let innerLotusGroup; // 8 petals
 let mekhalaRingGroup; // 3 concentric rings (rotates)
 let trianglesGroup; // 9 Nava-Yoni triangles & 43 sub-triangles (Maha Meru)
 let binduCore; // Central diamond singularity
+let singularityTunnel; // 12-tier Escher recursive depth corridor
 let cosmicParticles;
 let mirrorFloor;
 
@@ -1011,6 +1012,30 @@ function buildBinduSingularity() {
   crossRay2.rotation.z = Math.PI / 2;
   crossRay2.position.z = 0.1;
   binduCore.add(crossRay2);
+
+  // 12-Tier Recursive Fractal Geometry Corridor (Escher Dimensional Depth Singularity)
+  singularityTunnel = new THREE.Group();
+  binduCore.add(singularityTunnel);
+  for (let k = 1; k <= 14; k++) {
+    const scale = Math.pow(0.82, k);
+    const zOffset = -k * 1.8;
+    const ringGeo = new THREE.RingGeometry(0.12 * scale, 2.6 * scale, 3);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: k % 2 === 0 ? 0xffd700 : 0x38bdf8,
+      transparent: true,
+      opacity: Math.max(0.08, 0.55 - k * 0.035),
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending
+    });
+    const tMesh1 = new THREE.Mesh(ringGeo, ringMat);
+    tMesh1.position.z = zOffset;
+    tMesh1.rotation.z = (k * Math.PI) / 6;
+    singularityTunnel.add(tMesh1);
+
+    const tMesh2 = tMesh1.clone();
+    tMesh2.rotation.z = (k * Math.PI) / 6 + Math.PI;
+    singularityTunnel.add(tMesh2);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1226,6 +1251,10 @@ function animate() {
     binduCore.rotation.y += 0.01;
     const s = 1.0 + pulse * 1.5;
     binduCore.scale.set(s, s, s);
+  }
+
+  if (singularityTunnel) {
+    singularityTunnel.rotation.z -= 0.006;
   }
 
   if (innerLotusGroup) {
