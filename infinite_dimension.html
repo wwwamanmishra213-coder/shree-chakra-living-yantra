@@ -294,6 +294,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 <!-- Navigation Links -->
 <div class="nav-actions">
+  <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
   <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
   <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
 </div>
@@ -962,6 +963,38 @@ function buildBinduSingularity() {
   });
   const flare = new THREE.Mesh(flareGeo, flareMat);
   binduCore.add(flare);
+
+  // Volumetric Light Rays Cylinder & Optical Corridor Shaft
+  const rayGeo = new THREE.CylinderGeometry(0.2, 14, 42, 32, 1, true);
+  const rayMat = new THREE.MeshBasicMaterial({
+    color: 0xffdf78,
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending
+  });
+  const rays = new THREE.Mesh(rayGeo, rayMat);
+  rays.rotation.x = Math.PI / 2;
+  rays.position.z = -18;
+  binduCore.add(rays);
+
+  // Secondary Anamorphic Cross Flare Rays
+  const crossGeo = new THREE.PlaneGeometry(16, 0.25);
+  const crossMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.6,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending
+  });
+  const crossRay1 = new THREE.Mesh(crossGeo, crossMat);
+  crossRay1.position.z = 0.1;
+  binduCore.add(crossRay1);
+
+  const crossRay2 = new THREE.Mesh(crossGeo, crossMat);
+  crossRay2.rotation.z = Math.PI / 2;
+  crossRay2.position.z = 0.1;
+  binduCore.add(crossRay2);
 }
 
 /* --------------------------------------------------------------------------
@@ -1093,13 +1126,50 @@ let frameCount = 0;
 let lastFpsTime = performance.now();
 const fpsCounter = document.getElementById('fps-counter');
 
+let hypnoticPushIn = true;
+let pushInProgress = 0.0;
+
+function toggleHypnoticPushIn() {
+  hypnoticPushIn = !hypnoticPushIn;
+  const btn = document.getElementById('btn-hypnotic-flight');
+  if (btn) {
+    btn.classList.toggle('active', hypnoticPushIn);
+    btn.textContent = hypnoticPushIn ? '🎬 HYPNOTIC PUSH-IN: ON' : '🎬 HYPNOTIC PUSH-IN: OFF';
+    btn.style.color = hypnoticPushIn ? '#38bdf8' : '#94a3b8';
+    btn.style.borderColor = hypnoticPushIn ? '#38bdf8' : 'rgba(255, 215, 0, 0.35)';
+  }
+}
+
 function animate() {
   requestAnimationFrame(animate);
 
   const delta = clock.getDelta();
   const elapsedTime = clock.getElapsedTime();
 
-  // 1. INDEPENDENT 360 ROTATION OF EACH 3D SACRED OBJECT
+  // 1. SLOW HYPNOTIC CINEMATIC CAMERA PUSH-IN TRAVELING INTO THE CENTER
+  if (hypnoticPushIn && controls.state === -1) {
+    pushInProgress += 0.0006;
+    if (pushInProgress >= 1.0) pushInProgress = 0.0;
+
+    const t = pushInProgress;
+    const easeT = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+    const startX = 0, startY = -48, startZ = 34;
+    const endX = 0, endY = -1.2, endZ = 9.2;
+
+    const curX = THREE.MathUtils.lerp(startX, endX, easeT);
+    const curY = THREE.MathUtils.lerp(startY, endY, easeT);
+    const curZ = THREE.MathUtils.lerp(startZ, endZ, easeT);
+
+    camera.position.set(curX, curY, curZ);
+    camera.lookAt(0, 0, 8.6);
+    controls.target.set(0, 0, 8.6);
+  }
+
+  // 2. INDEPENDENT 360 ROTATION OF SACRED OBJECTS IN OPPOSING DIRECTIONS
+  if (bhupuraGroup) {
+    bhupuraGroup.rotation.z += ringSpeed * 0.15;
+  }
   if (mekhalaRingGroup) {
     mekhalaRingGroup.rotation.z += ringSpeed;
   }

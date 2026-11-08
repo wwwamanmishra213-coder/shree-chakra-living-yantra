@@ -671,12 +671,13 @@ body, html {
 
   <!-- Center Edition Switcher Pills -->
   <div class="edition-pills">
-    <button class="pill-btn active" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE (BEST)</button>
+    <button class="pill-btn" id="tab-uservid" onclick="switchVisual('uservid')" style="border-color: #38bdf8; color: #38bdf8;">🎬 USER GOOGLE VIDS</button>
+    <button class="pill-btn active" id="tab-pushin" onclick="switchVisual('pushin')">🚀 CINEMATIC PUSH-IN</button>
+    <button class="pill-btn" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE (BEST)</button>
     <button class="pill-btn" id="tab-colored" onclick="switchVisual('colored')">📿 COLORED 360°</button>
     <button class="pill-btn" id="tab-masterpiece" onclick="switchVisual('masterpiece')">🌌 3D COSMIC</button>
     <button class="pill-btn" id="tab-lotus" onclick="switchVisual('lotus')">🪷 GOLDEN LOTUS</button>
     <button class="pill-btn" id="tab-shree" onclick="switchVisual('shree')">🕉 VEDIC CHAKRA</button>
-    <button class="pill-btn" id="tab-flower" onclick="switchVisual('flower')">🌸 FLOWER OF LIFE</button>
   </div>
 
   <!-- Right Actions -->
@@ -694,7 +695,11 @@ body, html {
     <!-- Live 60FPS Interactive Living Canvas -->
     <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
 
+    <!-- User Uploaded Google Vids Master Video -->
+    <video id="vid-uservid" class="artwork-img" src="user_google_vids.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
+
     <!-- Pre-rendered Looping GIFs -->
+    <img id="img-pushin" class="artwork-img" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-in 3D Flight GIF" style="display: none;">
     <img id="img-pinnacle" class="artwork-img" src="shree_chakra_pinnacle_360.gif" alt="The Pinnacle Shree Chakra 360 GIF" style="display: none;">
     <img id="img-colored" class="artwork-img" src="shree_chakra_colored_mantra_360.gif" alt="Colored Mantra 360 Rotation GIF" style="display: none;">
     <img id="img-masterpiece" class="artwork-img" src="shree_chakra_cosmic_masterpiece.gif" alt="Cosmic Shree Chakra Masterpiece GIF" style="display: none;">
@@ -986,7 +991,7 @@ body, html {
    APP STATE & 60FPS LIVING CANVAS ENGINE ("300 vs 1" ARCHITECTURE)
    ========================================================================== */
 let engineMode = 'canvas'; // 'canvas' or 'gif'
-let currentVisual = 'pinnacle'; // 'pinnacle', 'colored', 'masterpiece', 'shree', 'lotus', 'flower', 'ai'
+let currentVisual = 'pushin'; // 'pushin', 'pinnacle', 'colored', 'masterpiece', 'shree', 'lotus', 'flower', 'ai'
 let rotAngle = 0;
 let rotSpeed = 0.008;
 let rotDirection = 1;
@@ -1127,6 +1132,7 @@ function toggleAllRotation() {
 
 function setEngineMode(mode) {
   engineMode = mode;
+  const imgPushin = document.getElementById('img-pushin');
   const imgPinnacle = document.getElementById('img-pinnacle');
   const imgColored = document.getElementById('img-colored');
   const imgMasterpiece = document.getElementById('img-masterpiece');
@@ -1139,6 +1145,7 @@ function setEngineMode(mode) {
     btnModeCanvas.classList.add('active');
     btnModeGif.classList.remove('active');
     sacredCanvas.style.display = 'block';
+    if (imgPushin) imgPushin.style.display = 'none';
     if (imgPinnacle) imgPinnacle.style.display = 'none';
     if (imgColored) imgColored.style.display = 'none';
     imgMasterpiece.style.display = 'none';
@@ -1150,6 +1157,7 @@ function setEngineMode(mode) {
     btnModeGif.classList.add('active');
     btnModeCanvas.classList.remove('active');
     sacredCanvas.style.display = 'none';
+    if (imgPushin) imgPushin.style.display = 'none';
     if (imgPinnacle) imgPinnacle.style.display = 'none';
     if (imgColored) imgColored.style.display = 'none';
     imgMasterpiece.style.display = 'none';
@@ -1158,7 +1166,8 @@ function setEngineMode(mode) {
     imgFlower.style.display = 'none';
     imgAi.style.display = 'none';
 
-    if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
+    if (currentVisual === 'pushin' && imgPushin) imgPushin.style.display = 'block';
+    else if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
     else if (currentVisual === 'colored' && imgColored) imgColored.style.display = 'block';
     else if (currentVisual === 'masterpiece') imgMasterpiece.style.display = 'block';
     else if (currentVisual === 'shree') imgShree.style.display = 'block';
@@ -1191,7 +1200,10 @@ function switchVisual(type) {
   if (activeTab) activeTab.classList.add('active');
 
   const downloadBtn = document.getElementById('download-current-btn');
-  if (type === 'pinnacle') {
+  if (type === 'pushin') {
+    downloadBtn.href = 'shree_chakra_cinematic_pushin.gif';
+    downloadBtn.setAttribute('download', 'shree_chakra_cinematic_pushin.gif');
+  } else if (type === 'pinnacle') {
     downloadBtn.href = 'shree_chakra_pinnacle_360.gif';
     downloadBtn.setAttribute('download', 'shree_chakra_pinnacle_360.gif');
   } else if (type === 'colored') {
@@ -1221,6 +1233,15 @@ function switchVisual(type) {
 
 /* Master visual configurations */
 const artConfigs = {
+  pushin: {
+    src: 'shree_chakra_cinematic_pushin.jpg',
+    cx: 384,
+    cy: 683,
+    rInner: 155,
+    rOuter: 385,
+    rLotus16: 310,
+    rLotus8: 230
+  },
   pinnacle: {
     src: 'shree_chakra_pinnacle_masterpiece.jpg',
     cx: 384,
@@ -1395,6 +1416,7 @@ function initLayersFor(type) {
   };
 }
 
+initLayersFor('pushin');
 initLayersFor('pinnacle');
 initLayersFor('colored');
 initLayersFor('masterpiece');
