@@ -584,7 +584,8 @@ body, html {
 
   <!-- Center Edition Switcher Pills -->
   <div class="edition-pills">
-    <button class="pill-btn active" id="tab-shree" onclick="switchVisual('shree')">👑 VEDIC CHAKRA</button>
+    <button class="pill-btn active" id="tab-masterpiece" onclick="switchVisual('masterpiece')">🌌 COSMIC MASTERPIECE</button>
+    <button class="pill-btn" id="tab-shree" onclick="switchVisual('shree')">👑 VEDIC CHAKRA</button>
     <button class="pill-btn" id="tab-lotus" onclick="switchVisual('lotus')">🪷 GOLDEN LOTUS</button>
     <button class="pill-btn" id="tab-flower" onclick="switchVisual('flower')">🌸 FLOWER OF LIFE</button>
     <button class="pill-btn" id="tab-ai" onclick="switchVisual('ai')">✨ 3D MAHA MERU</button>
@@ -605,6 +606,7 @@ body, html {
     <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
 
     <!-- Pre-rendered Looping GIFs -->
+    <img id="img-masterpiece" class="artwork-img" src="shree_chakra_cosmic_masterpiece.gif" alt="Cosmic Shree Chakra Masterpiece GIF" style="display: none;">
     <img id="img-shree" class="artwork-img" src="sri_yantra_momentum.gif" alt="Master Vedic Shree Chakra GIF" style="display: none;">
     <img id="img-lotus" class="artwork-img" src="golden_lotus_awakening.gif" alt="Golden Lotus Awakening Mandala GIF" style="display: none;">
     <img id="img-flower" class="artwork-img" src="spiral_flower_of_life_rotation.gif" alt="Spiral Flower of Life GIF" style="display: none;">
@@ -775,7 +777,7 @@ body, html {
    APP STATE & 60FPS LIVING CANVAS ENGINE ("300 vs 1" ARCHITECTURE)
    ========================================================================== */
 let engineMode = 'canvas'; // 'canvas' or 'gif'
-let currentVisual = 'shree'; // 'shree', 'lotus', 'flower', 'ai'
+let currentVisual = 'masterpiece'; // 'masterpiece', 'shree', 'lotus', 'flower', 'ai'
 let rotAngle = 0;
 let rotSpeed = 0.008;
 let rotDirection = 1;
@@ -796,6 +798,7 @@ function toggleScriptureDrawer() {
 
 function setEngineMode(mode) {
   engineMode = mode;
+  const imgMasterpiece = document.getElementById('img-masterpiece');
   const imgShree = document.getElementById('img-shree');
   const imgLotus = document.getElementById('img-lotus');
   const imgFlower = document.getElementById('img-flower');
@@ -805,6 +808,7 @@ function setEngineMode(mode) {
     btnModeCanvas.classList.add('active');
     btnModeGif.classList.remove('active');
     sacredCanvas.style.display = 'block';
+    imgMasterpiece.style.display = 'none';
     imgShree.style.display = 'none';
     imgLotus.style.display = 'none';
     imgFlower.style.display = 'none';
@@ -813,12 +817,14 @@ function setEngineMode(mode) {
     btnModeGif.classList.add('active');
     btnModeCanvas.classList.remove('active');
     sacredCanvas.style.display = 'none';
+    imgMasterpiece.style.display = 'none';
     imgShree.style.display = 'none';
     imgLotus.style.display = 'none';
     imgFlower.style.display = 'none';
     imgAi.style.display = 'none';
 
-    if (currentVisual === 'shree') imgShree.style.display = 'block';
+    if (currentVisual === 'masterpiece') imgMasterpiece.style.display = 'block';
+    else if (currentVisual === 'shree') imgShree.style.display = 'block';
     else if (currentVisual === 'lotus') imgLotus.style.display = 'block';
     else if (currentVisual === 'flower') imgFlower.style.display = 'block';
     else imgAi.style.display = 'block';
@@ -848,7 +854,10 @@ function switchVisual(type) {
   if (activeTab) activeTab.classList.add('active');
 
   const downloadBtn = document.getElementById('download-current-btn');
-  if (type === 'shree') {
+  if (type === 'masterpiece') {
+    downloadBtn.href = 'shree_chakra_cosmic_masterpiece.gif';
+    downloadBtn.setAttribute('download', 'shree_chakra_cosmic_masterpiece.gif');
+  } else if (type === 'shree') {
     downloadBtn.href = 'sri_yantra_momentum.gif';
     downloadBtn.setAttribute('download', 'sri_yantra_momentum.gif');
   } else if (type === 'lotus') {
@@ -869,6 +878,13 @@ function switchVisual(type) {
 
 /* Master visual configurations */
 const artConfigs = {
+  masterpiece: {
+    src: 'shree_chakra_cosmic_masterpiece.jpg',
+    cx: 410,
+    cy: 675,
+    rInner: 180,
+    rOuter: 320
+  },
   shree: {
     src: 'sri-yantra.png',
     cx: 284,
@@ -956,6 +972,7 @@ function initLayersFor(type) {
   };
 }
 
+initLayersFor('masterpiece');
 initLayersFor('shree');
 initLayersFor('lotus');
 initLayersFor('flower');
