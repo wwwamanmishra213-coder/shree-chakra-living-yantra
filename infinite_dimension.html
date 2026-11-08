@@ -350,11 +350,31 @@ input[type="range"]::-webkit-slider-thumb {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 6px;
 }
+
+/* 35mm Cinematic Vignette Overlay */
+.cinematic-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(circle at center, transparent 38%, rgba(3, 0, 8, 0.5) 75%, rgba(1, 0, 4, 0.92) 100%);
+  mix-blend-mode: multiply;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.cinematic-vignette.disabled {
+  opacity: 0;
+}
 </style>
 </head>
 <body>
 
 <div id="canvas-container"></div>
+<div id="vignette-overlay" class="cinematic-vignette"></div>
 
 <!-- Holographic Sacred Chakra Inspector Card -->
 <div id="chakra-inspector-hud" class="inspector-hud">
@@ -374,6 +394,7 @@ input[type="range"]::-webkit-slider-thumb {
 
   <div class="nav-actions">
     <a href="slides.html" class="nav-link-btn" style="border-color: #ffd700; color: #ffd700;">📊 SLIDES DECK</a>
+    <button class="nav-link-btn" id="btn-snapshot" onclick="take4KSnapshot()" style="border-color: #f59e0b; color: #fbbf24;">📸 4K SNAPSHOT</button>
     <button class="nav-link-btn" id="btn-vertical-fit" onclick="toggleVerticalFit()">📱 VERTICAL FIT (9:16)</button>
     <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
     <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
@@ -414,6 +435,7 @@ input[type="range"]::-webkit-slider-thumb {
   <button class="hud-btn" id="btn-wireframe" onclick="toggleWireframe()" title="Toggle Holographic Wireframe Edges">⚡ EDGES</button>
   <button class="hud-btn active" id="btn-godrays" onclick="toggleGodRays()" title="Toggle Celestial Volumetric Light Shafts">✨ GOD RAYS</button>
   <button class="hud-btn active" id="btn-lensflare" onclick="toggleLensFlare()" title="Toggle Anamorphic Lens Flare">🌈 FLARE</button>
+  <button class="hud-btn active" id="btn-vignette" onclick="toggleVignette()" title="Toggle 35mm Cinematic Radial Vignette">🎬 35MM</button>
 
   <div class="hud-slider-group">
     <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--gold-primary);">THEME:</span>
@@ -684,7 +706,7 @@ function init() {
   // Monumental symmetrical three-quarter cinematic framing
   camera.position.set(0, -32, 22);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1455,6 +1477,63 @@ function toggleLensFlare() {
   if (lensFlareGroup) lensFlareGroup.visible = showLensFlare;
   const btn = document.getElementById('btn-lensflare');
   if (btn) btn.classList.toggle('active', showLensFlare);
+}
+
+let showVignette = true;
+function toggleVignette() {
+  showVignette = !showVignette;
+  const overlay = document.getElementById('vignette-overlay');
+  const btn = document.getElementById('btn-vignette');
+  if (overlay) overlay.classList.toggle('disabled', !showVignette);
+  if (btn) btn.classList.toggle('active', showVignette);
+}
+
+function take4KSnapshot() {
+  const btn = document.getElementById('btn-snapshot');
+  const originalText = btn ? btn.textContent : '📸 4K SNAPSHOT';
+  if (btn) btn.textContent = '⏳ CAPTURING 4K...';
+
+  setTimeout(() => {
+    const containerEl = document.getElementById('canvas-container');
+    const origWidth = containerEl.clientWidth || window.innerWidth;
+    const origHeight = containerEl.clientHeight || window.innerHeight;
+    const origAspect = camera.aspect;
+    const origPixelRatio = renderer.getPixelRatio();
+
+    const targetW = 3840;
+    const targetH = 2160;
+
+    try {
+      renderer.setPixelRatio(1);
+      renderer.setSize(targetW, targetH, false);
+      camera.aspect = targetW / targetH;
+      camera.updateProjectionMatrix();
+
+      // Force high-res render pass
+      renderer.render(scene, camera);
+
+      // Extract uncompressed PNG
+      const dataUrl = renderer.domElement.toDataURL('image/png', 1.0);
+      const link = document.createElement('a');
+      const now = new Date();
+      const ts = now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      link.download = `shree_chakra_infinite_dimension_4k_${ts}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (err) {
+      console.error('Failed to capture 4K snapshot:', err);
+      alert('4K snapshot note: ' + err.message);
+    } finally {
+      renderer.setPixelRatio(origPixelRatio);
+      renderer.setSize(origWidth, origHeight, true);
+      camera.aspect = origAspect;
+      camera.updateProjectionMatrix();
+      renderer.render(scene, camera);
+      if (btn) btn.textContent = originalText;
+    }
+  }, 60);
 }
 
 let currentTheme = 'gold';
