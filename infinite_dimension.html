@@ -415,6 +415,13 @@ input[type="range"]::-webkit-slider-thumb {
   <button class="hud-btn active" id="btn-godrays" onclick="toggleGodRays()" title="Toggle Celestial Volumetric Light Shafts">✨ GOD RAYS</button>
   <button class="hud-btn active" id="btn-lensflare" onclick="toggleLensFlare()" title="Toggle Anamorphic Lens Flare">🌈 FLARE</button>
 
+  <div class="hud-slider-group">
+    <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--gold-primary);">THEME:</span>
+    <button class="hud-btn active" id="btn-theme-gold" onclick="setMaterialTheme('gold')">👑 GOLD</button>
+    <button class="hud-btn" id="btn-theme-amethyst" onclick="setMaterialTheme('amethyst')">💎 AMETHYST</button>
+    <button class="hud-btn" id="btn-theme-shakti" onclick="setMaterialTheme('shakti')">🔥 SHAKTI</button>
+  </div>
+
   <!-- Audio Player Pill inside Dock -->
   <div class="audio-hud">
     <button class="btn-play-round" id="btn-audio-play" onclick="toggleAudio()" title="Play Rigvedic Shree Suktam Recitation">▶</button>
@@ -1448,6 +1455,43 @@ function toggleLensFlare() {
   if (lensFlareGroup) lensFlareGroup.visible = showLensFlare;
   const btn = document.getElementById('btn-lensflare');
   if (btn) btn.classList.toggle('active', showLensFlare);
+}
+
+let currentTheme = 'gold';
+function setMaterialTheme(theme) {
+  currentTheme = theme;
+  document.querySelectorAll('#btn-theme-gold, #btn-theme-amethyst, #btn-theme-shakti').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-theme-' + theme);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  if (theme === 'gold') {
+    matGold.color.setHex(0xf5b041);
+    matGold.emissive.setHex(0x5a3806);
+    matObsidian.color.setHex(0x05010a);
+    matAmethyst.color.setHex(0x9333ea);
+    matCyanCrystal.color.setHex(0x06b6d4);
+    matEdgeGold.color.setHex(0xffd700);
+    matEdgeCyan.color.setHex(0x00f0ff);
+    if (scene && scene.fog) scene.fog.color.setHex(0x030008);
+  } else if (theme === 'amethyst') {
+    matGold.color.setHex(0xd8b4fe);
+    matGold.emissive.setHex(0x3b0764);
+    matObsidian.color.setHex(0x19082b);
+    matAmethyst.color.setHex(0xc084fc);
+    matCyanCrystal.color.setHex(0xe879f9);
+    matEdgeGold.color.setHex(0xe9d5ff);
+    matEdgeCyan.color.setHex(0xf472b6);
+    if (scene && scene.fog) scene.fog.color.setHex(0x0e021a);
+  } else if (theme === 'shakti') {
+    matGold.color.setHex(0xff2a6d);
+    matGold.emissive.setHex(0x4c0519);
+    matObsidian.color.setHex(0x110209);
+    matAmethyst.color.setHex(0xf43f5e);
+    matCyanCrystal.color.setHex(0xfb7185);
+    matEdgeGold.color.setHex(0xff6b9d);
+    matEdgeCyan.color.setHex(0xff2a6d);
+    if (scene && scene.fog) scene.fog.color.setHex(0x16010a);
+  }
 }
 
 function toggleFullscreen() {
