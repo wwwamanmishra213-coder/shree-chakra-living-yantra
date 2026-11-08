@@ -425,6 +425,93 @@ body, html {
 }
 
 /* ==========================================================================
+   SLIDE-OUT SACRED MATRIX & LAYER CONTROLLER DRAWER (LEFT SIDE)
+   ========================================================================== */
+#matrix-drawer {
+  position: fixed;
+  top: 0;
+  left: -520px;
+  width: 460px;
+  max-width: 90vw;
+  height: 100vh;
+  background: rgba(10, 4, 20, 0.96);
+  border-right: 1px solid rgba(255, 215, 0, 0.35);
+  backdrop-filter: blur(24px);
+  z-index: 100;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 15px 0 50px rgba(0, 0, 0, 0.9);
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#matrix-drawer.open {
+  left: 0;
+}
+
+.matrix-ctrl-card {
+  background: rgba(22, 11, 42, 0.75);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.matrix-ctrl-card:hover {
+  border-color: rgba(255, 215, 0, 0.45);
+  background: rgba(28, 14, 52, 0.85);
+}
+
+.matrix-ctrl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+
+.matrix-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  gap: 10px;
+}
+
+.matrix-ctrl-row input[type="range"] {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 215, 0, 0.2);
+  accent-color: var(--gold-primary);
+  border-radius: 2px;
+}
+
+.matrix-btn-mini {
+  padding: 3px 8px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #fef08a;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.matrix-btn-mini.active {
+  background: var(--gold-primary);
+  color: #030008;
+  font-weight: 700;
+}
+
+/* ==========================================================================
    SLIDE-OUT SCRIPTURE DRAWER (RIGVEDIC SHREE SUKTAM 16 VERSES)
    ========================================================================== */
 #scripture-drawer {
@@ -595,6 +682,7 @@ body, html {
   <!-- Right Actions -->
   <div class="nav-actions">
     <a href="infinite_dimension.html" class="nav-btn special" title="Launch 3D WebGL Three.js Sacred Architecture">🌌 3D DIMENSION</a>
+    <button class="nav-btn" onclick="toggleMatrixDrawer()" title="Granular Multi-Layer Matrix Controller">🎛 MATRIX</button>
     <button class="nav-btn" onclick="toggleScriptureDrawer()">📜 16 VERSES</button>
     <button class="nav-btn" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
   </div>
@@ -646,11 +734,128 @@ body, html {
     <button class="btn-icon" id="btn-reverse" onclick="toggleDirection()" title="Change Rotation Direction">↻</button>
     <button class="btn-icon active" id="btn-resonance" onclick="toggleAudioResonance()" title="Audio Reactive Breathing Pulse">✨ PULSE</button>
     <button class="btn-icon active" id="btn-all-rotation" onclick="toggleAllRotation()" title="Toggle 360 Rotation of Each Object vs Circle Only">🔄 360° ALL</button>
+    <button class="btn-icon" id="btn-tunnel-dock" onclick="toggleTunnelZoom()" title="Infinite Dimensional Fractal Depth Corridor">🌀 TUNNEL</button>
+    <button class="btn-icon" id="btn-record-dock" onclick="recordCanvasLoop(6)" title="Record Lossless 60FPS Video Loop">🎥 60FPS VIDEO</button>
   </div>
 
   <!-- Download GIF Link -->
   <a id="download-current-btn" class="btn-dl-dock" href="sri_yantra_momentum.gif" download="sri_yantra_momentum.gif">⬇ DOWNLOAD .GIF</a>
 </footer>
+
+<!-- Slide-Out Sacred Matrix Layer Controller Drawer (Left Side) -->
+<aside id="matrix-drawer">
+  <div class="drawer-header">
+    <h2 class="drawer-title" style="font-size: 1.15rem;">🎛 SACRED MATRIX CONTROLLER</h2>
+    <button class="drawer-close-btn" onclick="toggleMatrixDrawer()">✕</button>
+  </div>
+  <p style="font-family: var(--font-mono); font-size: 0.65rem; color: #94a3b8; margin-bottom: 14px;">Granular Speed, Direction, and Dimensional Controls per Object</p>
+
+  <div class="verses-scroll-area">
+    <!-- 1. Outer Bhupura -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>1. BHUPURA CITADEL (OUTER GATE)</span>
+        <input type="checkbox" id="chk-bhupura" checked onchange="updateLayerVisibility('bhupura', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>ORBIT:</span>
+        <input type="range" id="layer-speed-bhupura" min="-20" max="20" value="0" oninput="updateLayerSpeed('bhupura', this.value)">
+        <span id="lbl-bhupura">0.0x</span>
+        <button class="matrix-btn-mini" onclick="toggleLayerDir('bhupura')">↻/↺</button>
+      </div>
+    </div>
+
+    <!-- 2. Golden Sanskrit Mantra Ring -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>2. SANSKRIT MANTRA & PRANA RING</span>
+        <input type="checkbox" id="chk-mantra" checked onchange="updateLayerVisibility('mantra', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>SPEED:</span>
+        <input type="range" id="layer-speed-mantra" min="-30" max="30" value="10" oninput="updateLayerSpeed('mantra', this.value)">
+        <span id="lbl-mantra">1.0x</span>
+        <button class="matrix-btn-mini" onclick="toggleLayerDir('mantra')">↻/↺</button>
+      </div>
+    </div>
+
+    <!-- 3. 16-Petal Sapphire/Amethyst Lotus -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>3. 16-PETAL LOTUS (AMETHYST & SAPPHIRE)</span>
+        <input type="checkbox" id="chk-lotus16" checked onchange="updateLayerVisibility('lotus16', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>SPEED:</span>
+        <input type="range" id="layer-speed-lotus16" min="-30" max="30" value="-8" oninput="updateLayerSpeed('lotus16', this.value)">
+        <span id="lbl-lotus16">-0.8x</span>
+        <button class="matrix-btn-mini" onclick="toggleLayerDir('lotus16')">↻/↺</button>
+      </div>
+    </div>
+
+    <!-- 4. 8-Petal Colombian Emerald Lotus -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>4. 8-PETAL LOTUS (EMERALD CRYSTAL)</span>
+        <input type="checkbox" id="chk-lotus8" checked onchange="updateLayerVisibility('lotus8', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>SPEED:</span>
+        <input type="range" id="layer-speed-lotus8" min="-30" max="30" value="6" oninput="updateLayerSpeed('lotus8', this.value)">
+        <span id="lbl-lotus8">0.6x</span>
+        <button class="matrix-btn-mini" onclick="toggleLayerDir('lotus8')">↻/↺</button>
+      </div>
+    </div>
+
+    <!-- 5. 43 Nava-Yoni Ruby Triangles Core -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>5. 43 NAVA-YONI TRIANGLES (RUBY & GOLD)</span>
+        <input type="checkbox" id="chk-triangles" checked onchange="updateLayerVisibility('triangles', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>SPEED:</span>
+        <input type="range" id="layer-speed-triangles" min="-30" max="30" value="-4" oninput="updateLayerSpeed('triangles', this.value)">
+        <span id="lbl-triangles">-0.4x</span>
+        <button class="matrix-btn-mini" onclick="toggleLayerDir('triangles')">↻/↺</button>
+      </div>
+    </div>
+
+    <!-- 6. Central Bindu Singularity -->
+    <div class="matrix-ctrl-card">
+      <div class="matrix-ctrl-header">
+        <span>6. BINDU SINGULARITY & PRISMATIC FLARE</span>
+        <input type="checkbox" id="chk-bindu" checked onchange="updateLayerVisibility('bindu', this.checked)">
+      </div>
+      <div class="matrix-ctrl-row">
+        <span>FLARE SIZE:</span>
+        <input type="range" id="bindu-flare-slider" min="10" max="100" value="40" oninput="updateBinduFlare(this.value)">
+        <span id="lbl-bindu">40px</span>
+      </div>
+    </div>
+
+    <!-- 7. Infinite Dimensional Depth Controls -->
+    <div class="matrix-ctrl-card" style="border-color: rgba(56, 189, 248, 0.4);">
+      <div class="matrix-ctrl-header" style="color: var(--cyan-primary);">
+        <span>🌀 INFINITE TUNNEL ILLUSION</span>
+        <button class="matrix-btn-mini" id="btn-matrix-tunnel" onclick="toggleTunnelZoom()">ACTIVATE</button>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.62rem; color: #94a3b8;">Recursive cosmic perspective corridor flying into the Bindu singularity.</p>
+    </div>
+
+    <!-- 8. Lossless 60FPS Video Export -->
+    <div class="matrix-ctrl-card" style="border-color: rgba(245, 158, 11, 0.4);">
+      <div class="matrix-ctrl-header" style="color: var(--gold-primary);">
+        <span>🎥 LOSSLESS 60FPS EXPORTER</span>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 4px;">
+        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(4)">4 SECONDS</button>
+        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(8)">8 SECONDS</button>
+        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(15)">15 SECONDS</button>
+      </div>
+    </div>
+  </div>
+</aside>
 
 <!-- Slide-Out Scripture Drawer (16 Verses) -->
 <aside id="scripture-drawer">
@@ -800,6 +1005,116 @@ const scriptureDrawer = document.getElementById('scripture-drawer');
 
 function toggleScriptureDrawer() {
   scriptureDrawer.classList.toggle('open');
+}
+
+const matrixDrawer = document.getElementById('matrix-drawer');
+function toggleMatrixDrawer() {
+  matrixDrawer.classList.toggle('open');
+}
+
+// Granular Layer Matrix State
+const layerControls = {
+  bhupura: { visible: true, speed: 0.0, dir: 1 },
+  mantra: { visible: true, speed: 1.0, dir: 1 },
+  lotus16: { visible: true, speed: 0.8, dir: -1 },
+  lotus8: { visible: true, speed: 0.6, dir: 1 },
+  triangles: { visible: true, speed: 0.4, dir: -1 },
+  bindu: { visible: true, size: 40 }
+};
+
+function updateLayerVisibility(layer, isVisible) {
+  if (layerControls[layer]) layerControls[layer].visible = isVisible;
+}
+
+function updateLayerSpeed(layer, val) {
+  if (layerControls[layer]) {
+    const s = parseFloat(val) / 10.0;
+    layerControls[layer].speed = Math.abs(s);
+    layerControls[layer].dir = s >= 0 ? 1 : -1;
+    const lbl = document.getElementById('lbl-' + layer);
+    if (lbl) lbl.textContent = s.toFixed(1) + 'x';
+  }
+}
+
+function toggleLayerDir(layer) {
+  if (layerControls[layer]) {
+    layerControls[layer].dir *= -1;
+    const curSpeed = layerControls[layer].speed * layerControls[layer].dir;
+    const slider = document.getElementById('layer-speed-' + layer);
+    if (slider) slider.value = Math.round(curSpeed * 10);
+    const lbl = document.getElementById('lbl-' + layer);
+    if (lbl) lbl.textContent = curSpeed.toFixed(1) + 'x';
+  }
+}
+
+function updateBinduFlare(val) {
+  layerControls.bindu.size = parseFloat(val);
+  const lbl = document.getElementById('lbl-bindu');
+  if (lbl) lbl.textContent = val + 'px';
+}
+
+// Infinite Dimensional Depth Tunnel Zoom
+let tunnelZoomActive = false;
+let tunnelProgress = 0;
+
+function toggleTunnelZoom() {
+  tunnelZoomActive = !tunnelZoomActive;
+  const btnDock = document.getElementById('btn-tunnel-dock');
+  const btnMatrix = document.getElementById('btn-matrix-tunnel');
+  if (btnDock) btnDock.classList.toggle('active', tunnelZoomActive);
+  if (btnMatrix) {
+    btnMatrix.classList.toggle('active', tunnelZoomActive);
+    btnMatrix.textContent = tunnelZoomActive ? 'ACTIVE' : 'ACTIVATE';
+  }
+}
+
+// Lossless 60FPS Video Recorder
+let mediaRecorder = null;
+let recordedChunks = [];
+let isRecording = false;
+
+function recordCanvasLoop(durationSec = 6) {
+  if (isRecording) return;
+  const stream = sacredCanvas.captureStream(60);
+  let mimeType = 'video/webm;codecs=vp9';
+  if (!MediaRecorder.isTypeSupported(mimeType)) {
+    mimeType = 'video/webm';
+  }
+  
+  recordedChunks = [];
+  try {
+    mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 16000000 });
+  } catch(e) {
+    mediaRecorder = new MediaRecorder(stream);
+  }
+  
+  mediaRecorder.ondataavailable = (e) => {
+    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+  };
+  
+  mediaRecorder.onstop = () => {
+    isRecording = false;
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shree_chakra_60fps_${currentVisual}.webm`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const recDock = document.getElementById('btn-record-dock');
+    if (recDock) recDock.textContent = '🎥 60FPS VIDEO';
+  };
+  
+  isRecording = true;
+  mediaRecorder.start();
+  const recDock = document.getElementById('btn-record-dock');
+  if (recDock) recDock.textContent = '🔴 RECORDING...';
+  
+  setTimeout(() => {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+    }
+  }, durationSec * 1000);
 }
 
 function toggleAllRotation() {
@@ -1207,8 +1522,18 @@ function renderLoop(time) {
 
   ctx.clearRect(0, 0, w, h);
 
-  // 1. Part 1: Outer Border -> STATIONARY
-  ctx.drawImage(offBg, 0, 0);
+  // 1. Part 1: Outer Border -> Bhupura
+  if (layerControls.bhupura.visible) {
+    if (layerControls.bhupura.speed !== 0) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * layerControls.bhupura.speed * layerControls.bhupura.dir);
+      ctx.drawImage(offBg, -cx, -cy);
+      ctx.restore();
+    } else {
+      ctx.drawImage(offBg, 0, 0);
+    }
+  }
 
   // 2. Audio Resonance & Organic Breathing
   let breath = 1.0;
@@ -1223,82 +1548,118 @@ function renderLoop(time) {
     breath += Math.sin(time * 0.002) * 0.01;
   }
 
-  // 3. Multi-Layer 360 Rotation or Circle Only
+  // 3. Multi-Layer 360 Rotation or Circle Only with Granular Layer Matrix
+  const sMantra = layerControls.mantra.speed * layerControls.mantra.dir;
+  const sL16 = layerControls.lotus16.speed * layerControls.lotus16.dir;
+  const sL8 = layerControls.lotus8.speed * layerControls.lotus8.dir;
+  const sTri = layerControls.triangles.speed * layerControls.triangles.dir;
+
   if (allRotationEnabled && offLotus16 && offLotus8) {
-    // 360 ROTATION OF EACH OBJECT
-    // A. Outer Mantra Ring (Clockwise 360)
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotAngle);
-    ctx.drawImage(offRing, -cx, -cy);
-    ctx.restore();
+    // A. Outer Mantra Ring
+    if (layerControls.mantra.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * sMantra);
+      ctx.drawImage(offRing, -cx, -cy);
+      ctx.restore();
+    }
 
-    // B. 16-Petal Lotus (Counter-Clockwise 360)
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-rotAngle * 0.75);
-    ctx.drawImage(offLotus16, -cx, -cy);
-    ctx.restore();
+    // B. 16-Petal Lotus
+    if (layerControls.lotus16.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * sL16);
+      ctx.drawImage(offLotus16, -cx, -cy);
+      ctx.restore();
+    }
 
-    // C. 8-Petal Lotus (Clockwise 360)
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotAngle * 0.55);
-    ctx.drawImage(offLotus8, -cx, -cy);
-    ctx.restore();
+    // C. 8-Petal Lotus
+    if (layerControls.lotus8.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * sL8);
+      ctx.drawImage(offLotus8, -cx, -cy);
+      ctx.restore();
+    }
 
-    // D. Core Triangles (Counter-Clockwise 360 + 432Hz Respiration)
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-rotAngle * 0.4);
-    ctx.scale(breath, breath);
-    ctx.drawImage(offCore, -cx, -cy);
-    ctx.restore();
+    // D. Core Triangles
+    if (layerControls.triangles.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * sTri);
+      ctx.scale(breath, breath);
+      ctx.drawImage(offCore, -cx, -cy);
+      ctx.restore();
+    }
   } else {
-    // CIRCLE ONLY ROTATION
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotAngle);
-    ctx.drawImage(offRing, -cx, -cy);
-    ctx.restore();
-
-    if (offLotus16) ctx.drawImage(offLotus16, 0, 0);
-    if (offLotus8) ctx.drawImage(offLotus8, 0, 0);
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(breath, breath);
-    ctx.drawImage(offCore, -cx, -cy);
-    ctx.restore();
+    // Circle only rotation
+    if (layerControls.mantra.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotAngle * sMantra);
+      ctx.drawImage(offRing, -cx, -cy);
+      ctx.restore();
+    }
+    if (layerControls.lotus16.visible && offLotus16) ctx.drawImage(offLotus16, 0, 0);
+    if (layerControls.lotus8.visible && offLotus8) ctx.drawImage(offLotus8, 0, 0);
+    if (layerControls.triangles.visible) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(breath, breath);
+      ctx.drawImage(offCore, -cx, -cy);
+      ctx.restore();
+    }
   }
 
-  // 4. Overlaid Dynamic Curved Sanskrit Mantras (Revolving in 360)
-  if (currentVisual === 'colored' || currentVisual === 'masterpiece' || currentVisual === 'shree') {
-    drawCurvedMantra(ctx, SANSKRIT_MANTRA_OUTER, cx, cy, (rOut || 200) - 10, rotAngle * 1.25, '#fff1a8', 'rgba(255, 215, 0, 0.9)');
-    drawCurvedMantra(ctx, SANSKRIT_MANTRA_INNER, cx, cy, (rL8 || 120) - 8, -rotAngle * 1.6, '#ffd700', 'rgba(255, 180, 0, 0.85)');
+  // 4. Overlaid Dynamic Curved Sanskrit Mantras
+  if ((currentVisual === 'pinnacle' || currentVisual === 'colored' || currentVisual === 'masterpiece' || currentVisual === 'shree') && layerControls.mantra.visible) {
+    drawCurvedMantra(ctx, SANSKRIT_MANTRA_OUTER, cx, cy, (rOut || 200) - 10, rotAngle * 1.25 * sMantra, '#fff1a8', 'rgba(255, 215, 0, 0.9)');
+    drawCurvedMantra(ctx, SANSKRIT_MANTRA_INNER, cx, cy, (rL8 || 120) - 8, -rotAngle * 1.6 * sL8, '#ffd700', 'rgba(255, 180, 0, 0.85)');
   }
 
-  // 5. Central Singularity Divine Flare & Rainbow Caustics
-  ctx.save();
-  const radius = 35 * (1.0 + energy * 0.6);
-  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-  grad.addColorStop(0, `rgba(255, 255, 220, ${0.75 + energy * 0.25})`);
-  grad.addColorStop(0.3, `rgba(255, 215, 0, ${0.45 + energy * 0.3})`);
-  grad.addColorStop(0.7, `rgba(239, 68, 68, ${0.25 + energy * 0.2})`);
-  grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.fill();
+  // 5. Infinite Dimensional Depth Tunnel Zoom Corridor
+  if (tunnelZoomActive) {
+    tunnelProgress += 0.005 * (rotSpeed / 0.008);
+    if (tunnelProgress >= 1.0) tunnelProgress -= 1.0;
+    for (let p = 2; p >= 0; p--) {
+      const pRatio = (tunnelProgress + p / 3.0) % 1.0;
+      const tScale = Math.pow(pRatio, 2.0) * 2.2 + 0.05;
+      const tAlpha = Math.sin(pRatio * Math.PI) * 0.72;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(tScale, tScale);
+      ctx.rotate(rotAngle * (p % 2 === 0 ? 0.35 : -0.35));
+      ctx.globalAlpha = tAlpha;
+      ctx.drawImage(offCore, -cx, -cy);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1.0;
+  }
 
-  // Anamorphic flare ray
-  ctx.strokeStyle = `rgba(255, 250, 200, ${0.4 + energy * 0.4})`;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(cx - radius * 3, cy);
-  ctx.lineTo(cx + radius * 3, cy);
-  ctx.stroke();
-  ctx.restore();
+  // 6. Central Singularity Divine Flare & Rainbow Caustics
+  if (layerControls.bindu.visible) {
+    ctx.save();
+    const baseR = layerControls.bindu.size || 35;
+    const radius = baseR * (1.0 + energy * 0.6);
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    grad.addColorStop(0, `rgba(255, 255, 220, ${0.85 + energy * 0.15})`);
+    grad.addColorStop(0.3, `rgba(255, 215, 0, ${0.5 + energy * 0.3})`);
+    grad.addColorStop(0.7, `rgba(239, 68, 68, ${0.25 + energy * 0.2})`);
+    grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Anamorphic flare ray
+    ctx.strokeStyle = `rgba(255, 250, 200, ${0.5 + energy * 0.4})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - radius * 3, cy);
+    ctx.lineTo(cx + radius * 3, cy);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 requestAnimationFrame(renderLoop);
