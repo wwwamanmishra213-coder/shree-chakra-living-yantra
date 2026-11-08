@@ -1140,6 +1140,29 @@ function setEngineMode(mode) {
   const imgLotus = document.getElementById('img-lotus');
   const imgFlower = document.getElementById('img-flower');
   const imgAi = document.getElementById('img-ai');
+  const vidUservid = document.getElementById('vid-uservid');
+
+  if (currentVisual === 'uservid') {
+    sacredCanvas.style.display = 'none';
+    if (imgPushin) imgPushin.style.display = 'none';
+    if (imgPinnacle) imgPinnacle.style.display = 'none';
+    if (imgColored) imgColored.style.display = 'none';
+    if (imgMasterpiece) imgMasterpiece.style.display = 'none';
+    if (imgShree) imgShree.style.display = 'none';
+    if (imgLotus) imgLotus.style.display = 'none';
+    if (imgFlower) imgFlower.style.display = 'none';
+    if (imgAi) imgAi.style.display = 'none';
+    if (vidUservid) {
+      vidUservid.style.display = 'block';
+      vidUservid.play().catch(e => {});
+    }
+    return;
+  }
+
+  if (vidUservid) {
+    vidUservid.pause();
+    vidUservid.style.display = 'none';
+  }
 
   if (mode === 'canvas') {
     btnModeCanvas.classList.add('active');
@@ -1200,6 +1223,26 @@ function switchVisual(type) {
   if (activeTab) activeTab.classList.add('active');
 
   const downloadBtn = document.getElementById('download-current-btn');
+  const vidUservid = document.getElementById('vid-uservid');
+
+  if (type === 'uservid') {
+    downloadBtn.href = 'user_google_vids.mp4';
+    downloadBtn.setAttribute('download', 'user_google_vids.mp4');
+    sacredCanvas.style.display = 'none';
+    const imgs = document.querySelectorAll('.artwork-img');
+    imgs.forEach(img => { if (img !== vidUservid) img.style.display = 'none'; });
+    if (vidUservid) {
+      vidUservid.style.display = 'block';
+      vidUservid.play().catch(e => {});
+    }
+    return;
+  }
+
+  if (vidUservid) {
+    vidUservid.pause();
+    vidUservid.style.display = 'none';
+  }
+
   if (type === 'pushin') {
     downloadBtn.href = 'shree_chakra_cinematic_pushin.gif';
     downloadBtn.setAttribute('download', 'shree_chakra_cinematic_pushin.gif');
@@ -1228,6 +1271,8 @@ function switchVisual(type) {
 
   if (engineMode === 'gif') {
     setEngineMode('gif');
+  } else {
+    sacredCanvas.style.display = 'block';
   }
 }
 
