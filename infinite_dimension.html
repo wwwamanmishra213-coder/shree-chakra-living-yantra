@@ -381,6 +381,12 @@ input[type="range"]::-webkit-slider-thumb {
   </div>
 </header>
 
+<!-- Floating Real-Time Sacred Harmonic Oscilloscope -->
+<div id="audio-osc-panel" style="position: absolute; bottom: 84px; right: 24px; z-index: 15; background: rgba(8, 4, 18, 0.85); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.6); pointer-events: none;">
+  <span style="font-family: var(--font-mono); font-size: 0.62rem; color: #ffd700; letter-spacing: 1px; white-space: nowrap;">432Hz RESONANCE</span>
+  <canvas id="osc-canvas" width="180" height="28" style="display: block;"></canvas>
+</div>
+
 <!-- Control Dock HUD (Bottom Floating Glassmorphic Pill Bar) -->
 <div class="hud-panel">
   <div class="hud-views-grid">
@@ -388,6 +394,7 @@ input[type="range"]::-webkit-slider-thumb {
     <button class="hud-btn" id="btn-view-top" onclick="setCameraView('top')">📐 SACRED PLAN</button>
     <button class="hud-btn" id="btn-view-monumental" onclick="setCameraView('monumental')">🏛 MONUMENTAL LOW</button>
     <button class="hud-btn" id="btn-view-bindu" onclick="setCameraView('bindu')">✨ BINDU CORRIDOR</button>
+    <button class="hud-btn" id="btn-view-vortex" onclick="setCameraView('vortex')">🌀 VORTEX DIVE</button>
     <button class="hud-btn" id="btn-view-odyssey" onclick="toggleOdyssey()" style="border-color: #f472b6; color: #f472b6;">🌟 ODYSSEY</button>
   </div>
 
@@ -544,6 +551,7 @@ const btnPlay = document.getElementById('btn-audio-play');
 let audioCtx = null;
 let audioAnalyser = null;
 let audioFreqData = null;
+let audioTimeData = null;
 
 /* --------------------------------------------------------------------------
    MATERIALS: Translucent Amethyst Crystal, Ancient Gold, Obsidian Glass
@@ -1368,6 +1376,9 @@ function setCameraView(view) {
     case 'bindu':
       smoothMoveCamera(new THREE.Vector3(0, -12, 14), new THREE.Vector3(0, 0, 8.6));
       break;
+    case 'vortex':
+      smoothMoveCamera(new THREE.Vector3(0, -18, 22), new THREE.Vector3(0, 0, 7.5));
+      break;
   }
 }
 
@@ -1669,6 +1680,46 @@ function animate() {
         currentHoverAvarana = null;
         inspectorHud.classList.remove('active');
       }
+    }
+  }
+
+  // 7. Sacred Harmonic Audio Oscilloscope Visualizer
+  const oscCanvas = document.getElementById('osc-canvas');
+  if (oscCanvas) {
+    const oCtx = oscCanvas.getContext('2d');
+    oCtx.clearRect(0, 0, oscCanvas.width, oscCanvas.height);
+
+    if (audioAnalyser && !audio.paused) {
+      if (!audioTimeData) audioTimeData = new Uint8Array(audioAnalyser.fftSize || 128);
+      audioAnalyser.getByteTimeDomainData(audioTimeData);
+
+      oCtx.beginPath();
+      oCtx.lineWidth = 1.8;
+      oCtx.strokeStyle = '#00f0ff';
+      oCtx.shadowColor = '#ffd700';
+      oCtx.shadowBlur = 8;
+
+      const sliceWidth = oscCanvas.width / (audioTimeData.length - 1);
+      let ox = 0;
+      for (let i = 0; i < audioTimeData.length; i++) {
+        const v = audioTimeData[i] / 128.0;
+        const oy = (v * oscCanvas.height) / 2.0;
+        if (i === 0) oCtx.moveTo(ox, oy);
+        else oCtx.lineTo(ox, oy);
+        ox += sliceWidth;
+      }
+      oCtx.stroke();
+    } else {
+      // Gentle ambient sine wave
+      oCtx.beginPath();
+      oCtx.lineWidth = 1.2;
+      oCtx.strokeStyle = 'rgba(255, 215, 0, 0.45)';
+      for (let ox = 0; ox < oscCanvas.width; ox++) {
+        const oy = oscCanvas.height / 2.0 + Math.sin(ox * 0.08 + elapsedTime * 3.0) * 4.0;
+        if (ox === 0) oCtx.moveTo(ox, oy);
+        else oCtx.lineTo(ox, oy);
+      }
+      oCtx.stroke();
     }
   }
 
