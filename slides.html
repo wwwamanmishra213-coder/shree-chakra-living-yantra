@@ -615,6 +615,7 @@
     </div>
 
     <div class="deck-actions">
+      <button class="deck-btn" id="btn-audio-toggle" onclick="toggleDeckAudio()">🎵 432Hz RIGVEDA: OFF</button>
       <button class="deck-btn" onclick="openModal('slides-modal')">📊 GOOGLE SLIDES GUIDE</button>
       <button class="deck-btn" onclick="openModal('notes-modal')">📝 SPEAKER NOTES</button>
       <button class="deck-btn" onclick="openModal('grid-modal')">▦ SLIDE OVERVIEW</button>
@@ -622,6 +623,7 @@
       <a href="infinite_dimension.html" class="deck-btn primary">🌌 3D WEBGL TOUR</a>
       <button class="deck-btn" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
     </div>
+    <audio id="deck-audio" src="shree_suktam_female.mp3" loop preload="auto"></audio>
   </header>
 
   <!-- 16:9 Presentation Stage -->
@@ -1340,6 +1342,7 @@
       <button class="nav-arrow-btn" onclick="prevSlide()" title="Previous Slide (Left Arrow)">❮</button>
       <span class="slide-counter" id="slide-counter-label">01 / 10</span>
       <button class="nav-arrow-btn" onclick="nextSlide()" title="Next Slide (Right Arrow or Space)">❯</button>
+      <a id="download-current-slide-btn" class="deck-btn primary" href="slides_export/slide_01_all.png" download="slide_01_all.png" style="margin-left: 10px;">⬇ 1080P SLIDE PNG</a>
     </div>
 
     <!-- Interactive Slide Dots -->
@@ -1543,6 +1546,45 @@ function buildSriYantraDeck() {
         <h3 style="color: var(--gold-bright); margin-bottom: 8px; font-family: var(--font-display);">Slide ${currentSlide} Guidance:</h3>
         <p>${speakerNotes[currentSlide] || "Present the geometrical and esoteric dimensions with technical reverence."}</p>
       `;
+
+      // Update 1080P PNG Download Link
+      const slideExportNames = [
+        "slide_01_all.png",
+        "slide_02_bhupura.png",
+        "slide_03_16petals.png",
+        "slide_04_8petals.png",
+        "slide_05_14triangles.png",
+        "slide_06_10outer.png",
+        "slide_07_10inner.png",
+        "slide_08_8triangles.png",
+        "slide_09_trikona.png",
+        "slide_10_bindu.png"
+      ];
+      const dlBtn = document.getElementById('download-current-slide-btn');
+      if (dlBtn && slideExportNames[currentSlide - 1]) {
+        const fName = slideExportNames[currentSlide - 1];
+        dlBtn.href = 'slides_export/' + fName;
+        dlBtn.download = fName;
+      }
+    }
+
+    // Audio Chanting Toggle
+    function toggleDeckAudio() {
+      const audio = document.getElementById('deck-audio');
+      const btn = document.getElementById('btn-audio-toggle');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = '🎵 432Hz RIGVEDA: ON';
+          btn.style.borderColor = '#00f0ff';
+          btn.style.color = '#00f0ff';
+        }).catch(e => console.warn(e));
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 432Hz RIGVEDA: OFF';
+        btn.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+        btn.style.color = '#e2e8f0';
+      }
     }
 
     // Modal controls
