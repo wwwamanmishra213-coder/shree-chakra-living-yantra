@@ -747,6 +747,12 @@ body, html {
     <!-- Live 60FPS Interactive Living Canvas -->
     <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
 
+    <!-- User Uploaded Google Vids Master Video -->
+    <video id="vid-uservid" class="artwork-img" src="user_google_vids.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
+
+    <!-- Real-Time 3D WebGL Sacred Architecture (Three.js Engine - Lazy Loaded) -->
+    <iframe id="frame-3d" data-src="infinite_dimension.html" style="display: none; width: 100%; height: 100%; border: none; border-radius: inherit; background: #030008;" allow="fullscreen; autoplay"></iframe>
+
     <!-- Pre-rendered Looping GIFs (Only the 2 Master Designs) -->
     <img id="img-pushin" class="artwork-img" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-in 3D Flight GIF" style="display: none;">
     <img id="img-pinnacle" class="artwork-img" src="shree_chakra_pinnacle_360.gif" alt="The Pinnacle Shree Chakra 360 GIF" style="display: none;">
@@ -758,6 +764,7 @@ body, html {
   <!-- Engine Toggle -->
   <div class="engine-toggle-group">
     <button class="engine-btn active" id="btn-mode-canvas" onclick="setEngineMode('canvas')">⚡ 60FPS CANVAS</button>
+    <button class="engine-btn" id="btn-mode-3d" onclick="setEngineMode('3d')">🌌 REAL-TIME 3D</button>
     <button class="engine-btn" id="btn-mode-gif" onclick="setEngineMode('gif')">🎞 GIF MODE</button>
   </div>
 
@@ -1191,19 +1198,58 @@ function setEngineMode(mode) {
   engineMode = mode;
   const imgPushin = document.getElementById('img-pushin');
   const imgPinnacle = document.getElementById('img-pinnacle');
+  const vidUservid = document.getElementById('vid-uservid');
+  const frame3D = document.getElementById('frame-3d');
+  const btnMode3D = document.getElementById('btn-mode-3d');
+
+  function hideAllHeroMedia() {
+    sacredCanvas.style.display = 'none';
+    if (frame3D) frame3D.style.display = 'none';
+    if (imgPushin) imgPushin.style.display = 'none';
+    if (imgPinnacle) imgPinnacle.style.display = 'none';
+    if (vidUservid) {
+      vidUservid.pause();
+      vidUservid.style.display = 'none';
+    }
+  }
+
+  if (currentVisual === 'uservid') {
+    hideAllHeroMedia();
+    btnModeCanvas.classList.remove('active');
+    btnModeGif.classList.remove('active');
+    if (btnMode3D) btnMode3D.classList.remove('active');
+    if (vidUservid) {
+      vidUservid.style.display = 'block';
+      vidUservid.play().catch(e => {});
+    }
+    return;
+  }
+
+  if (mode === '3d') {
+    btnModeCanvas.classList.remove('active');
+    btnModeGif.classList.remove('active');
+    if (btnMode3D) btnMode3D.classList.add('active');
+    hideAllHeroMedia();
+    if (frame3D) {
+      if (!frame3D.src || frame3D.src === 'about:blank' || frame3D.src === window.location.href) {
+        frame3D.src = frame3D.getAttribute('data-src') || 'infinite_dimension.html';
+      }
+      frame3D.style.display = 'block';
+    }
+    return;
+  }
 
   if (mode === 'canvas') {
     btnModeCanvas.classList.add('active');
     btnModeGif.classList.remove('active');
+    if (btnMode3D) btnMode3D.classList.remove('active');
+    hideAllHeroMedia();
     sacredCanvas.style.display = 'block';
-    if (imgPushin) imgPushin.style.display = 'none';
-    if (imgPinnacle) imgPinnacle.style.display = 'none';
   } else {
     btnModeGif.classList.add('active');
     btnModeCanvas.classList.remove('active');
-    sacredCanvas.style.display = 'none';
-    if (imgPushin) imgPushin.style.display = 'none';
-    if (imgPinnacle) imgPinnacle.style.display = 'none';
+    if (btnMode3D) btnMode3D.classList.remove('active');
+    hideAllHeroMedia();
 
     if (currentVisual === 'pushin' && imgPushin) imgPushin.style.display = 'block';
     else if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
