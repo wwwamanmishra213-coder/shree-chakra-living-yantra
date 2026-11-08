@@ -547,10 +547,13 @@ input[type="range"]::-webkit-slider-thumb {
 <main class="main-layout">
   <!-- Left Column: Visual Stage & Studio Controls -->
   <section class="stage-column">
-    <!-- Object Switcher -->
+    <!-- Object Switcher (3 Master Editions) -->
     <div class="object-switcher">
       <button class="tab-btn active" id="tab-shree" onclick="switchVisual('shree')">
-        <span>👑 SHREE CHAKRA</span>
+        <span>👑 VEDIC CHAKRA</span>
+      </button>
+      <button class="tab-btn" id="tab-ai" onclick="switchVisual('ai')">
+        <span>✨ AI SACRED</span>
       </button>
       <button class="tab-btn" id="tab-flower" onclick="switchVisual('flower')">
         <span>🌸 FLOWER OF LIFE</span>
@@ -564,10 +567,13 @@ input[type="range"]::-webkit-slider-thumb {
         <button class="act-btn" id="hud-sound">🔊 AUDIO</button>
       </div>
 
-      <!-- 1. Pure Circle Rotating Shree Chakra GIF -->
-      <img id="img-shree" class="artwork-img" src="sri_yantra_momentum.gif" alt="Shree Chakra Rotating Circle GIF">
+      <!-- 1. Pure Circle Rotating Vedic Shree Chakra GIF -->
+      <img id="img-shree" class="artwork-img" src="sri_yantra_momentum.gif" alt="Master Vedic Shree Chakra Rotating Circle GIF">
 
-      <!-- 2. Pure Circle Rotating Spiral Flower of Life GIF -->
+      <!-- 2. Pure Circle Rotating AI Sacred Chakra GIF -->
+      <img id="img-ai" class="artwork-img" src="shree_chakra_ai_rotation.gif" alt="AI Sacred Shree Chakra Rotating Circle GIF" style="display: none;">
+
+      <!-- 3. Pure Circle Rotating Spiral Flower of Life GIF -->
       <img id="img-flower" class="artwork-img" src="spiral_flower_of_life_rotation.gif" alt="Spiral Flower of Life Rotating Circle GIF" style="display: none;">
     </div>
 
@@ -799,27 +805,40 @@ input[type="range"]::-webkit-slider-thumb {
 
 <script>
 /* ==========================================================================
-   OBJECT SWITCHER (SHREE CHAKRA VS SPIRAL FLOWER OF LIFE)
+   OBJECT SWITCHER (3 MASTER EDITIONS: VEDIC, AI SACRED, FLOWER OF LIFE)
    ========================================================================== */
 function switchVisual(type) {
   const imgShree = document.getElementById('img-shree');
+  const imgAi = document.getElementById('img-ai');
   const imgFlower = document.getElementById('img-flower');
   const tabShree = document.getElementById('tab-shree');
+  const tabAi = document.getElementById('tab-ai');
   const tabFlower = document.getElementById('tab-flower');
   const downloadBtn = document.getElementById('download-current-btn');
 
+  // Reset display
+  imgShree.style.display = 'none';
+  if (imgAi) imgAi.style.display = 'none';
+  imgFlower.style.display = 'none';
+
+  // Reset tabs
+  tabShree.classList.remove('active');
+  if (tabAi) tabAi.classList.remove('active');
+  tabFlower.classList.remove('active');
+
   if (type === 'shree') {
     imgShree.style.display = 'block';
-    imgFlower.style.display = 'none';
     tabShree.classList.add('active');
-    tabFlower.classList.remove('active');
     downloadBtn.href = 'sri_yantra_momentum.gif';
     downloadBtn.setAttribute('download', 'sri_yantra_momentum.gif');
+  } else if (type === 'ai') {
+    if (imgAi) imgAi.style.display = 'block';
+    if (tabAi) tabAi.classList.add('active');
+    downloadBtn.href = 'shree_chakra_ai_rotation.gif';
+    downloadBtn.setAttribute('download', 'shree_chakra_ai_rotation.gif');
   } else {
-    imgShree.style.display = 'none';
     imgFlower.style.display = 'block';
     tabFlower.classList.add('active');
-    tabShree.classList.remove('active');
     downloadBtn.href = 'spiral_flower_of_life_rotation.gif';
     downloadBtn.setAttribute('download', 'spiral_flower_of_life_rotation.gif');
   }
