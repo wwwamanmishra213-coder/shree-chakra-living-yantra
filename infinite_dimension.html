@@ -405,6 +405,8 @@ input[type="range"]::-webkit-slider-thumb {
 
   <button class="hud-btn" id="btn-autopilot" onclick="toggleAutoPilot()" title="Toggle Camera Orbital Glide">↻ GLIDE</button>
   <button class="hud-btn" id="btn-wireframe" onclick="toggleWireframe()" title="Toggle Holographic Wireframe Edges">⚡ EDGES</button>
+  <button class="hud-btn active" id="btn-godrays" onclick="toggleGodRays()" title="Toggle Celestial Volumetric Light Shafts">✨ GOD RAYS</button>
+  <button class="hud-btn active" id="btn-lensflare" onclick="toggleLensFlare()" title="Toggle Anamorphic Lens Flare">🌈 FLARE</button>
 
   <!-- Audio Player Pill inside Dock -->
   <div class="audio-hud">
@@ -448,6 +450,10 @@ let innerLotusGroup; // 8 petals
 let mekhalaRingGroup; // 3 concentric rings (rotates)
 let trianglesGroup; // 9 Nava-Yoni triangles & 43 sub-triangles (Maha Meru)
 let binduCore; // Central diamond singularity
+let godRaysGroup; // Multi-angled volumetric light shafts
+let lensFlareGroup; // Anamorphic cinematic star flare
+let showGodRays = true;
+let showLensFlare = true;
 let singularityTunnel; // 12-tier Escher recursive depth corridor
 let accretionDisk; // Gravitational Lensing Einstein Accretion Ring
 let cosmicParticles;
@@ -1217,37 +1223,71 @@ function buildBinduSingularity() {
   const flare = new THREE.Mesh(flareGeo, flareMat);
   binduCore.add(flare);
 
-  // Volumetric Light Rays Cylinder & Optical Corridor Shaft
-  const rayGeo = new THREE.CylinderGeometry(0.2, 14, 42, 32, 1, true);
-  const rayMat = new THREE.MeshBasicMaterial({
-    color: 0xffdf78,
-    transparent: true,
-    opacity: 0.18,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending
-  });
-  const rays = new THREE.Mesh(rayGeo, rayMat);
-  rays.rotation.x = Math.PI / 2;
-  rays.position.z = -18;
-  binduCore.add(rays);
+  // 1. Multi-Angled Volumetric God Rays Group (8 Angled Radiant Cones)
+  godRaysGroup = new THREE.Group();
+  binduCore.add(godRaysGroup);
 
-  // Secondary Anamorphic Cross Flare Rays
-  const crossGeo = new THREE.PlaneGeometry(16, 0.25);
-  const crossMat = new THREE.MeshBasicMaterial({
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.6,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending
-  });
-  const crossRay1 = new THREE.Mesh(crossGeo, crossMat);
-  crossRay1.position.z = 0.1;
-  binduCore.add(crossRay1);
+  const numShafts = 8;
+  for (let i = 0; i < numShafts; i++) {
+    const angle = (i / numShafts) * Math.PI * 2;
+    const shaftGeo = new THREE.ConeGeometry(0.35 + (i % 2) * 0.25, 42, 16, 1, true);
+    const shaftMat = new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0xffea78 : 0x38bdf8,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+    shaft.position.set(0, 0, -20);
+    shaft.rotation.x = Math.PI / 2 + 0.14 * Math.cos(angle);
+    shaft.rotation.y = 0.14 * Math.sin(angle);
+    shaft.rotation.z = angle;
+    godRaysGroup.add(shaft);
+  }
 
-  const crossRay2 = new THREE.Mesh(crossGeo, crossMat);
-  crossRay2.rotation.z = Math.PI / 2;
-  crossRay2.position.z = 0.1;
-  binduCore.add(crossRay2);
+  // 2. Anamorphic Cinematic Lens Flare & 8-Point Caustic Star Group
+  lensFlareGroup = new THREE.Group();
+  binduCore.add(lensFlareGroup);
+
+  // Horizontal Anamorphic Streak
+  const streakGeo = new THREE.PlaneGeometry(26, 0.35);
+  const streakMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.75,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const streakMesh = new THREE.Mesh(streakGeo, streakMat);
+  streakMesh.position.z = 0.15;
+  lensFlareGroup.add(streakMesh);
+
+  // Perpendicular Soft Golden Streak
+  const vertStreakGeo = new THREE.PlaneGeometry(14, 0.25);
+  const vertStreakMat = new THREE.MeshBasicMaterial({
+    color: 0xffd700,
+    transparent: true,
+    opacity: 0.55,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const vertStreakMesh = new THREE.Mesh(vertStreakGeo, vertStreakMat);
+  vertStreakMesh.rotation.z = Math.PI / 2;
+  vertStreakMesh.position.z = 0.15;
+  lensFlareGroup.add(vertStreakMesh);
+
+  // 8-Point Star Diagonals
+  for (let a = 1; a <= 2; a++) {
+    const diagGeo = new THREE.PlaneGeometry(9, 0.16);
+    const diagMesh = new THREE.Mesh(diagGeo, vertStreakMat);
+    diagMesh.rotation.z = (a * Math.PI) / 4;
+    diagMesh.position.z = 0.14;
+    lensFlareGroup.add(diagMesh);
+  }
 
   // 12-Tier Recursive Fractal Geometry Corridor (Escher Dimensional Depth Singularity)
   singularityTunnel = new THREE.Group();
@@ -1383,6 +1423,20 @@ function toggleWireframe() {
   innerLotusGroup.children.forEach(c => {
     if (c.isLineSegments) c.visible = wireframeGlow;
   });
+}
+
+function toggleGodRays() {
+  showGodRays = !showGodRays;
+  if (godRaysGroup) godRaysGroup.visible = showGodRays;
+  const btn = document.getElementById('btn-godrays');
+  if (btn) btn.classList.toggle('active', showGodRays);
+}
+
+function toggleLensFlare() {
+  showLensFlare = !showLensFlare;
+  if (lensFlareGroup) lensFlareGroup.visible = showLensFlare;
+  const btn = document.getElementById('btn-lensflare');
+  if (btn) btn.classList.toggle('active', showLensFlare);
 }
 
 function toggleFullscreen() {
@@ -1541,6 +1595,18 @@ function animate() {
     accretionDisk.rotation.z += 0.015;
     const aScale = 1.0 + Math.sin(elapsedTime * 3.5) * 0.08 + audioEnergy * 0.35;
     accretionDisk.scale.set(aScale, aScale, 1.0);
+  }
+
+  if (godRaysGroup && showGodRays) {
+    godRaysGroup.rotation.z += 0.003;
+    const rayPulse = 1.0 + Math.sin(elapsedTime * 2.8) * 0.12 + audioEnergy * 0.45;
+    godRaysGroup.scale.set(rayPulse, rayPulse, 1.0);
+  }
+
+  if (lensFlareGroup && showLensFlare) {
+    const flarePulse = 1.0 + Math.sin(elapsedTime * 4.0) * 0.15 + audioEnergy * 0.6;
+    lensFlareGroup.scale.set(flarePulse, 1.0 + audioEnergy * 0.8, 1.0);
+    lensFlareGroup.quaternion.copy(camera.quaternion);
   }
 
   if (innerLotusGroup) {
