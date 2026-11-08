@@ -308,6 +308,7 @@ input[type="range"]::-webkit-slider-thumb {
   </div>
 
   <div class="nav-actions">
+    <button class="nav-link-btn" id="btn-vertical-fit" onclick="toggleVerticalFit()">📱 VERTICAL FIT (9:16)</button>
     <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
     <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
     <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
@@ -1254,10 +1255,42 @@ function animate() {
   }
 }
 
+let isVerticalFit = false;
+function toggleVerticalFit() {
+  isVerticalFit = !isVerticalFit;
+  const container = document.getElementById('canvas-container');
+  const btn = document.getElementById('btn-vertical-fit');
+  if (isVerticalFit) {
+    container.style.width = 'calc(100vh * 9 / 16)';
+    container.style.maxWidth = '100vw';
+    container.style.left = '50%';
+    container.style.transform = 'translateX(-50%)';
+    container.style.borderLeft = '1px solid rgba(255, 215, 0, 0.4)';
+    container.style.borderRight = '1px solid rgba(255, 215, 0, 0.4)';
+    container.style.boxShadow = '0 0 60px rgba(255, 215, 0, 0.3)';
+    btn.style.borderColor = 'var(--cyan-primary)';
+    btn.textContent = '📱 VERTICAL (9:16): ON';
+  } else {
+    container.style.width = '100%';
+    container.style.maxWidth = 'none';
+    container.style.left = '0';
+    container.style.transform = 'none';
+    container.style.borderLeft = 'none';
+    container.style.borderRight = 'none';
+    container.style.boxShadow = 'none';
+    btn.style.borderColor = 'rgba(255, 215, 0, 0.35)';
+    btn.textContent = '📱 VERTICAL FIT (9:16)';
+  }
+  onWindowResize();
+}
+
 function onWindowResize() {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  const container = document.getElementById('canvas-container');
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(w, h);
 }
 
 // Boot Scene

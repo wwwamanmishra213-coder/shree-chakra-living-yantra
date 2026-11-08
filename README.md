@@ -1,35 +1,28 @@
-# Shree Chakra (Sri Yantra) • Living Sacred Geometry & 9:16 Celestial Studio
+# Shree Chakra (Sri Yantra) • Living Cosmic Sacred Geometry & 9:16 Cinematic Studio
 
-An interactive WebGL and high-definition animated GIF engine breathing kinetic momentum into authentic 9:16 portrait Vedic sacred geometry.
+An interactive WebGL and 60 FPS animated sacred engine featuring authentic 9:16 portrait Vedic sacred geometry, multi-tier opposing counter-rotations, and the vertical fit-to-screen technique.
 
-![Living Sri Yantra](sri_yantra_momentum.gif)
+![Cinematic Push-in Flight](shree_chakra_cinematic_pushin.gif)
 
-## Overview
-- **Aspect Ratio**: 9:16 vertical poster orientation (`576×1024` master art).
-- **Sacred Mantras**: Inscribed concentric Devanagari rings:
-  1. Inner: `ॐ श्रीं ह्रीं क्लीं ऐं सौः` (Crimson Beejakshara)
-  2. Middle: `ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ॥` (Cyan Gayatri Mantra)
-  3. Outer: `ॐ हिरण्यवर्णां हरिणीं सुवर्णरजतस्रजाम् चन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥` (Golden Sri Suktam)
-- **Kinetic WebGL Shaders**:
-  - Seamless 3.6-second prana breathing cycle.
-  - Multi-harmonic vortex torque (differential rotation of 9 inner triangles and cyan lotus).
-  - Shimmering Sanskrit mantra highlights & dynamic 24K gold caustics.
-  - 3D elliptical celestial stardust particle cloud.
-- **Client-Side Studio**: In-browser GIF generation via localized `gif.js` (zero-CORS dependency).
-- **Sound**: Real-time 432 Hz Solfeggio pure sine tone with 4 Hz theta binaural beat.
+## Master Editions Kept
+1. **🚀 Cinematic Push-In (`shree_chakra_cinematic_pushin.gif`):**
+   - Slow, hypnotic camera push-in flight loop entering the center of a floating 3D cosmic Shree Chakra.
+   - Sacred obsidian citadel, glowing golden Sanskrit rings, emerald & sapphire crystal lotus petals, and beveled ruby triangles.
+   - Diamond solitaire Bindu with volumetric light rays and drifting gold stardust pulling into an infinite optical corridor.
+2. **👑 The Pinnacle (`shree_chakra_pinnacle_360.gif`):**
+   - Direct frontal sacred axial alignment with zero eccentricity wobble.
+   - Multi-tier independent 360° counter-rotations across all concentric circuits.
+   - Inscribed curved Rigvedic Sanskrit mantras in pure Devanagari script.
+
+## Vertical Fit-To-Screen Technique
+- **Edge-to-Edge Vertical Fit:** The 9:16 frame scales to 100% of the viewport height (`100vh` / `100dvh`) without clipping or distortion.
+- **Ambient Synchronized Aura Backdrop:** A synchronized, blurred ambient aura mirrors the active sacred artwork across horizontal desktop displays, eliminating empty black bars.
+- **Floating Glassmorphic HUD:** Non-intrusive floating overlays with toggleable Zen mode (`Z`) and Fullscreen mode (`F`).
 
 ## Quick Start
-To launch the live studio with full hardware acceleration:
 ```bash
 python -m http.server 8000
 ```
-Then navigate to `http://localhost:8000` in your browser.
-- Press **F** to enter Fullscreen mode.
-- Use the live sliders to adjust Vortex Torque, Prana Breathing Cadence, and Stardust density in real-time.
-
-## Standalone GIF Regeneration
-To re-render `sri_yantra_momentum.gif` via Python:
-```bash
-python render_momentum_gif.py
-```
-*(Requires `Pillow` and `numpy`)*
+- Open `http://localhost:8000/` for the Living Studio Hub.
+- Open `http://localhost:8000/infinite_dimension.html` for the 3D WebGL Three.js Portal.
+- Press **F** for Fullscreen, **Z** for Zen Mode, **V** for Vertical Fit / Cover.
