@@ -584,7 +584,8 @@ body, html {
 
   <!-- Center Edition Switcher Pills -->
   <div class="edition-pills">
-    <button class="pill-btn active" id="tab-masterpiece" onclick="switchVisual('masterpiece')">🌌 COSMIC MASTERPIECE</button>
+    <button class="pill-btn active" id="tab-colored" onclick="switchVisual('colored')">📿 COLORED MANTRAS (360°)</button>
+    <button class="pill-btn" id="tab-masterpiece" onclick="switchVisual('masterpiece')">🌌 COSMIC MASTERPIECE</button>
     <button class="pill-btn" id="tab-shree" onclick="switchVisual('shree')">👑 VEDIC CHAKRA</button>
     <button class="pill-btn" id="tab-lotus" onclick="switchVisual('lotus')">🪷 GOLDEN LOTUS</button>
     <button class="pill-btn" id="tab-flower" onclick="switchVisual('flower')">🌸 FLOWER OF LIFE</button>
@@ -606,6 +607,7 @@ body, html {
     <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
 
     <!-- Pre-rendered Looping GIFs -->
+    <img id="img-colored" class="artwork-img" src="shree_chakra_colored_mantra_360.gif" alt="Colored Mantra 360 Rotation GIF" style="display: none;">
     <img id="img-masterpiece" class="artwork-img" src="shree_chakra_cosmic_masterpiece.gif" alt="Cosmic Shree Chakra Masterpiece GIF" style="display: none;">
     <img id="img-shree" class="artwork-img" src="sri_yantra_momentum.gif" alt="Master Vedic Shree Chakra GIF" style="display: none;">
     <img id="img-lotus" class="artwork-img" src="golden_lotus_awakening.gif" alt="Golden Lotus Awakening Mandala GIF" style="display: none;">
@@ -642,6 +644,7 @@ body, html {
     <span id="speed-val" class="dock-label" style="min-width: 28px; color: #cbd5e1;">1.0x</span>
     <button class="btn-icon" id="btn-reverse" onclick="toggleDirection()" title="Change Rotation Direction">↻</button>
     <button class="btn-icon active" id="btn-resonance" onclick="toggleAudioResonance()" title="Audio Reactive Breathing Pulse">✨ PULSE</button>
+    <button class="btn-icon active" id="btn-all-rotation" onclick="toggleAllRotation()" title="Toggle 360 Rotation of Each Object vs Circle Only">🔄 360° ALL</button>
   </div>
 
   <!-- Download GIF Link -->
@@ -777,11 +780,12 @@ body, html {
    APP STATE & 60FPS LIVING CANVAS ENGINE ("300 vs 1" ARCHITECTURE)
    ========================================================================== */
 let engineMode = 'canvas'; // 'canvas' or 'gif'
-let currentVisual = 'masterpiece'; // 'masterpiece', 'shree', 'lotus', 'flower', 'ai'
+let currentVisual = 'colored'; // 'colored', 'masterpiece', 'shree', 'lotus', 'flower', 'ai'
 let rotAngle = 0;
 let rotSpeed = 0.008;
 let rotDirection = 1;
 let resonanceEnabled = true;
+let allRotationEnabled = true;
 
 const sacredCanvas = document.getElementById('sacred-canvas');
 const ctx = sacredCanvas.getContext('2d');
@@ -790,14 +794,24 @@ const btnModeGif = document.getElementById('btn-mode-gif');
 const speedVal = document.getElementById('speed-val');
 const btnReverse = document.getElementById('btn-reverse');
 const btnResonance = document.getElementById('btn-resonance');
+const btnAllRotation = document.getElementById('btn-all-rotation');
 const scriptureDrawer = document.getElementById('scripture-drawer');
 
 function toggleScriptureDrawer() {
   scriptureDrawer.classList.toggle('open');
 }
 
+function toggleAllRotation() {
+  allRotationEnabled = !allRotationEnabled;
+  if (btnAllRotation) {
+    btnAllRotation.classList.toggle('active', allRotationEnabled);
+    btnAllRotation.textContent = allRotationEnabled ? '🔄 360° ALL' : '⭕ CIRCLE ONLY';
+  }
+}
+
 function setEngineMode(mode) {
   engineMode = mode;
+  const imgColored = document.getElementById('img-colored');
   const imgMasterpiece = document.getElementById('img-masterpiece');
   const imgShree = document.getElementById('img-shree');
   const imgLotus = document.getElementById('img-lotus');
@@ -808,6 +822,7 @@ function setEngineMode(mode) {
     btnModeCanvas.classList.add('active');
     btnModeGif.classList.remove('active');
     sacredCanvas.style.display = 'block';
+    if (imgColored) imgColored.style.display = 'none';
     imgMasterpiece.style.display = 'none';
     imgShree.style.display = 'none';
     imgLotus.style.display = 'none';
@@ -817,13 +832,15 @@ function setEngineMode(mode) {
     btnModeGif.classList.add('active');
     btnModeCanvas.classList.remove('active');
     sacredCanvas.style.display = 'none';
+    if (imgColored) imgColored.style.display = 'none';
     imgMasterpiece.style.display = 'none';
     imgShree.style.display = 'none';
     imgLotus.style.display = 'none';
     imgFlower.style.display = 'none';
     imgAi.style.display = 'none';
 
-    if (currentVisual === 'masterpiece') imgMasterpiece.style.display = 'block';
+    if (currentVisual === 'colored' && imgColored) imgColored.style.display = 'block';
+    else if (currentVisual === 'masterpiece') imgMasterpiece.style.display = 'block';
     else if (currentVisual === 'shree') imgShree.style.display = 'block';
     else if (currentVisual === 'lotus') imgLotus.style.display = 'block';
     else if (currentVisual === 'flower') imgFlower.style.display = 'block';
@@ -854,7 +871,10 @@ function switchVisual(type) {
   if (activeTab) activeTab.classList.add('active');
 
   const downloadBtn = document.getElementById('download-current-btn');
-  if (type === 'masterpiece') {
+  if (type === 'colored') {
+    downloadBtn.href = 'shree_chakra_colored_mantra_360.gif';
+    downloadBtn.setAttribute('download', 'shree_chakra_colored_mantra_360.gif');
+  } else if (type === 'masterpiece') {
     downloadBtn.href = 'shree_chakra_cosmic_masterpiece.gif';
     downloadBtn.setAttribute('download', 'shree_chakra_cosmic_masterpiece.gif');
   } else if (type === 'shree') {
@@ -878,6 +898,15 @@ function switchVisual(type) {
 
 /* Master visual configurations */
 const artConfigs = {
+  colored: {
+    src: 'shree_chakra_colored_mantra_masterpiece.jpg',
+    cx: 447,
+    cy: 677,
+    rInner: 115,
+    rOuter: 290,
+    rLotus16: 235,
+    rLotus8: 175
+  },
   masterpiece: {
     src: 'shree_chakra_cosmic_masterpiece.jpg',
     cx: 410,
@@ -917,6 +946,30 @@ const artConfigs = {
 
 const visualCaches = {};
 
+const SANSKRIT_MANTRA_OUTER = "ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॐ ";
+const SANSKRIT_MANTRA_INNER = "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि तन्नो लक्ष्मीः प्रचोदयात् ॐ ";
+
+function drawCurvedMantra(ctx, text, cx, cy, radius, startAngle, color, glow) {
+  ctx.save();
+  ctx.font = '700 11px "Yatra One", "Cinzel", "Nirmala UI", sans-serif';
+  ctx.fillStyle = color || '#ffd700';
+  ctx.shadowColor = glow || 'rgba(255, 215, 0, 0.85)';
+  ctx.shadowBlur = 10;
+  const chars = text.split('');
+  const totalAngle = Math.PI * 2;
+  const step = totalAngle / chars.length;
+  for (let i = 0; i < chars.length; i++) {
+    const a = startAngle + i * step;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a);
+    ctx.translate(0, -radius);
+    ctx.fillText(chars[i], -ctx.measureText(chars[i]).width / 2, 0);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 function initLayersFor(type) {
   const cfg = artConfigs[type];
   const img = new Image();
@@ -930,13 +983,14 @@ function initLayersFor(type) {
     const cy = cfg.cy * sy;
     const rIn = cfg.rInner * sx;
     const rOut = cfg.rOuter * sx;
+    const rL16 = (cfg.rLotus16 || cfg.rOuter) * sx;
+    const rL8 = (cfg.rLotus8 || (cfg.rInner + cfg.rOuter)/2) * sx;
 
     // 1. Offscreen Background (Stationary)
     const offBg = document.createElement('canvas');
     offBg.width = w; offBg.height = h;
     const ctxBg = offBg.getContext('2d');
     ctxBg.drawImage(img, 0, 0, w, h);
-    // Erase annular groove so rotating layer has clean depth
     ctxBg.save();
     ctxBg.beginPath();
     ctxBg.arc(cx, cy, rOut + 2, 0, Math.PI * 2);
@@ -945,19 +999,43 @@ function initLayersFor(type) {
     ctxBg.fill();
     ctxBg.restore();
 
-    // 2. Offscreen Rotating Ring
+    // 2. Offscreen Rotating Ring / Mantra Track
     const offRing = document.createElement('canvas');
     offRing.width = w; offRing.height = h;
     const ctxRing = offRing.getContext('2d');
     ctxRing.save();
     ctxRing.beginPath();
     ctxRing.arc(cx, cy, rOut, 0, Math.PI * 2);
-    ctxRing.arc(cx, cy, rIn, 0, Math.PI * 2, true);
+    ctxRing.arc(cx, cy, rL16, 0, Math.PI * 2, true);
     ctxRing.clip();
     ctxRing.drawImage(img, 0, 0, w, h);
     ctxRing.restore();
 
-    // 3. Offscreen Core (Lotus + Triangles / Center Gem)
+    // 3. Offscreen 16-Petal Lotus
+    const offLotus16 = document.createElement('canvas');
+    offLotus16.width = w; offLotus16.height = h;
+    const ctxL16 = offLotus16.getContext('2d');
+    ctxL16.save();
+    ctxL16.beginPath();
+    ctxL16.arc(cx, cy, rL16, 0, Math.PI * 2);
+    ctxL16.arc(cx, cy, rL8, 0, Math.PI * 2, true);
+    ctxL16.clip();
+    ctxL16.drawImage(img, 0, 0, w, h);
+    ctxL16.restore();
+
+    // 4. Offscreen 8-Petal Lotus
+    const offLotus8 = document.createElement('canvas');
+    offLotus8.width = w; offLotus8.height = h;
+    const ctxL8 = offLotus8.getContext('2d');
+    ctxL8.save();
+    ctxL8.beginPath();
+    ctxL8.arc(cx, cy, rL8, 0, Math.PI * 2);
+    ctxL8.arc(cx, cy, rIn, 0, Math.PI * 2, true);
+    ctxL8.clip();
+    ctxL8.drawImage(img, 0, 0, w, h);
+    ctxL8.restore();
+
+    // 5. Offscreen Core (Lotus + Triangles / Center Gem)
     const offCore = document.createElement('canvas');
     offCore.width = w; offCore.height = h;
     const ctxCore = offCore.getContext('2d');
@@ -968,10 +1046,24 @@ function initLayersFor(type) {
     ctxCore.drawImage(img, 0, 0, w, h);
     ctxCore.restore();
 
-    visualCaches[type] = { ready: true, offBg, offRing, offCore, cx, cy, rIn, rOut };
+    visualCaches[type] = {
+      ready: true,
+      offBg,
+      offRing,
+      offLotus16,
+      offLotus8,
+      offCore,
+      cx,
+      cy,
+      rIn,
+      rOut,
+      rL16,
+      rL8
+    };
   };
 }
 
+initLayersFor('colored');
 initLayersFor('masterpiece');
 initLayersFor('shree');
 initLayersFor('lotus');
@@ -1093,21 +1185,14 @@ function renderLoop(time) {
 
   const w = sacredCanvas.width;
   const h = sacredCanvas.height;
-  const { cx, cy, offBg, offRing, offCore } = cache;
+  const { cx, cy, offBg, offRing, offLotus16, offLotus8, offCore, rOut, rL16, rL8, rIn } = cache;
 
   ctx.clearRect(0, 0, w, h);
 
   // 1. Part 1: Outer Border -> STATIONARY
   ctx.drawImage(offBg, 0, 0);
 
-  // 2. Part 2: Circle (Mantra / Light Ring) -> ROTATING ONLY
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(rotAngle);
-  ctx.drawImage(offRing, -cx, -cy);
-  ctx.restore();
-
-  // 3. Audio Resonance & Organic Breathing
+  // 2. Audio Resonance & Organic Breathing
   let breath = 1.0;
   let energy = 0;
   if (resonanceEnabled && audioAnalyser && !audio.paused) {
@@ -1120,24 +1205,81 @@ function renderLoop(time) {
     breath += Math.sin(time * 0.002) * 0.01;
   }
 
-  // 4. Core (Lotus & Nava Yoni Triangles / Central Jewel) -> STATIONARY
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(breath, breath);
-  ctx.drawImage(offCore, -cx, -cy);
-  ctx.restore();
+  // 3. Multi-Layer 360 Rotation or Circle Only
+  if (allRotationEnabled && offLotus16 && offLotus8) {
+    // 360 ROTATION OF EACH OBJECT
+    // A. Outer Mantra Ring (Clockwise 360)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotAngle);
+    ctx.drawImage(offRing, -cx, -cy);
+    ctx.restore();
 
-  // 5. Central Singularity Divine Flare
+    // B. 16-Petal Lotus (Counter-Clockwise 360)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-rotAngle * 0.75);
+    ctx.drawImage(offLotus16, -cx, -cy);
+    ctx.restore();
+
+    // C. 8-Petal Lotus (Clockwise 360)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotAngle * 0.55);
+    ctx.drawImage(offLotus8, -cx, -cy);
+    ctx.restore();
+
+    // D. Core Triangles (Counter-Clockwise 360 + 432Hz Respiration)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-rotAngle * 0.4);
+    ctx.scale(breath, breath);
+    ctx.drawImage(offCore, -cx, -cy);
+    ctx.restore();
+  } else {
+    // CIRCLE ONLY ROTATION
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotAngle);
+    ctx.drawImage(offRing, -cx, -cy);
+    ctx.restore();
+
+    if (offLotus16) ctx.drawImage(offLotus16, 0, 0);
+    if (offLotus8) ctx.drawImage(offLotus8, 0, 0);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(breath, breath);
+    ctx.drawImage(offCore, -cx, -cy);
+    ctx.restore();
+  }
+
+  // 4. Overlaid Dynamic Curved Sanskrit Mantras (Revolving in 360)
+  if (currentVisual === 'colored' || currentVisual === 'masterpiece' || currentVisual === 'shree') {
+    drawCurvedMantra(ctx, SANSKRIT_MANTRA_OUTER, cx, cy, (rOut || 200) - 10, rotAngle * 1.25, '#fff1a8', 'rgba(255, 215, 0, 0.9)');
+    drawCurvedMantra(ctx, SANSKRIT_MANTRA_INNER, cx, cy, (rL8 || 120) - 8, -rotAngle * 1.6, '#ffd700', 'rgba(255, 180, 0, 0.85)');
+  }
+
+  // 5. Central Singularity Divine Flare & Rainbow Caustics
   ctx.save();
   const radius = 35 * (1.0 + energy * 0.6);
   const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-  grad.addColorStop(0, `rgba(255, 255, 220, ${0.45 + energy * 0.4})`);
-  grad.addColorStop(0.4, `rgba(255, 215, 0, ${0.25 + energy * 0.3})`);
+  grad.addColorStop(0, `rgba(255, 255, 220, ${0.75 + energy * 0.25})`);
+  grad.addColorStop(0.3, `rgba(255, 215, 0, ${0.45 + energy * 0.3})`);
+  grad.addColorStop(0.7, `rgba(239, 68, 68, ${0.25 + energy * 0.2})`);
   grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.fill();
+
+  // Anamorphic flare ray
+  ctx.strokeStyle = `rgba(255, 250, 200, ${0.4 + energy * 0.4})`;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - radius * 3, cy);
+  ctx.lineTo(cx + radius * 3, cy);
+  ctx.stroke();
   ctx.restore();
 }
 
