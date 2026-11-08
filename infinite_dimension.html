@@ -293,11 +293,76 @@ input[type="range"]::-webkit-slider-thumb {
   line-height: 1.4;
   margin-top: 4px;
 }
+
+/* Holographic Sacred Chakra Inspector HUD */
+.inspector-hud {
+  position: absolute;
+  top: 96px;
+  right: 28px;
+  background: rgba(10, 4, 25, 0.94);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  border-radius: 12px;
+  padding: 14px 18px;
+  backdrop-filter: blur(20px);
+  max-width: 330px;
+  z-index: 15;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.inspector-hud.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.inspector-hud .hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--cyan-primary);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.inspector-hud .hud-name {
+  font-family: var(--font-devanagari);
+  font-size: 1.3rem;
+  color: var(--gold-primary);
+  line-height: 1.2;
+}
+
+.inspector-hud .hud-desc {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.inspector-hud .hud-shakti {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #f472b6;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 6px;
+}
 </style>
 </head>
 <body>
 
 <div id="canvas-container"></div>
+
+<!-- Holographic Sacred Chakra Inspector Card -->
+<div id="chakra-inspector-hud" class="inspector-hud">
+  <div class="hud-tag" id="hud-chakra-num">AVARANA 9 • BINDU</div>
+  <div class="hud-name" id="hud-chakra-name">सर्वानन्दमय चक्रम्</div>
+  <div class="hud-desc" id="hud-chakra-desc">The Singularity of Pure Transcendental Consciousness.</div>
+  <div class="hud-shakti" id="hud-chakra-shakti">Maha Tripura Sundari • Para Bhattarika</div>
+</div>
 
 <!-- Unified Top Navigation Bar -->
 <header class="top-bar">
@@ -385,6 +450,79 @@ let singularityTunnel; // 12-tier Escher recursive depth corridor
 let accretionDisk; // Gravitational Lensing Einstein Accretion Ring
 let cosmicParticles;
 let mirrorFloor;
+
+// Lights & Interactivity
+let dirLight1, dirLight2, dirLight3, binduLight;
+let raycaster, mouse;
+let currentHoverAvarana = null;
+const inspectorHud = document.getElementById('chakra-inspector-hud');
+const hudChakraNum = document.getElementById('hud-chakra-num');
+const hudChakraName = document.getElementById('hud-chakra-name');
+const hudChakraDesc = document.getElementById('hud-chakra-desc');
+const hudChakraShakti = document.getElementById('hud-chakra-shakti');
+
+const avaranasData = {
+  bhupura: {
+    num: "AVARANA 1 • BHUPURA CITADEL",
+    name: "त्रैलोक्यमोहन चक्रम्",
+    desc: "The Enchantress of the Three Worlds. 3-tier earth fortress with 4 cardinal gateways in obsidian and gold.",
+    shakti: "Prakata Yoginis • Anima Siddhi"
+  },
+  mekhala: {
+    num: "MEKHALA RINGS",
+    name: "त्रिवृत्त • ३ मेखलावलय",
+    desc: "The 3 Concentric Protective Energy Rings girdling the sacred domain.",
+    shakti: "Saraswati, Lakshmi, Parvati"
+  },
+  outerLotus: {
+    num: "AVARANA 2 • 16-PETAL LOTUS",
+    name: "सर्वाशापरिपूरक चक्रम्",
+    desc: "The Fulfiller of All Desires. 16 sculpted crystal petals embodying the 16 Kalas of divine consciousness.",
+    shakti: "Gupta Yoginis • Kamakarshini"
+  },
+  innerLotus: {
+    num: "AVARANA 3 • 8-PETAL LOTUS",
+    name: "सर्वसंक्षोभण चक्रम्",
+    desc: "The Agitator of All. 8 sculpted petals symbolizing the Ashta Matrikas and primordial cosmic elements.",
+    shakti: "Guptatara Yoginis • Ananga Kusuma"
+  },
+  tier5: {
+    num: "AVARANA 4 • 14 TRIANGLES",
+    name: "सर्वसौभाग्यदायक चक्रम्",
+    desc: "The Bestower of All Prosperity. 14 perimeter triangles radiating ruby and emerald caustics.",
+    shakti: "Sampradaya Yoginis • Sarva Samkshobhini"
+  },
+  tier4: {
+    num: "AVARANA 5 • 10 OUTER TRIANGLES",
+    name: "सर्वार्थसाधक चक्रम्",
+    desc: "The Accomplisher of All Purposes. 10 sapphire and ancient gold crystalline triangles.",
+    shakti: "Kulotteerna Yoginis • Sarva Siddhiprada"
+  },
+  tier3: {
+    num: "AVARANA 6 • 10 INNER TRIANGLES",
+    name: "सर्वरक्षाकर चक्रम्",
+    desc: "The All-Protecting Chakra. 10 amethyst and cyan crystal triangles burning as inner fire.",
+    shakti: "Nigarbha Yoginis • Sarvajna"
+  },
+  tier2: {
+    num: "AVARANA 7 • 8 INNERMOST TRIANGLES",
+    name: "सर्वरोगहर चक्रम्",
+    desc: "The Destroyer of All Afflictions. 8 ruby triangles destroying ignorance and suffering.",
+    shakti: "Rahasya Yoginis • Vashini"
+  },
+  tier1: {
+    num: "AVARANA 8 • CENTRAL TRIANGLE",
+    name: "सर्वसिद्धिप्रद चक्रम्",
+    desc: "The All-Attainment Chakra (Kamakala). Primary Shakti triangle containing the cosmic source.",
+    shakti: "Ati-Rahasya Yoginis • Kameshvari, Bhagamalini, Vajreshvari"
+  },
+  bindu: {
+    num: "AVARANA 9 • THE BINDU",
+    name: "सर्वानन्दमय चक्रम्",
+    desc: "The Singularity of Pure Transcendental Bliss. The diamond source beyond space and time.",
+    shakti: "Para-Apara-Rahasya Yogini • Sri Lalitha Maha Tripura Sundari"
+  }
+};
 
 // Motion & Audio State
 let ringSpeed = 0.008;
@@ -540,6 +678,10 @@ function init() {
   controls.target.set(0, 0, 3.5);
   camera.lookAt(0, 0, 3.5);
 
+  raycaster = new THREE.Raycaster();
+  mouse = new THREE.Vector2(-999, -999);
+  window.addEventListener('pointermove', onPointerMove);
+
   buildLighting();
   buildEnvironment();
   buildShreeChakraArchitecture();
@@ -550,23 +692,28 @@ function init() {
   });
 }
 
+function onPointerMove(e) {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+}
+
 function buildLighting() {
   const ambient = new THREE.AmbientLight(0x19082e, 1.2);
   scene.add(ambient);
 
   // Key Light (Antique Gold from upper dimension)
-  const dirLight1 = new THREE.DirectionalLight(0xffdf78, 2.4);
+  dirLight1 = new THREE.DirectionalLight(0xffdf78, 2.4);
   dirLight1.position.set(25, -35, 50);
   dirLight1.castShadow = true;
   scene.add(dirLight1);
 
   // Electric Violet Dimensional Rim Light
-  const dirLight2 = new THREE.DirectionalLight(0x9333ea, 2.0);
+  dirLight2 = new THREE.DirectionalLight(0x9333ea, 2.0);
   dirLight2.position.set(-35, 25, 40);
   scene.add(dirLight2);
 
   // Cyan Sacred Caustic Fill Light
-  const dirLight3 = new THREE.DirectionalLight(0x06b6d4, 1.5);
+  dirLight3 = new THREE.DirectionalLight(0x06b6d4, 1.5);
   dirLight3.position.set(0, 45, 15);
   scene.add(dirLight3);
 }
@@ -944,18 +1091,18 @@ function buildNavaYoniTriangles() {
 
   // Authentic 43 Sacred Sub-Triangles (Chakra Shaktis across 5 Traditional Tiers)
   // Tier 5: 14 Outer Triangles (Sarva Saubhagyadayaka Chakra)
-  buildSubTriangleRing(trianglesGroup, 14, 4.7, 1.35, 0.28, 2.7, [matRuby, matEmerald], matEdgeRuby);
+  buildSubTriangleRing(trianglesGroup, 14, 4.7, 1.35, 0.28, 2.7, [matRuby, matEmerald], matEdgeRuby, 'tier5');
   // Tier 4: 10 Outer-Inner Triangles (Sarvartha Sadhaka Chakra)
-  buildSubTriangleRing(trianglesGroup, 10, 3.5, 1.15, 0.32, 4.1, [matSapphire, matGold], matEdgeGold);
+  buildSubTriangleRing(trianglesGroup, 10, 3.5, 1.15, 0.32, 4.1, [matSapphire, matGold], matEdgeGold, 'tier4');
   // Tier 3: 10 Inner Triangles (Sarva Rakshakara Chakra)
-  buildSubTriangleRing(trianglesGroup, 10, 2.4, 0.95, 0.36, 5.5, [matAmethyst, matCyanCrystal], matEdgeCyan);
+  buildSubTriangleRing(trianglesGroup, 10, 2.4, 0.95, 0.36, 5.5, [matAmethyst, matCyanCrystal], matEdgeCyan, 'tier3');
   // Tier 2: 8 Innermost Triangles (Sarva Rogahara Chakra)
-  buildSubTriangleRing(trianglesGroup, 8, 1.35, 0.72, 0.40, 6.9, [matRuby, matGold], matEdgeRuby);
+  buildSubTriangleRing(trianglesGroup, 8, 1.35, 0.72, 0.40, 6.9, [matRuby, matGold], matEdgeRuby, 'tier2');
   // Tier 1: 1 Central Triangle containing Bindu (Sarva Siddhiprada Chakra)
-  buildCentralTriangle(trianglesGroup, 0.95, 0.42, 8.2, matGold, matEdgeGold);
+  buildCentralTriangle(trianglesGroup, 0.95, 0.42, 8.2, matGold, matEdgeGold, 'tier1');
 }
 
-function buildSubTriangleRing(parent, count, radius, size, thickness, zTier, materials, edgeMat) {
+function buildSubTriangleRing(parent, count, radius, size, thickness, zTier, materials, edgeMat, avaranaKey) {
   const step = (Math.PI * 2) / count;
   for (let i = 0; i < count; i++) {
     const angle = i * step;
@@ -985,19 +1132,19 @@ function buildSubTriangleRing(parent, count, radius, size, thickness, zTier, mat
     mesh.rotation.z = rot;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    mesh.userData = { initialZ: zTier };
+    mesh.userData = { initialZ: zTier, avarana: avaranaKey };
     parent.add(mesh);
 
     const edges = new THREE.EdgesGeometry(extGeo, 25);
     const line = new THREE.LineSegments(edges, edgeMat || matEdgeGold);
     line.position.set(cx, cy, zTier);
     line.rotation.z = rot;
-    line.userData = { initialZ: zTier };
+    line.userData = { initialZ: zTier, avarana: avaranaKey };
     parent.add(line);
   }
 }
 
-function buildCentralTriangle(parent, size, thickness, zTier, mat, edgeMat) {
+function buildCentralTriangle(parent, size, thickness, zTier, mat, edgeMat, avaranaKey) {
   const s = new THREE.Shape();
   const h = size * 0.866;
   const half = size / 2;
@@ -1018,13 +1165,13 @@ function buildCentralTriangle(parent, size, thickness, zTier, mat, edgeMat) {
   mesh.position.set(0, 0, zTier);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  mesh.userData = { initialZ: zTier };
+  mesh.userData = { initialZ: zTier, avarana: avaranaKey || 'tier1' };
   parent.add(mesh);
 
   const edges = new THREE.EdgesGeometry(extGeo, 25);
   const line = new THREE.LineSegments(edges, edgeMat || matEdgeGold);
   line.position.set(0, 0, zTier);
-  line.userData = { initialZ: zTier };
+  line.userData = { initialZ: zTier, avarana: avaranaKey || 'tier1' };
   parent.add(line);
 }
 
@@ -1048,10 +1195,11 @@ function buildBinduSingularity() {
   });
 
   const diamond = new THREE.Mesh(diamondGeo, diamondMat);
+  diamond.userData = { avarana: 'bindu' };
   binduCore.add(diamond);
 
   // Point Light emanating from Bindu
-  const binduLight = new THREE.PointLight(0xfff3c4, 3.5, 45, 1.2);
+  binduLight = new THREE.PointLight(0xfff3c4, 3.5, 45, 1.2);
   binduLight.position.set(0, 0, 0.2);
   binduCore.add(binduLight);
 
@@ -1382,6 +1530,46 @@ function animate() {
     if (camera.position.distanceTo(camTargetPos) < 0.1) {
       camTargetPos = null;
       camTargetLook = null;
+    }
+  }
+
+  // 5. Sound-Reactive Dynamic Cosmic Illumination
+  if (audioAnalyser && !audio.paused) {
+    if (binduLight) binduLight.intensity = 3.5 + audioEnergy * 8.0;
+    if (dirLight1) dirLight1.intensity = 2.4 + audioEnergy * 2.5;
+    if (dirLight2) dirLight2.intensity = 2.0 + audioEnergy * 3.0;
+  } else {
+    const calmPulse = Math.sin(elapsedTime * 2.0) * 0.5;
+    if (binduLight) binduLight.intensity = 3.5 + calmPulse;
+    if (dirLight1) dirLight1.intensity = 2.4 + calmPulse * 0.4;
+  }
+
+  // 6. Holographic Raycasting Avarana Inspector
+  if (raycaster && mouse && chakraRoot && inspectorHud) {
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObjects(chakraRoot.children, true);
+    let hitAvarana = null;
+    for (let hit of intersects) {
+      if (hit.object.userData && hit.object.userData.avarana) {
+        hitAvarana = hit.object.userData.avarana;
+        break;
+      }
+    }
+    if (hitAvarana && avaranasData[hitAvarana]) {
+      if (currentHoverAvarana !== hitAvarana) {
+        currentHoverAvarana = hitAvarana;
+        const d = avaranasData[hitAvarana];
+        hudChakraNum.textContent = d.num;
+        hudChakraName.textContent = d.name;
+        hudChakraDesc.textContent = d.desc;
+        hudChakraShakti.textContent = d.shakti;
+        inspectorHud.classList.add('active');
+      }
+    } else {
+      if (currentHoverAvarana !== null) {
+        currentHoverAvarana = null;
+        inspectorHud.classList.remove('active');
+      }
     }
   }
 
