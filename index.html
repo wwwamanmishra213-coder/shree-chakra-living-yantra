@@ -724,10 +724,12 @@ body, html {
     <span class="brand-sub">LIVING SACRED GEOMETRY</span>
   </div>
 
-  <!-- Center Edition Switcher Pills (ONLY THE 2 MASTER DESIGNS KEPT) -->
+  <!-- Center Edition Switcher Pills -->
   <div class="edition-pills">
     <button class="pill-btn active" id="tab-pushin" onclick="switchVisual('pushin')">🚀 CINEMATIC PUSH-IN</button>
-    <button class="pill-btn" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE (BEST)</button>
+    <button class="pill-btn" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE</button>
+    <button class="pill-btn" id="tab-flight" onclick="switchVisual('flight')">🎬 4K MP4 FLIGHT</button>
+    <button class="pill-btn" id="tab-uservid" onclick="switchVisual('uservid')">📹 GOOGLE VIDS</button>
   </div>
 
   <!-- Right Actions -->
@@ -747,6 +749,9 @@ body, html {
   <div id="preview-frame" title="Click to toggle Zen HUD, Double-Click for Fullscreen">
     <!-- Live 60FPS Interactive Living Canvas -->
     <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
+
+    <!-- Native 30FPS Cinematic Push-in Flight Video -->
+    <video id="vid-flight" class="artwork-img" src="shree_chakra_cinematic_flight.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
 
     <!-- User Uploaded Google Vids Master Video -->
     <video id="vid-uservid" class="artwork-img" src="user_google_vids.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
@@ -1204,6 +1209,7 @@ function setEngineMode(mode) {
   const imgPushin = document.getElementById('img-pushin');
   const imgPinnacle = document.getElementById('img-pinnacle');
   const vidUservid = document.getElementById('vid-uservid');
+  const vidFlight = document.getElementById('vid-flight');
   const frame3D = document.getElementById('frame-3d');
   const frameSlides = document.getElementById('frame-slides');
   const btnMode3D = document.getElementById('btn-mode-3d');
@@ -1219,6 +1225,10 @@ function setEngineMode(mode) {
       vidUservid.pause();
       vidUservid.style.display = 'none';
     }
+    if (vidFlight) {
+      vidFlight.pause();
+      vidFlight.style.display = 'none';
+    }
   }
 
   if (currentVisual === 'uservid') {
@@ -1230,6 +1240,19 @@ function setEngineMode(mode) {
     if (vidUservid) {
       vidUservid.style.display = 'block';
       vidUservid.play().catch(e => {});
+    }
+    return;
+  }
+
+  if (currentVisual === 'flight') {
+    hideAllHeroMedia();
+    btnModeCanvas.classList.remove('active');
+    btnModeGif.classList.remove('active');
+    if (btnMode3D) btnMode3D.classList.remove('active');
+    if (btnModeSlides) btnModeSlides.classList.remove('active');
+    if (vidFlight) {
+      vidFlight.style.display = 'block';
+      vidFlight.play().catch(e => {});
     }
     return;
   }
@@ -1307,9 +1330,32 @@ function switchVisual(type) {
 
   const downloadBtn = document.getElementById('download-current-btn');
   const vidUservid = document.getElementById('vid-uservid');
+  const vidFlight = document.getElementById('vid-flight');
   const frame3D = document.getElementById('frame-3d');
+  const frameSlides = document.getElementById('frame-slides');
   const imgPushin = document.getElementById('img-pushin');
   const imgPinnacle = document.getElementById('img-pinnacle');
+
+  if (type === 'flight') {
+    if (downloadBtn) {
+      downloadBtn.href = 'shree_chakra_cinematic_flight.mp4';
+      downloadBtn.setAttribute('download', 'shree_chakra_cinematic_flight.mp4');
+    }
+    sacredCanvas.style.display = 'none';
+    if (frame3D) frame3D.style.display = 'none';
+    if (frameSlides) frameSlides.style.display = 'none';
+    if (imgPushin) imgPushin.style.display = 'none';
+    if (imgPinnacle) imgPinnacle.style.display = 'none';
+    if (vidUservid) {
+      vidUservid.pause();
+      vidUservid.style.display = 'none';
+    }
+    if (vidFlight) {
+      vidFlight.style.display = 'block';
+      vidFlight.play().catch(e => {});
+    }
+    return;
+  }
 
   if (type === 'uservid') {
     if (downloadBtn) {
@@ -1318,8 +1364,13 @@ function switchVisual(type) {
     }
     sacredCanvas.style.display = 'none';
     if (frame3D) frame3D.style.display = 'none';
+    if (frameSlides) frameSlides.style.display = 'none';
     if (imgPushin) imgPushin.style.display = 'none';
     if (imgPinnacle) imgPinnacle.style.display = 'none';
+    if (vidFlight) {
+      vidFlight.pause();
+      vidFlight.style.display = 'none';
+    }
     if (vidUservid) {
       vidUservid.style.display = 'block';
       vidUservid.play().catch(e => {});
@@ -1330,6 +1381,10 @@ function switchVisual(type) {
   if (vidUservid) {
     vidUservid.pause();
     vidUservid.style.display = 'none';
+  }
+  if (vidFlight) {
+    vidFlight.pause();
+    vidFlight.style.display = 'none';
   }
 
   if (type === 'pushin') {
