@@ -416,6 +416,59 @@ const matObsidian = new THREE.MeshPhysicalMaterial({
   side: THREE.DoubleSide
 });
 
+const matEmerald = new THREE.MeshPhysicalMaterial({
+  color: 0x10b981,
+  emissive: 0x064e3b,
+  emissiveIntensity: 0.25,
+  metalness: 0.1,
+  roughness: 0.12,
+  transmission: 0.85,
+  ior: 1.58,
+  transparent: true,
+  opacity: 0.92,
+  side: THREE.DoubleSide
+});
+
+const matRuby = new THREE.MeshPhysicalMaterial({
+  color: 0xef4444,
+  emissive: 0x7f1d1d,
+  emissiveIntensity: 0.35,
+  metalness: 0.2,
+  roughness: 0.14,
+  transmission: 0.78,
+  ior: 1.76,
+  transparent: true,
+  opacity: 0.94,
+  side: THREE.DoubleSide
+});
+
+const matSapphire = new THREE.MeshPhysicalMaterial({
+  color: 0x2563eb,
+  emissive: 0x1e3a8a,
+  emissiveIntensity: 0.25,
+  metalness: 0.15,
+  roughness: 0.12,
+  transmission: 0.82,
+  ior: 1.77,
+  transparent: true,
+  opacity: 0.92,
+  side: THREE.DoubleSide
+});
+
+const matEdgeRuby = new THREE.LineBasicMaterial({
+  color: 0xf43f5e,
+  linewidth: 1.5,
+  transparent: true,
+  opacity: 0.85
+});
+
+const matEdgeEmerald = new THREE.LineBasicMaterial({
+  color: 0x34d399,
+  linewidth: 1.5,
+  transparent: true,
+  opacity: 0.85
+});
+
 const matEdgeGold = new THREE.LineBasicMaterial({
   color: 0xffd700,
   linewidth: 1.5,
@@ -655,7 +708,7 @@ function buildBhupura() {
   });
 }
 
-/* 2. Concentric Mekhala Protective Rings */
+/* 2. Concentric Mekhala Protective Rings & Floating Sanskrit Mantras */
 function buildMekhalaRings() {
   mekhalaRingGroup = new THREE.Group();
   chakraRoot.add(mekhalaRingGroup);
@@ -668,12 +721,12 @@ function buildMekhalaRings() {
     mekhalaRingGroup.add(torus);
   });
 
-  // Rotating Inscribed Circular Disc (Part 2: Pure Rotation)
+  // Rotating Inscribed Circular Disc
   const discGeo = new THREE.RingGeometry(9.8, 11.4, 64);
   const discMat = new THREE.MeshStandardMaterial({
-    color: 0x1a0933,
-    metalness: 0.85,
-    roughness: 0.2,
+    color: 0x140628,
+    metalness: 0.9,
+    roughness: 0.18,
     side: THREE.DoubleSide
   });
   const rotatingDisc = new THREE.Mesh(discGeo, discMat);
@@ -690,19 +743,45 @@ function buildMekhalaRings() {
     const tick = new THREE.Line(lineGeo, matEdgeGold);
     mekhalaRingGroup.add(tick);
   }
+
+  // 3D Glowing Sanskrit Mantra Texture Disc
+  try {
+    const mCanvas = document.createElement('canvas');
+    mCanvas.width = 2048;
+    mCanvas.height = 256;
+    const mCtx = mCanvas.getContext('2d');
+    mCtx.clearRect(0, 0, 2048, 256);
+    mCtx.font = 'bold 36px "Yatra One", "Cinzel", "Nirmala UI", sans-serif';
+    mCtx.fillStyle = '#ffd700';
+    mCtx.shadowColor = '#ffaa00';
+    mCtx.shadowBlur = 12;
+    const mantraTxt = "ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॐ ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि तन्नो लक्ष्मीः प्रचोदयात् ॐ ";
+    mCtx.fillText(mantraTxt, 20, 140);
+    const mTex = new THREE.CanvasTexture(mCanvas);
+    mTex.wrapS = THREE.RepeatWrapping;
+    const mMethMat = new THREE.MeshBasicMaterial({
+      map: mTex,
+      transparent: true,
+      opacity: 0.95,
+      side: THREE.DoubleSide
+    });
+    const mantraMesh = new THREE.Mesh(discGeo, mMethMat);
+    mantraMesh.position.z = 1.27;
+    mekhalaRingGroup.add(mantraMesh);
+  } catch(e) {}
 }
 
-/* 3. Sculpted Lotus Petals: 16-Petal (Outer) & 8-Petal (Inner) */
+/* 3. Sculpted Lotus Petals: 16-Petal (Sapphire & Amethyst) & 8-Petal (Colombian Emerald) */
 function buildLotusRings() {
-  // Outer 16-Petal Lotus (Shodashadala Padma)
+  // Outer 16-Petal Lotus (Alternating Royal Sapphire & Amethyst Crystal)
   outerLotusGroup = new THREE.Group();
   chakraRoot.add(outerLotusGroup);
-  buildPetalRing(outerLotusGroup, 16, 9.6, 7.8, 1.45, 0.35, matAmethyst, matEdgeGold);
+  buildPetalRing(outerLotusGroup, 16, 9.6, 7.8, 1.45, 0.35, 'alternate');
 
-  // Inner 8-Petal Lotus (Ashtadala Padma)
+  // Inner 8-Petal Lotus (Colombian Emerald Crystal)
   innerLotusGroup = new THREE.Group();
   chakraRoot.add(innerLotusGroup);
-  buildPetalRing(innerLotusGroup, 8, 7.6, 5.8, 1.95, 0.45, matCyanCrystal, matEdgeCyan);
+  buildPetalRing(innerLotusGroup, 8, 7.6, 5.8, 1.95, 0.45, matEmerald, matEdgeEmerald);
 }
 
 function buildPetalRing(group, count, rOuter, rInner, zBase, petalThickness, material, edgeMat) {
@@ -734,7 +813,20 @@ function buildPetalRing(group, count, rOuter, rInner, zBase, petalThickness, mat
       bevelThickness: 0.08
     });
 
-    const petal = new THREE.Mesh(extGeo, material);
+    const mat = material === 'alternate' ? (i % 2 === 0 ? matSapphire : matAmethyst) : material;
+    const eMat = edgeMat || matEdgeGold;
+
+    const petal = new THREE.Mesh(extGeo, mat);
+    petal.position.z = zBase;
+    petal.castShadow = true;
+    group.add(petal);
+
+    const edges = new THREE.EdgesGeometry(extGeo, 20);
+    const line = new THREE.LineSegments(edges, eMat);
+    line.position.z = zBase;
+    group.add(line);
+  }
+}
     petal.position.z = zBase;
     petal.castShadow = true;
     group.add(petal);
@@ -1007,9 +1099,18 @@ function animate() {
   const delta = clock.getDelta();
   const elapsedTime = clock.getElapsedTime();
 
-  // 1. PART 2 ROTATION PROTOCOL: Pure Mekhala Ring Rotation
+  // 1. INDEPENDENT 360 ROTATION OF EACH 3D SACRED OBJECT
   if (mekhalaRingGroup) {
     mekhalaRingGroup.rotation.z += ringSpeed;
+  }
+  if (outerLotusGroup) {
+    outerLotusGroup.rotation.z -= ringSpeed * 0.75;
+  }
+  if (innerLotusGroup) {
+    innerLotusGroup.rotation.z += ringSpeed * 0.55;
+  }
+  if (trianglesGroup) {
+    trianglesGroup.rotation.z -= ringSpeed * 0.4;
   }
 
   // 2. Cosmic Stardust Slow Drift
