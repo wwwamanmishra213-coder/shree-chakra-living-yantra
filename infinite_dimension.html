@@ -382,6 +382,7 @@ let mekhalaRingGroup; // 3 concentric rings (rotates)
 let trianglesGroup; // 9 Nava-Yoni triangles & 43 sub-triangles (Maha Meru)
 let binduCore; // Central diamond singularity
 let singularityTunnel; // 12-tier Escher recursive depth corridor
+let accretionDisk; // Gravitational Lensing Einstein Accretion Ring
 let cosmicParticles;
 let mirrorFloor;
 
@@ -940,6 +941,91 @@ function buildNavaYoniTriangles() {
     line.userData = { initialZ: def.zTier };
     trianglesGroup.add(line);
   });
+
+  // Authentic 43 Sacred Sub-Triangles (Chakra Shaktis across 5 Traditional Tiers)
+  // Tier 5: 14 Outer Triangles (Sarva Saubhagyadayaka Chakra)
+  buildSubTriangleRing(trianglesGroup, 14, 4.7, 1.35, 0.28, 2.7, [matRuby, matEmerald], matEdgeRuby);
+  // Tier 4: 10 Outer-Inner Triangles (Sarvartha Sadhaka Chakra)
+  buildSubTriangleRing(trianglesGroup, 10, 3.5, 1.15, 0.32, 4.1, [matSapphire, matGold], matEdgeGold);
+  // Tier 3: 10 Inner Triangles (Sarva Rakshakara Chakra)
+  buildSubTriangleRing(trianglesGroup, 10, 2.4, 0.95, 0.36, 5.5, [matAmethyst, matCyanCrystal], matEdgeCyan);
+  // Tier 2: 8 Innermost Triangles (Sarva Rogahara Chakra)
+  buildSubTriangleRing(trianglesGroup, 8, 1.35, 0.72, 0.40, 6.9, [matRuby, matGold], matEdgeRuby);
+  // Tier 1: 1 Central Triangle containing Bindu (Sarva Siddhiprada Chakra)
+  buildCentralTriangle(trianglesGroup, 0.95, 0.42, 8.2, matGold, matEdgeGold);
+}
+
+function buildSubTriangleRing(parent, count, radius, size, thickness, zTier, materials, edgeMat) {
+  const step = (Math.PI * 2) / count;
+  for (let i = 0; i < count; i++) {
+    const angle = i * step;
+    const cx = Math.cos(angle) * radius;
+    const cy = Math.sin(angle) * radius;
+    const rot = angle + (i % 2 === 0 ? 0 : Math.PI);
+
+    const s = new THREE.Shape();
+    const h = size * 0.866;
+    const half = size / 2;
+    s.moveTo(-half, -h / 3);
+    s.lineTo(half, -h / 3);
+    s.lineTo(0, (2 * h) / 3);
+    s.closePath();
+
+    const extGeo = new THREE.ExtrudeGeometry(s, {
+      depth: thickness,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: 0.04,
+      bevelThickness: 0.05
+    });
+
+    const mat = Array.isArray(materials) ? materials[i % materials.length] : materials;
+    const mesh = new THREE.Mesh(extGeo, mat);
+    mesh.position.set(cx, cy, zTier);
+    mesh.rotation.z = rot;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = { initialZ: zTier };
+    parent.add(mesh);
+
+    const edges = new THREE.EdgesGeometry(extGeo, 25);
+    const line = new THREE.LineSegments(edges, edgeMat || matEdgeGold);
+    line.position.set(cx, cy, zTier);
+    line.rotation.z = rot;
+    line.userData = { initialZ: zTier };
+    parent.add(line);
+  }
+}
+
+function buildCentralTriangle(parent, size, thickness, zTier, mat, edgeMat) {
+  const s = new THREE.Shape();
+  const h = size * 0.866;
+  const half = size / 2;
+  s.moveTo(-half, (2 * h) / 3);
+  s.lineTo(half, (2 * h) / 3);
+  s.lineTo(0, -h / 3);
+  s.closePath();
+
+  const extGeo = new THREE.ExtrudeGeometry(s, {
+    depth: thickness,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    bevelSize: 0.05,
+    bevelThickness: 0.06
+  });
+
+  const mesh = new THREE.Mesh(extGeo, mat);
+  mesh.position.set(0, 0, zTier);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.userData = { initialZ: zTier };
+  parent.add(mesh);
+
+  const edges = new THREE.EdgesGeometry(extGeo, 25);
+  const line = new THREE.LineSegments(edges, edgeMat || matEdgeGold);
+  line.position.set(0, 0, zTier);
+  line.userData = { initialZ: zTier };
+  parent.add(line);
 }
 
 /* 5. Central Bindu Singularity */
@@ -1036,6 +1122,19 @@ function buildBinduSingularity() {
     tMesh2.rotation.z = (k * Math.PI) / 6 + Math.PI;
     singularityTunnel.add(tMesh2);
   }
+
+  // Gravitational Lensing Singularity Accretion Disk (Einstein Ring)
+  const accretionGeo = new THREE.RingGeometry(0.7, 4.6, 64);
+  const accretionMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.32,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending
+  });
+  accretionDisk = new THREE.Mesh(accretionGeo, accretionMat);
+  accretionDisk.position.set(0, 0, 0);
+  binduCore.add(accretionDisk);
 }
 
 /* --------------------------------------------------------------------------
@@ -1255,6 +1354,12 @@ function animate() {
 
   if (singularityTunnel) {
     singularityTunnel.rotation.z -= 0.006;
+  }
+
+  if (accretionDisk) {
+    accretionDisk.rotation.z += 0.015;
+    const aScale = 1.0 + Math.sin(elapsedTime * 3.5) * 0.08 + audioEnergy * 0.35;
+    accretionDisk.scale.set(aScale, aScale, 1.0);
   }
 
   if (innerLotusGroup) {
