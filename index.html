@@ -670,16 +670,19 @@ input[type="range"]::-webkit-slider-thumb {
       </button>
     </div>
 
-    <!-- Object Switcher (3 Master Editions) -->
+    <!-- Object Switcher (4 Master Editions) -->
     <div class="object-switcher">
       <button class="tab-btn active" id="tab-shree" onclick="switchVisual('shree')">
-        <span>👑 VEDIC CHAKRA</span>
+        <span>👑 VEDIC</span>
       </button>
       <button class="tab-btn" id="tab-ai" onclick="switchVisual('ai')">
-        <span>✨ AI SACRED</span>
+        <span>✨ 3D MERU</span>
       </button>
       <button class="tab-btn" id="tab-flower" onclick="switchVisual('flower')">
-        <span>🌸 FLOWER OF LIFE</span>
+        <span>🌸 FLOWER</span>
+      </button>
+      <button class="tab-btn" id="tab-lotus" onclick="switchVisual('lotus')">
+        <span>🪷 LOTUS</span>
       </button>
     </div>
 
@@ -702,6 +705,9 @@ input[type="range"]::-webkit-slider-thumb {
 
       <!-- 3. Pure Circle Rotating Spiral Flower of Life GIF -->
       <img id="img-flower" class="artwork-img" src="spiral_flower_of_life_rotation.gif" alt="Spiral Flower of Life Rotating Circle GIF" style="display: none;">
+
+      <!-- 4. Pure Breathing Golden Lotus Awakening GIF (Pinterest Master Reference) -->
+      <img id="img-lotus" class="artwork-img" src="golden_lotus_awakening.gif" alt="Golden Lotus Awakening Mandala GIF" style="display: none;">
     </div>
 
     <!-- Real-Time Interactive Canvas Controls -->
@@ -976,6 +982,7 @@ function setEngineMode(mode) {
   const imgShree = document.getElementById('img-shree');
   const imgAi = document.getElementById('img-ai');
   const imgFlower = document.getElementById('img-flower');
+  const imgLotus = document.getElementById('img-lotus');
 
   if (mode === 'canvas') {
     btnModeCanvas.classList.add('active');
@@ -984,6 +991,7 @@ function setEngineMode(mode) {
     imgShree.style.display = 'none';
     if (imgAi) imgAi.style.display = 'none';
     imgFlower.style.display = 'none';
+    if (imgLotus) imgLotus.style.display = 'none';
     canvasCtrls.style.display = 'flex';
   } else {
     btnModeGif.classList.add('active');
@@ -993,10 +1001,12 @@ function setEngineMode(mode) {
     imgShree.style.display = 'none';
     if (imgAi) imgAi.style.display = 'none';
     imgFlower.style.display = 'none';
+    if (imgLotus) imgLotus.style.display = 'none';
 
     if (currentVisual === 'shree') imgShree.style.display = 'block';
     else if (currentVisual === 'ai' && imgAi) imgAi.style.display = 'block';
-    else imgFlower.style.display = 'block';
+    else if (currentVisual === 'flower') imgFlower.style.display = 'block';
+    else if (currentVisual === 'lotus' && imgLotus) imgLotus.style.display = 'block';
   }
 }
 
@@ -1016,17 +1026,19 @@ function toggleAudioResonance() {
   btnResonance.textContent = resonanceEnabled ? '✨ VEDIC PULSE ON' : '✨ VEDIC PULSE OFF';
 }
 
-/* Object Switcher */
+/* Object Switcher (4 Master Editions) */
 function switchVisual(type) {
   currentVisual = type;
   const tabShree = document.getElementById('tab-shree');
   const tabAi = document.getElementById('tab-ai');
   const tabFlower = document.getElementById('tab-flower');
+  const tabLotus = document.getElementById('tab-lotus');
   const downloadBtn = document.getElementById('download-current-btn');
 
   tabShree.classList.remove('active');
   if (tabAi) tabAi.classList.remove('active');
   tabFlower.classList.remove('active');
+  if (tabLotus) tabLotus.classList.remove('active');
 
   if (type === 'shree') {
     tabShree.classList.add('active');
@@ -1036,10 +1048,14 @@ function switchVisual(type) {
     if (tabAi) tabAi.classList.add('active');
     downloadBtn.href = 'shree_chakra_ai_rotation.gif';
     downloadBtn.setAttribute('download', 'shree_chakra_ai_rotation.gif');
-  } else {
+  } else if (type === 'flower') {
     tabFlower.classList.add('active');
     downloadBtn.href = 'spiral_flower_of_life_rotation.gif';
     downloadBtn.setAttribute('download', 'spiral_flower_of_life_rotation.gif');
+  } else if (type === 'lotus') {
+    if (tabLotus) tabLotus.classList.add('active');
+    downloadBtn.href = 'golden_lotus_awakening.gif';
+    downloadBtn.setAttribute('download', 'golden_lotus_awakening.gif');
   }
 
   if (engineMode === 'gif') {
@@ -1057,11 +1073,11 @@ const artConfigs = {
     rOuter: 214
   },
   ai: {
-    src: 'shree_chakra_ai_master.jpg',
+    src: 'shree_chakra_infinite_dimension_portrait.jpg',
     cx: 288,
     cy: 512,
-    rInner: 258,
-    rOuter: 330
+    rInner: 240,
+    rOuter: 320
   },
   flower: {
     src: 'flower_of_life.png',
@@ -1069,6 +1085,13 @@ const artConfigs = {
     cy: 512,
     rInner: 140,
     rOuter: 216
+  },
+  lotus: {
+    src: 'pinterest_refs/pin_1.jpg',
+    cx: 354,
+    cy: 610,
+    rInner: 105,
+    rOuter: 185
   }
 };
 
@@ -1132,6 +1155,7 @@ function initLayersFor(type) {
 initLayersFor('shree');
 initLayersFor('ai');
 initLayersFor('flower');
+initLayersFor('lotus');
 
 // Audio Reactivity
 let audioCtxNode = null;
