@@ -1344,6 +1344,7 @@
       <button class="nav-arrow-btn" onclick="nextSlide()" title="Next Slide (Right Arrow or Space)">❯</button>
       <button class="deck-btn" id="btn-autoplay" onclick="toggleAutoPlay()" title="Toggle Slideshow Auto-Play (8s per slide)">▶ AUTO-PLAY: OFF</button>
       <a id="download-current-slide-btn" class="deck-btn primary" href="slides_export/slide_01_all.png" download="slide_01_all.png" style="margin-left: 10px;">⬇ 1080P SLIDE PNG</a>
+      <a id="download-current-svg-btn" class="deck-btn" href="svg_export/avarana_01_prologue_full.svg" download="avarana_01_prologue_full.svg" style="margin-left: 6px;">📐 SVG VECTOR</a>
       <a class="deck-btn" href="shree_chakra_google_slides_deck_1080p.zip" download="shree_chakra_google_slides_deck_1080p.zip" style="margin-left: 6px;">📦 ALL 10 SLIDES (.ZIP)</a>
     </div>
 
@@ -1568,6 +1569,26 @@ function buildSriYantraDeck() {
         const fName = slideExportNames[currentSlide - 1];
         dlBtn.href = 'slides_export/' + fName;
         dlBtn.download = fName;
+      }
+
+      // Update Scalable SVG Vector Download Link
+      const svgExportNames = [
+        "avarana_01_prologue_full.svg",
+        "avarana_02_bhupura.svg",
+        "avarana_03_16petals.svg",
+        "avarana_04_8petals.svg",
+        "avarana_05_14triangles.svg",
+        "avarana_06_10outer.svg",
+        "avarana_07_10inner.svg",
+        "avarana_08_8triangles.svg",
+        "avarana_09_trikona.svg",
+        "avarana_10_bindu.svg"
+      ];
+      const svgBtn = document.getElementById('download-current-svg-btn');
+      if (svgBtn && svgExportNames[currentSlide - 1]) {
+        const sName = svgExportNames[currentSlide - 1];
+        svgBtn.href = 'svg_export/' + sName;
+        svgBtn.download = sName;
       }
     }
 

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" style="background-color: #030008;">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Title Metadata -->
+  <text x="250" y="32" fill="#ffd700" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="1">सर्वसौभाग्यदायक चक्रम् • FOURTEEN TRIANGLES</text>
+
+  <!-- 1. Outer Bhupura Earth Citadel (3 Concentric Squares with 4 Portals) -->
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <rect x="40" y="45" width="420" height="420" />
+    <rect x="55" y="60" width="390" height="390" />
+    <rect x="70" y="75" width="360" height="360" />
+    <!-- Gate Openings -->
+    <line x1="220" y1="45" x2="280" y2="45" stroke="#030008" stroke-width="6" />
+    <line x1="220" y1="465" x2="280" y2="465" stroke="#030008" stroke-width="6" />
+    <line x1="40" y1="225" x2="40" y2="285" stroke="#030008" stroke-width="6" />
+    <line x1="460" y1="225" x2="460" y2="285" stroke="#030008" stroke-width="6" />
+  </g>
+
+  <!-- 2. Concentric Mekhala Rings & 16-Petal Lotus -->
+  <circle cx="250" cy="255" r="160" fill="none" stroke="#334155" stroke-width="1" opacity="0.22" />
+  <circle cx="250" cy="255" r="140" fill="none" stroke="#334155" stroke-width="1" opacity="0.22" />
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <!-- 16 Radial Lotus Petals -->
+    <circle cx="250" cy="115" r="15" />
+    <circle cx="304" cy="126" r="15" />
+    <circle cx="349" cy="156" r="15" />
+    <circle cx="379" cy="201" r="15" />
+    <circle cx="390" cy="255" r="15" />
+    <circle cx="379" cy="309" r="15" />
+    <circle cx="349" cy="354" r="15" />
+    <circle cx="304" cy="384" r="15" />
+    <circle cx="250" cy="395" r="15" />
+    <circle cx="196" cy="384" r="15" />
+    <circle cx="151" cy="354" r="15" />
+    <circle cx="121" cy="309" r="15" />
+    <circle cx="110" cy="255" r="15" />
+    <circle cx="121" cy="201" r="15" />
+    <circle cx="151" cy="156" r="15" />
+    <circle cx="196" cy="126" r="15" />
+  </g>
+
+  <!-- 3. 8-Petal Lotus -->
+  <circle cx="250" cy="255" r="115" fill="none" stroke="#334155" stroke-width="1" opacity="0.22" />
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <circle cx="250" cy="145" r="18" />
+    <circle cx="328" cy="177" r="18" />
+    <circle cx="360" cy="255" r="18" />
+    <circle cx="328" cy="333" r="18" />
+    <circle cx="250" cy="365" r="18" />
+    <circle cx="172" cy="333" r="18" />
+    <circle cx="140" cy="255" r="18" />
+    <circle cx="172" cy="177" r="18" />
+  </g>
+
+  <!-- 4. 14 Outer Triangles -->
+  <g fill="none" stroke="#ffd700" stroke-width="4" opacity="1.0" filter="url(#glow)">
+    <polygon points="250,150 155,325 345,325" />
+    <polygon points="250,360 155,185 345,185" />
+  </g>
+
+  <!-- 5. 10 Outer Triangles -->
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <polygon points="250,175 175,305 325,305" />
+    <polygon points="250,335 175,205 325,205" />
+  </g>
+
+  <!-- 6. 10 Inner Triangles -->
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <polygon points="250,195 190,290 310,290" />
+    <polygon points="250,315 190,220 310,220" />
+  </g>
+
+  <!-- 7. 8 Innermost Triangles -->
+  <g fill="none" stroke="#334155" stroke-width="1" opacity="0.22">
+    <polygon points="250,210 205,280 295,280" />
+    <polygon points="250,300 205,230 295,230" />
+  </g>
+
+  <!-- 8. Primary Inverted Shakti Triangle (Trikona) -->
+  <polygon points="250,292 212,228 288,228" fill="rgba(255, 42, 109, 0.18)" stroke="#334155" stroke-width="1" opacity="0.22" />
+
+  <!-- 9. Maha Bindu Singularity -->
+  <circle cx="250" cy="255" r="4.5" fill="#475569"  />
+  
+
+</svg>
