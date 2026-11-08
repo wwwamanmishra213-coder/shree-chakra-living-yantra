@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHREE CHAKRA — THE INFINITE DIMENSION • Cinematic 3D Sacred Architecture</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold-primary: #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.45);
+  --amethyst-primary: #a855f7;
+  --amethyst-glow: rgba(168, 85, 247, 0.35);
+  --cyan-primary: #38bdf8;
+  --bg-deep: #030008;
+  --font-display: 'Cinzel', serif;
+  --font-devanagari: 'Yatra One', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: #fff;
+  font-family: var(--font-display);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Cinematic Header Overlay */
+.header-overlay {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  color: var(--cyan-primary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-primary);
+}
+
+.title-main {
+  font-family: var(--font-devanagari);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 10%, #ffd700 60%, #e0aa3e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.title-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  color: #c084fc;
+  margin-top: 4px;
+}
+
+/* Control Hub HUD (Sleek Glassmorphic Bottom Dock) */
+.hud-panel {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(10, 4, 20, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.88);
+  max-width: 96vw;
+}
+
+.hud-views-grid {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-btn {
+  padding: 7px 11px;
+  background: rgba(30, 16, 52, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #fef08a;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+}
+
+.hud-btn.active {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #fff;
+  border-color: #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+}
+
+.hud-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-label-row {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 80px;
+  height: 4px;
+  background: rgba(255, 215, 0, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--gold-primary);
+}
+
+/* Audio Player Widget (Compact Dock Integration) */
+.audio-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 1px solid rgba(255, 215, 0, 0.2);
+  padding-left: 10px;
+}
+
+.btn-play-round {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-primary);
+  background: linear-gradient(135deg, #d97706, #78350f);
+  color: #fff;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
+  transition: all 0.25s ease;
+}
+
+.btn-play-round:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+.audio-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.audio-track-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 1px;
+}
+
+.audio-track-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan-primary);
+  letter-spacing: 0.5px;
+}
+
+/* Top-Right Quick Links */
+.nav-actions {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-link-btn {
+  padding: 9px 16px;
+  background: rgba(18, 9, 36, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  color: #fef08a;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-btn:hover {
+  background: var(--gold-primary);
+  color: #030008;
+  box-shadow: 0 0 20px var(--gold-primary);
+}
+
+/* Micro Legend */
+.sacred-legend {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #94a3b8;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<!-- Header -->
+<div class="header-overlay">
+  <div class="brand-badge">SACRED ARCHITECTURAL MATRIX • RUTHLESS PRECISION</div>
+  <h1 class="title-main">श्री चक्रम् • महामेरु</h1>
+  <div class="title-sub">SHREE CHAKRA — THE INFINITE DIMENSION</div>
+</div>
+
+<!-- Navigation Links -->
+<div class="nav-actions">
+  <a href="index.html" class="nav-link-btn">📜 RETURN TO SCRIPTURE STUDIO</a>
+  <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
+</div>
+
+<!-- Control Dock HUD (Bottom Floating Glassmorphic Pill Bar) -->
+<div class="hud-panel">
+  <div class="hud-views-grid">
+    <button class="hud-btn active" id="btn-view-cinematic" onclick="setCameraView('cinematic')">🎥 3/4 ANGLE</button>
+    <button class="hud-btn" id="btn-view-top" onclick="setCameraView('top')">📐 SACRED PLAN</button>
+    <button class="hud-btn" id="btn-view-monumental" onclick="setCameraView('monumental')">🏛 MONUMENTAL LOW</button>
+    <button class="hud-btn" id="btn-view-bindu" onclick="setCameraView('bindu')">✨ BINDU CORRIDOR</button>
+  </div>
+
+  <div class="hud-slider-group">
+    <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--gold-primary);">RING:</span>
+    <input type="range" id="ring-speed" min="0" max="30" value="10" oninput="updateRingSpeed(this.value)" title="Mekhala Ring Rotation Speed">
+    <span id="speed-label" style="font-family: var(--font-mono); font-size: 0.65rem; color: #cbd5e1; min-width: 26px;">1.0x</span>
+  </div>
+
+  <div class="hud-slider-group">
+    <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--gold-primary);">DEPTH:</span>
+    <input type="range" id="depth-slider" min="2" max="25" value="10" oninput="updateDepth(this.value)" title="Z-Dimensional Maha Meru Elevation">
+    <span id="depth-label" style="font-family: var(--font-mono); font-size: 0.65rem; color: #cbd5e1; min-width: 26px;">1.0x</span>
+  </div>
+
+  <button class="hud-btn" id="btn-autopilot" onclick="toggleAutoPilot()" title="Toggle Camera Orbital Glide">↻ GLIDE</button>
+  <button class="hud-btn" id="btn-wireframe" onclick="toggleWireframe()" title="Toggle Holographic Wireframe Edges">⚡ EDGES</button>
+
+  <!-- Audio Player Pill inside Dock -->
+  <div class="audio-hud">
+    <button class="btn-play-round" id="btn-audio-play" onclick="toggleAudio()" title="Play Rigvedic Shree Suktam Recitation">▶</button>
+    <div style="display: flex; flex-direction: column;">
+      <span style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--gold-primary);">श्रीसूक्तम्</span>
+      <span style="font-family: var(--font-mono); font-size: 0.58rem; color: var(--cyan-primary);">RESONANCE</span>
+    </div>
+    <audio id="audio-element" src="shree_suktam_female.mp3" preload="auto"></audio>
+  </div>
+</div>
+
+<!-- Local Three.js & OrbitControls -->
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+
+<script>
+/* ==========================================================================
+   SHREE CHAKRA: THE INFINITE DIMENSION (3D SACRED ARCHITECTURE)
+   ========================================================================== */
+
+const container = document.getElementById('canvas-container');
+let scene, camera, renderer, controls;
+let clock = new THREE.Clock();
+
+// Architectural Layer Groups
+let chakraRoot;
+let bhupuraGroup;
+let outerLotusGroup; // 16 petals
+let innerLotusGroup; // 8 petals
+let mekhalaRingGroup; // 3 concentric rings (rotates)
+let trianglesGroup; // 9 Nava-Yoni triangles & 43 sub-triangles (Maha Meru)
+let binduCore; // Central diamond singularity
+let cosmicParticles;
+let mirrorFloor;
+
+// Motion & Audio State
+let ringSpeed = 0.008;
+let zDepthScale = 1.0;
+let autoPilot = false;
+let wireframeGlow = false;
+
+// Audio Reactivity
+const audio = document.getElementById('audio-element');
+const btnPlay = document.getElementById('btn-audio-play');
+let audioCtx = null;
+let audioAnalyser = null;
+let audioFreqData = null;
+
+/* --------------------------------------------------------------------------
+   MATERIALS: Translucent Amethyst Crystal, Ancient Gold, Obsidian Glass
+   -------------------------------------------------------------------------- */
+const matGold = new THREE.MeshStandardMaterial({
+  color: 0xf5b041,
+  metalness: 0.95,
+  roughness: 0.22,
+  emissive: 0x5a3806,
+  emissiveIntensity: 0.25,
+  side: THREE.DoubleSide
+});
+
+const matAmethyst = new THREE.MeshPhysicalMaterial({
+  color: 0x9333ea,
+  metalness: 0.1,
+  roughness: 0.15,
+  transmission: 0.82,
+  ior: 1.54,
+  reflectivity: 0.9,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.1,
+  transparent: true,
+  opacity: 0.9,
+  side: THREE.DoubleSide
+});
+
+const matCyanCrystal = new THREE.MeshPhysicalMaterial({
+  color: 0x06b6d4,
+  metalness: 0.15,
+  roughness: 0.1,
+  transmission: 0.85,
+  ior: 1.52,
+  transparent: true,
+  opacity: 0.88,
+  side: THREE.DoubleSide
+});
+
+const matObsidian = new THREE.MeshPhysicalMaterial({
+  color: 0x05010a,
+  metalness: 0.95,
+  roughness: 0.08,
+  reflectivity: 1.0,
+  clearcoat: 0.9,
+  side: THREE.DoubleSide
+});
+
+const matEdgeGold = new THREE.LineBasicMaterial({
+  color: 0xffd700,
+  linewidth: 1.5,
+  transparent: true,
+  opacity: 0.75
+});
+
+const matEdgeCyan = new THREE.LineBasicMaterial({
+  color: 0x38bdf8,
+  linewidth: 1.5,
+  transparent: true,
+  opacity: 0.85
+});
+
+/* --------------------------------------------------------------------------
+   INIT SCENE & LIGHTING
+   -------------------------------------------------------------------------- */
+function init() {
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x030008, 0.016);
+
+  camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
+  // Monumental symmetrical three-quarter cinematic framing
+  camera.position.set(0, -32, 22);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.35;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.maxDistance = 100;
+  controls.minDistance = 4;
+  controls.target.set(0, 0, 3.5);
+  camera.lookAt(0, 0, 3.5);
+
+  buildLighting();
+  buildEnvironment();
+  buildShreeChakraArchitecture();
+
+  window.addEventListener('resize', onWindowResize);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  });
+}
+
+function buildLighting() {
+  const ambient = new THREE.AmbientLight(0x19082e, 1.2);
+  scene.add(ambient);
+
+  // Key Light (Antique Gold from upper dimension)
+  const dirLight1 = new THREE.DirectionalLight(0xffdf78, 2.4);
+  dirLight1.position.set(25, -35, 50);
+  dirLight1.castShadow = true;
+  scene.add(dirLight1);
+
+  // Electric Violet Dimensional Rim Light
+  const dirLight2 = new THREE.DirectionalLight(0x9333ea, 2.0);
+  dirLight2.position.set(-35, 25, 40);
+  scene.add(dirLight2);
+
+  // Cyan Sacred Caustic Fill Light
+  const dirLight3 = new THREE.DirectionalLight(0x06b6d4, 1.5);
+  dirLight3.position.set(0, 45, 15);
+  scene.add(dirLight3);
+}
+
+function buildEnvironment() {
+  // Reflective Obsidian Floor
+  const floorGeo = new THREE.CircleGeometry(70, 64);
+  const floorMat = new THREE.MeshStandardMaterial({
+    color: 0x020005,
+    metalness: 0.96,
+    roughness: 0.08,
+    side: THREE.DoubleSide
+  });
+  mirrorFloor = new THREE.Mesh(floorGeo, floorMat);
+  mirrorFloor.position.z = -1.2;
+  scene.add(mirrorFloor);
+
+  // Concentric Energy Floor Grid
+  for (let r of [18, 26, 35, 46, 58]) {
+    const ringGeo = new THREE.RingGeometry(r - 0.08, r + 0.08, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x7c3aed,
+      transparent: true,
+      opacity: 0.25,
+      side: THREE.DoubleSide
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.z = -1.18;
+    scene.add(ring);
+  }
+
+  // Floating Micro-Particle Nebula (2000 particles)
+  const partCount = 2000;
+  const partGeo = new THREE.BufferGeometry();
+  const posArr = new Float32Array(partCount * 3);
+  const colorArr = new Float32Array(partCount * 3);
+
+  for (let i = 0; i < partCount; i++) {
+    const rad = 5 + Math.random() * 55;
+    const theta = Math.random() * Math.PI * 2;
+    const z = -2 + Math.random() * 32;
+
+    posArr[i * 3] = Math.cos(theta) * rad;
+    posArr[i * 3 + 1] = Math.sin(theta) * rad;
+    posArr[i * 3 + 2] = z;
+
+    // Mix antique gold, electric violet, cyan
+    const rColor = Math.random();
+    if (rColor < 0.45) {
+      // Gold
+      colorArr[i * 3] = 1.0; colorArr[i * 3 + 1] = 0.85; colorArr[i * 3 + 2] = 0.2;
+    } else if (rColor < 0.75) {
+      // Violet
+      colorArr[i * 3] = 0.7; colorArr[i * 3 + 1] = 0.2; colorArr[i * 3 + 2] = 1.0;
+    } else {
+      // Cyan
+      colorArr[i * 3] = 0.2; colorArr[i * 3 + 1] = 0.8; colorArr[i * 3 + 2] = 1.0;
+    }
+  }
+
+  partGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+  partGeo.setAttribute('color', new THREE.BufferAttribute(colorArr, 3));
+
+  const partMat = new THREE.PointsMaterial({
+    size: 0.55,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.65,
+    blending: THREE.AdditiveBlending
+  });
+
+  cosmicParticles = new THREE.Points(partGeo, partMat);
+  scene.add(cosmicParticles);
+}
+
+/* --------------------------------------------------------------------------
+   STEP 01: MATHEMATICAL ARCHITECTURAL GEOMETRY
+   Authentic 4-Tier Maha Meru Structure
+   -------------------------------------------------------------------------- */
+function buildShreeChakraArchitecture() {
+  chakraRoot = new THREE.Group();
+  scene.add(chakraRoot);
+
+  buildBhupura();
+  buildMekhalaRings();
+  buildLotusRings();
+  buildNavaYoniTriangles();
+  buildBinduSingularity();
+}
+
+/* 1. Four-Gated Bhupura Square Citadel */
+function buildBhupura() {
+  bhupuraGroup = new THREE.Group();
+  chakraRoot.add(bhupuraGroup);
+
+  // Stepped 3-tier earth portal enclosure
+  const tiers = [
+    { size: 26.0, stepH: 0.35, wallThick: 0.7, mat: matGold },
+    { size: 24.5, stepH: 0.35, wallThick: 0.6, mat: matObsidian },
+    { size: 23.2, stepH: 0.35, wallThick: 0.5, mat: matGold }
+  ];
+
+  tiers.forEach((t, idx) => {
+    const s = new THREE.Shape();
+    const half = t.size / 2;
+    const gateW = 2.4;
+    const gateExt = 1.2;
+
+    // Outer contour with 4 T-shaped cardinal portals
+    s.moveTo(-half, -half);
+    // Bottom gate (South)
+    s.lineTo(-gateW, -half);
+    s.lineTo(-gateW, -half - gateExt);
+    s.lineTo(gateW, -half - gateExt);
+    s.lineTo(gateW, -half);
+    s.lineTo(half, -half);
+
+    // Right gate (East)
+    s.lineTo(half, -gateW);
+    s.lineTo(half + gateExt, -gateW);
+    s.lineTo(half + gateExt, gateW);
+    s.lineTo(half, gateW);
+    s.lineTo(half, half);
+
+    // Top gate (North)
+    s.lineTo(gateW, half);
+    s.lineTo(gateW, half + gateExt);
+    s.lineTo(-gateW, half + gateExt);
+    s.lineTo(-gateW, half);
+    s.lineTo(-half, half);
+
+    // Left gate (West)
+    s.lineTo(-half, gateW);
+    s.lineTo(-half - gateExt, gateW);
+    s.lineTo(-half - gateExt, -gateW);
+    s.lineTo(-half, -gateW);
+    s.closePath();
+
+    // Inner cutout
+    const hole = new THREE.Path();
+    const inHalf = half - t.wallThick;
+    hole.moveTo(-inHalf, -inHalf);
+    hole.lineTo(inHalf, -inHalf);
+    hole.lineTo(inHalf, inHalf);
+    hole.lineTo(-inHalf, inHalf);
+    hole.closePath();
+    s.holes.push(hole);
+
+    const extGeo = new THREE.ExtrudeGeometry(s, {
+      depth: t.stepH,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: 0.1,
+      bevelThickness: 0.1
+    });
+
+    const mesh = new THREE.Mesh(extGeo, t.mat);
+    mesh.position.z = idx * 0.35;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    bhupuraGroup.add(mesh);
+
+    // Glowing Wireframe Edges
+    const edges = new THREE.EdgesGeometry(extGeo, 25);
+    const line = new THREE.LineSegments(edges, matEdgeGold);
+    line.position.z = mesh.position.z;
+    bhupuraGroup.add(line);
+  });
+}
+
+/* 2. Concentric Mekhala Protective Rings */
+function buildMekhalaRings() {
+  mekhalaRingGroup = new THREE.Group();
+  chakraRoot.add(mekhalaRingGroup);
+
+  const radii = [10.2, 10.7, 11.2];
+  radii.forEach((r, idx) => {
+    const torusGeo = new THREE.TorusGeometry(r, 0.12, 16, 100);
+    const torus = new THREE.Mesh(torusGeo, idx === 1 ? matGold : matAmethyst);
+    torus.position.z = 1.1 + idx * 0.15;
+    mekhalaRingGroup.add(torus);
+  });
+
+  // Rotating Inscribed Circular Disc (Part 2: Pure Rotation)
+  const discGeo = new THREE.RingGeometry(9.8, 11.4, 64);
+  const discMat = new THREE.MeshStandardMaterial({
+    color: 0x1a0933,
+    metalness: 0.85,
+    roughness: 0.2,
+    side: THREE.DoubleSide
+  });
+  const rotatingDisc = new THREE.Mesh(discGeo, discMat);
+  rotatingDisc.position.z = 1.25;
+  mekhalaRingGroup.add(rotatingDisc);
+
+  // Inscribed golden radial divisions
+  for (let i = 0; i < 36; i++) {
+    const angle = (i / 36) * Math.PI * 2;
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(Math.cos(angle) * 9.85, Math.sin(angle) * 9.85, 1.26),
+      new THREE.Vector3(Math.cos(angle) * 11.35, Math.sin(angle) * 11.35, 1.26)
+    ]);
+    const tick = new THREE.Line(lineGeo, matEdgeGold);
+    mekhalaRingGroup.add(tick);
+  }
+}
+
+/* 3. Sculpted Lotus Petals: 16-Petal (Outer) & 8-Petal (Inner) */
+function buildLotusRings() {
+  // Outer 16-Petal Lotus (Shodashadala Padma)
+  outerLotusGroup = new THREE.Group();
+  chakraRoot.add(outerLotusGroup);
+  buildPetalRing(outerLotusGroup, 16, 9.6, 7.8, 1.45, 0.35, matAmethyst, matEdgeGold);
+
+  // Inner 8-Petal Lotus (Ashtadala Padma)
+  innerLotusGroup = new THREE.Group();
+  chakraRoot.add(innerLotusGroup);
+  buildPetalRing(innerLotusGroup, 8, 7.6, 5.8, 1.95, 0.45, matCyanCrystal, matEdgeCyan);
+}
+
+function buildPetalRing(group, count, rOuter, rInner, zBase, petalThickness, material, edgeMat) {
+  const step = (Math.PI * 2) / count;
+
+  for (let i = 0; i < count; i++) {
+    const midAngle = i * step;
+    const halfSpan = step * 0.48;
+
+    const shape = new THREE.Shape();
+    // Inner base arc
+    shape.moveTo(Math.cos(midAngle - halfSpan) * rInner, Math.sin(midAngle - halfSpan) * rInner);
+    // Outer pointed apex
+    shape.quadraticCurveTo(
+      Math.cos(midAngle) * (rOuter * 0.9), Math.sin(midAngle) * (rOuter * 0.9),
+      Math.cos(midAngle) * rOuter, Math.sin(midAngle) * rOuter
+    );
+    shape.quadraticCurveTo(
+      Math.cos(midAngle) * (rOuter * 0.9), Math.sin(midAngle) * (rOuter * 0.9),
+      Math.cos(midAngle + halfSpan) * rInner, Math.sin(midAngle + halfSpan) * rInner
+    );
+    shape.closePath();
+
+    const extGeo = new THREE.ExtrudeGeometry(shape, {
+      depth: petalThickness,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: 0.08,
+      bevelThickness: 0.08
+    });
+
+    const petal = new THREE.Mesh(extGeo, material);
+    petal.position.z = zBase;
+    petal.castShadow = true;
+    group.add(petal);
+
+    const edges = new THREE.EdgesGeometry(extGeo, 20);
+    const line = new THREE.LineSegments(edges, edgeMat);
+    line.position.z = zBase;
+    group.add(line);
+  }
+}
+
+/* 4. Authentic 9 Nava-Yoni Triangles (4 Shiva, 5 Shakti) -> 43 Sub-Triangles */
+function buildNavaYoniTriangles() {
+  trianglesGroup = new THREE.Group();
+  chakraRoot.add(trianglesGroup);
+
+  // Authentic Nava-Yoni Triangle Specifications:
+  // 4 Upward Shiva Triangles (direction = 1)
+  // 5 Downward Shakti Triangles (direction = -1)
+  const navaYoniDefs = [
+    // 1. Primary Base Shiva Triangle (Broad Foundation)
+    { dir: 1, baseW: 9.8, apexY: 5.2, baseY: -4.8, zTier: 2.5, mat: matGold },
+    // 2. Primary Base Shakti Triangle (Descending Heaven)
+    { dir: -1, baseW: 9.6, apexY: -5.2, baseY: 4.8, zTier: 3.1, mat: matAmethyst },
+    // 3. Second Shiva
+    { dir: 1, baseW: 8.2, apexY: 4.4, baseY: -3.8, zTier: 3.8, mat: matGold },
+    // 4. Second Shakti
+    { dir: -1, baseW: 8.0, apexY: -4.4, baseY: 3.8, zTier: 4.5, mat: matCyanCrystal },
+    // 5. Third Shiva
+    { dir: 1, baseW: 6.6, apexY: 3.4, baseY: -2.9, zTier: 5.2, mat: matGold },
+    // 6. Third Shakti
+    { dir: -1, baseW: 6.4, apexY: -3.5, baseY: 2.8, zTier: 5.9, mat: matAmethyst },
+    // 7. Fourth Shiva (Innermost Shiva framing Bindu)
+    { dir: 1, baseW: 4.8, apexY: 2.4, baseY: -1.9, zTier: 6.6, mat: matGold },
+    // 8. Fourth Shakti
+    { dir: -1, baseW: 4.6, apexY: -2.5, baseY: 1.8, zTier: 7.3, mat: matCyanCrystal },
+    // 9. Innermost Shakti (Central Triangle containing Bindu)
+    { dir: -1, baseW: 2.8, apexY: -1.4, baseY: 1.2, zTier: 8.0, mat: matGold }
+  ];
+
+  navaYoniDefs.forEach((def, index) => {
+    const s = new THREE.Shape();
+    const halfB = def.baseW / 2;
+
+    if (def.dir === 1) {
+      // Upward Triangle (Shiva)
+      s.moveTo(-halfB, def.baseY);
+      s.lineTo(halfB, def.baseY);
+      s.lineTo(0, def.apexY);
+    } else {
+      // Downward Triangle (Shakti)
+      s.moveTo(-halfB, def.baseY);
+      s.lineTo(halfB, def.baseY);
+      s.lineTo(0, def.apexY);
+    }
+    s.closePath();
+
+    // Inner cutout to create beveled architectural hollow frame
+    const hole = new THREE.Path();
+    const wallT = 0.38;
+    const inHalfB = halfB - wallT * 1.15;
+    if (def.dir === 1) {
+      hole.moveTo(-inHalfB, def.baseY + wallT);
+      hole.lineTo(inHalfB, def.baseY + wallT);
+      hole.lineTo(0, def.apexY - wallT * 1.5);
+    } else {
+      hole.moveTo(-inHalfB, def.baseY - wallT);
+      hole.lineTo(inHalfB, def.baseY - wallT);
+      hole.lineTo(0, def.apexY + wallT * 1.5);
+    }
+    hole.closePath();
+    s.holes.push(hole);
+
+    const extGeo = new THREE.ExtrudeGeometry(s, {
+      depth: 0.42,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      bevelSize: 0.09,
+      bevelThickness: 0.12
+    });
+
+    const mesh = new THREE.Mesh(extGeo, def.mat);
+    mesh.position.z = def.zTier;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = { initialZ: def.zTier };
+    trianglesGroup.add(mesh);
+
+    // Glowing Wireframe Edge
+    const edges = new THREE.EdgesGeometry(extGeo, 20);
+    const line = new THREE.LineSegments(edges, index % 2 === 0 ? matEdgeGold : matEdgeCyan);
+    line.position.z = def.zTier;
+    line.userData = { initialZ: def.zTier };
+    trianglesGroup.add(line);
+  });
+}
+
+/* 5. Central Bindu Singularity */
+function buildBinduSingularity() {
+  binduCore = new THREE.Group();
+  binduCore.position.set(0, 0, 8.6);
+  chakraRoot.add(binduCore);
+
+  // Faceted Diamond Solitaire
+  const diamondGeo = new THREE.OctahedronGeometry(0.55, 2);
+  const diamondMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    emissive: 0xffd700,
+    emissiveIntensity: 0.9,
+    metalness: 0.2,
+    roughness: 0.05,
+    transmission: 0.9,
+    ior: 2.4, // Real diamond refractive index
+    clearcoat: 1.0
+  });
+
+  const diamond = new THREE.Mesh(diamondGeo, diamondMat);
+  binduCore.add(diamond);
+
+  // Point Light emanating from Bindu
+  const binduLight = new THREE.PointLight(0xfff3c4, 3.5, 45, 1.2);
+  binduLight.position.set(0, 0, 0.2);
+  binduCore.add(binduLight);
+
+  // Optical Flare Disk
+  const flareGeo = new THREE.RingGeometry(0.1, 1.4, 32);
+  const flareMat = new THREE.MeshBasicMaterial({
+    color: 0xffd700,
+    transparent: true,
+    opacity: 0.45,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending
+  });
+  const flare = new THREE.Mesh(flareGeo, flareMat);
+  binduCore.add(flare);
+}
+
+/* --------------------------------------------------------------------------
+   INTERACTIVE HUD CONTROLS & CAMERA VIEWS
+   -------------------------------------------------------------------------- */
+function setCameraView(view) {
+  document.querySelectorAll('.hud-views-grid .hud-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('btn-view-' + view);
+  if (btn) btn.classList.add('active');
+
+  switch (view) {
+    case 'cinematic':
+      smoothMoveCamera(new THREE.Vector3(0, -48, 38), new THREE.Vector3(0, 0, 5));
+      break;
+    case 'top':
+      smoothMoveCamera(new THREE.Vector3(0, 0, 68), new THREE.Vector3(0, 0, 0));
+      break;
+    case 'monumental':
+      smoothMoveCamera(new THREE.Vector3(0, -32, 8), new THREE.Vector3(0, 0, 8));
+      break;
+    case 'bindu':
+      smoothMoveCamera(new THREE.Vector3(0, -12, 14), new THREE.Vector3(0, 0, 8.6));
+      break;
+  }
+}
+
+let camTargetPos = null;
+let camTargetLook = null;
+
+function smoothMoveCamera(pos, lookAt) {
+  camTargetPos = pos;
+  camTargetLook = lookAt;
+}
+
+function updateRingSpeed(val) {
+  ringSpeed = (val / 10.0) * 0.008;
+  document.getElementById('speed-label').textContent = (val / 10.0).toFixed(1) + 'x';
+}
+
+function updateDepth(val) {
+  zDepthScale = val / 10.0;
+  document.getElementById('depth-label').textContent = zDepthScale.toFixed(1) + 'x';
+
+  // Scale Z depth of Maha Meru triangles
+  trianglesGroup.children.forEach(child => {
+    if (child.userData.initialZ) {
+      child.position.z = child.userData.initialZ * zDepthScale;
+    }
+  });
+
+  if (binduCore) {
+    binduCore.position.z = 8.6 * zDepthScale;
+  }
+}
+
+function toggleAutoPilot() {
+  autoPilot = !autoPilot;
+  const btn = document.getElementById('btn-autopilot');
+  btn.classList.toggle('active', autoPilot);
+}
+
+function toggleWireframe() {
+  wireframeGlow = !wireframeGlow;
+  const btn = document.getElementById('btn-wireframe');
+  btn.classList.toggle('active', wireframeGlow);
+
+  trianglesGroup.children.forEach(c => {
+    if (c.isLineSegments) c.visible = wireframeGlow;
+  });
+  bhupuraGroup.children.forEach(c => {
+    if (c.isLineSegments) c.visible = wireframeGlow;
+  });
+  outerLotusGroup.children.forEach(c => {
+    if (c.isLineSegments) c.visible = wireframeGlow;
+  });
+  innerLotusGroup.children.forEach(c => {
+    if (c.isLineSegments) c.visible = wireframeGlow;
+  });
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+/* --------------------------------------------------------------------------
+   AUDIO ENGINE & WEBAUDIO ANALYSER
+   -------------------------------------------------------------------------- */
+function initAudioEngine() {
+  if (audioAnalyser) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const source = audioCtx.createMediaElementSource(audio);
+    audioAnalyser = audioCtx.createAnalyser();
+    audioAnalyser.fftSize = 64;
+    audioFreqData = new Uint8Array(audioAnalyser.frequencyBinCount);
+    source.connect(audioAnalyser);
+    audioAnalyser.connect(audioCtx.destination);
+  } catch (err) {
+    console.log("Audio analyser init note:", err);
+  }
+}
+
+function toggleAudio() {
+  if (audio.paused) {
+    initAudioEngine();
+    audio.play();
+    btnPlay.textContent = "⏸";
+  } else {
+    audio.pause();
+    btnPlay.textContent = "▶";
+  }
+}
+
+audio.addEventListener('ended', () => {
+  btnPlay.textContent = "▶";
+});
+
+/* --------------------------------------------------------------------------
+   60 FPS CINEMATIC RENDER LOOP
+   -------------------------------------------------------------------------- */
+let frameCount = 0;
+let lastFpsTime = performance.now();
+const fpsCounter = document.getElementById('fps-counter');
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = clock.getDelta();
+  const elapsedTime = clock.getElapsedTime();
+
+  // 1. PART 2 ROTATION PROTOCOL: Pure Mekhala Ring Rotation
+  if (mekhalaRingGroup) {
+    mekhalaRingGroup.rotation.z += ringSpeed;
+  }
+
+  // 2. Cosmic Stardust Slow Drift
+  if (cosmicParticles) {
+    cosmicParticles.rotation.z += 0.0008;
+    const pos = cosmicParticles.geometry.attributes.position.array;
+    for (let i = 2; i < pos.length; i += 3) {
+      pos[i] += 0.02;
+      if (pos[i] > 32) pos[i] = -2;
+    }
+    cosmicParticles.geometry.attributes.position.needsUpdate = true;
+  }
+
+  // 3. Audio & Harmonic Resonance Modulation on Bindu & Lotuses
+  let audioEnergy = 0;
+  if (audioAnalyser && !audio.paused) {
+    audioAnalyser.getByteFrequencyData(audioFreqData);
+    let sum = 0;
+    for (let i = 0; i < 8; i++) sum += audioFreqData[i];
+    audioEnergy = sum / (8 * 255.0);
+  }
+
+  const pulse = Math.sin(elapsedTime * 2.5) * 0.04 + audioEnergy * 0.25;
+
+  if (binduCore) {
+    binduCore.rotation.z += 0.015;
+    binduCore.rotation.y += 0.01;
+    const s = 1.0 + pulse * 1.5;
+    binduCore.scale.set(s, s, s);
+  }
+
+  if (innerLotusGroup) {
+    const s = 1.0 + pulse * 0.04;
+    innerLotusGroup.scale.set(s, s, 1.0);
+  }
+
+  // 4. Autonomous Cinematic Camera Glide
+  if (autoPilot) {
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.8;
+  } else {
+    controls.autoRotate = false;
+  }
+
+  // Smooth Camera Lerp
+  if (camTargetPos) {
+    camera.position.lerp(camTargetPos, 0.05);
+    controls.target.lerp(camTargetLook, 0.05);
+    if (camera.position.distanceTo(camTargetPos) < 0.1) {
+      camTargetPos = null;
+      camTargetLook = null;
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+
+  // FPS Monitor
+  frameCount++;
+  const now = performance.now();
+  if (now - lastFpsTime >= 1000) {
+    const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+    fpsCounter.textContent = fps + " FPS";
+    frameCount = 0;
+    lastFpsTime = now;
+  }
+}
+
+function onWindowResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+// Boot Scene
+init();
+animate();
+</script>
+</body>
+</html>
