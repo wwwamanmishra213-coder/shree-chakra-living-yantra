@@ -25,6 +25,26 @@
       --font-sans: 'Plus Jakarta Sans', sans-serif;
     }
 
+    body.theme-amethyst {
+      --bg-void: #0a0214;
+      --bg-panel: rgba(24, 10, 42, 0.90);
+      --border-gold: rgba(192, 132, 252, 0.45);
+      --gold-primary: #c084fc;
+      --gold-bright: #f0abfc;
+      --ruby-core: #e879f9;
+      --sapphire-accent: #d8b4fe;
+    }
+
+    body.theme-shakti {
+      --bg-void: #120108;
+      --bg-panel: rgba(36, 6, 18, 0.92);
+      --border-gold: rgba(255, 42, 109, 0.45);
+      --gold-primary: #ff2a6d;
+      --gold-bright: #ff7597;
+      --ruby-core: #ff0055;
+      --sapphire-accent: #ff85a2;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -615,6 +635,9 @@
     </div>
 
     <div class="deck-actions">
+      <button class="deck-btn active" id="btn-deck-theme-gold" onclick="setDeckTheme('gold')" title="Imperial Gold & Obsidian Theme">👑 GOLD</button>
+      <button class="deck-btn" id="btn-deck-theme-amethyst" onclick="setDeckTheme('amethyst')" title="Crystalline Amethyst & Violet Theme">💎 AMETHYST</button>
+      <button class="deck-btn" id="btn-deck-theme-shakti" onclick="setDeckTheme('shakti')" title="Primordial Tantric Shakti Theme">🔥 SHAKTI</button>
       <button class="deck-btn" id="btn-audio-toggle" onclick="toggleDeckAudio()">🎵 432Hz RIGVEDA: OFF</button>
       <button class="deck-btn" onclick="openModal('slides-modal')">📊 GOOGLE SLIDES GUIDE</button>
       <button class="deck-btn" onclick="openModal('notes-modal')">📝 SPEAKER NOTES</button>
@@ -1596,6 +1619,16 @@ function buildSriYantraDeck() {
         svgBtn.href = 'svg_export/' + sName;
         svgBtn.download = sName;
       }
+    }
+
+    // Deck Color Theme Switcher
+    function setDeckTheme(theme) {
+      document.body.classList.remove('theme-amethyst', 'theme-shakti');
+      document.querySelectorAll('#btn-deck-theme-gold, #btn-deck-theme-amethyst, #btn-deck-theme-shakti').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-deck-theme-' + theme);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (theme === 'amethyst') document.body.classList.add('theme-amethyst');
+      else if (theme === 'shakti') document.body.classList.add('theme-shakti');
     }
 
     // Audio Chanting Toggle
