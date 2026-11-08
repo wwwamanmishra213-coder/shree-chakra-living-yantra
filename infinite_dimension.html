@@ -394,6 +394,7 @@ input[type="range"]::-webkit-slider-thumb {
 
   <div class="nav-actions">
     <a href="slides.html" class="nav-link-btn" style="border-color: #ffd700; color: #ffd700;">📊 SLIDES DECK</a>
+    <button class="nav-link-btn" id="btn-pilgrimage" onclick="togglePilgrimage()" style="border-color: #ec4899; color: #f472b6;">🧘 9-AVARANA YATRA</button>
     <button class="nav-link-btn" id="btn-snapshot" onclick="take4KSnapshot()" style="border-color: #f59e0b; color: #fbbf24;">📸 4K SNAPSHOT</button>
     <button class="nav-link-btn" id="btn-vertical-fit" onclick="toggleVerticalFit()">📱 VERTICAL FIT (9:16)</button>
     <button class="nav-link-btn" id="btn-hypnotic-flight" onclick="toggleHypnoticPushIn()" style="border-color: #38bdf8; color: #38bdf8;">🎬 HYPNOTIC PUSH-IN: ON</button>
@@ -401,6 +402,23 @@ input[type="range"]::-webkit-slider-thumb {
     <button class="nav-link-btn" id="btn-fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN (F)</button>
   </div>
 </header>
+
+<!-- 9-Avarana Pilgrimage Choreographed Tour HUD Banner -->
+<div id="pilgrimage-hud" style="display: none; position: absolute; top: 96px; left: 50%; transform: translateX(-50%); z-index: 25; background: rgba(10, 4, 25, 0.94); border: 1px solid #f472b6; border-radius: 14px; padding: 12px 22px; box-shadow: 0 0 35px rgba(244, 114, 182, 0.45), 0 10px 40px rgba(0, 0, 0, 0.8); backdrop-filter: blur(20px); max-width: 92vw;">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+    <div style="text-align: left;">
+      <div id="pilgrimage-stage-tag" style="font-family: var(--font-mono); font-size: 0.65rem; color: #f472b6; letter-spacing: 2px;">STAGE 1 OF 9 • AVARANA 1</div>
+      <div id="pilgrimage-stage-title" style="font-family: var(--font-devanagari); font-size: 1.25rem; color: #ffd700; font-weight: bold; margin-top: 2px;">त्रैलोक्यमोहन चक्रम्</div>
+      <div id="pilgrimage-stage-sub" style="font-family: var(--font-mono); font-size: 0.62rem; color: #cbd5e1; letter-spacing: 1px; margin-top: 2px;">BHUPURA CITADEL • GROUND OF CONSCIOUSNESS</div>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <button class="hud-btn" onclick="prevPilgrimageStage()" title="Previous Avarana">⏮ PREV</button>
+      <button class="hud-btn" id="btn-pilgrimage-play" onclick="togglePilgrimagePause()" title="Pause or Resume Yatra">⏸ PAUSE</button>
+      <button class="hud-btn" onclick="nextPilgrimageStage()" title="Next Avarana">⏭ NEXT</button>
+      <button class="hud-btn" onclick="stopPilgrimage()" style="border-color: #ef4444; color: #f87171;" title="Exit Pilgrimage">✕ EXIT</button>
+    </div>
+  </div>
+</div>
 
 <!-- Floating Real-Time Sacred Harmonic Oscilloscope -->
 <div id="audio-osc-panel" style="position: absolute; bottom: 84px; right: 24px; z-index: 15; background: rgba(8, 4, 18, 0.85); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.6); pointer-events: none;">
@@ -722,6 +740,12 @@ function init() {
   controls.minDistance = 4;
   controls.target.set(0, 0, 3.5);
   camera.lookAt(0, 0, 3.5);
+
+  controls.addEventListener('start', () => {
+    if (isPilgrimage) stopPilgrimage();
+    if (hypnoticPushIn) toggleHypnoticPushIn();
+    if (isOdyssey) toggleOdyssey();
+  });
 
   raycaster = new THREE.Raycaster();
   mouse = new THREE.Vector2(-999, -999);
@@ -1371,6 +1395,7 @@ let isOdyssey = false;
 let odysseyTime = 0;
 
 function toggleOdyssey() {
+  if (isPilgrimage) stopPilgrimage();
   isOdyssey = !isOdyssey;
   document.querySelectorAll('.hud-views-grid .hud-btn').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById('btn-view-odyssey');
@@ -1384,7 +1409,219 @@ function toggleOdyssey() {
   }
 }
 
+/* --------------------------------------------------------------------------
+   CHOREOGRAPHED 9-AVARANA PILGRIMAGE ENGINE (यात्रानुक्रम)
+   -------------------------------------------------------------------------- */
+let isPilgrimage = false;
+let pilgrimageCurrentIndex = 0;
+let pilgrimageTimer = null;
+let pilgrimagePaused = false;
+let pilgrimageTimeRemaining = 0;
+let pilgrimageStepStartTime = 0;
+
+const pilgrimageStages = [
+  {
+    avaranaKey: 'bhupura',
+    tag: 'STAGE 1 OF 9 • AVARANA 1',
+    name: 'त्रैलोक्यमोहन चक्रम्',
+    sub: 'THE CITADEL OF THE THREE WORLDS • GROUND OF CONSCIOUSNESS',
+    camPos: new THREE.Vector3(0, -56, 32),
+    camLook: new THREE.Vector3(0, 0, 2),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'outerLotus',
+    tag: 'STAGE 2 OF 9 • AVARANA 2',
+    name: 'सर्वाशापरिपूरक चक्रम्',
+    sub: '16-PETAL LOTUS OF THE SIXTEEN KALAS • FULFILLER OF ALL DESIRES',
+    camPos: new THREE.Vector3(0, -38, 25),
+    camLook: new THREE.Vector3(0, 0, 3.5),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'innerLotus',
+    tag: 'STAGE 3 OF 9 • AVARANA 3',
+    name: 'सर्वसंक्षोभण चक्रम्',
+    sub: '8-PETAL LOTUS OF ASHTA MATRIKAS • AGITATOR OF PRIMORDIAL MATTER',
+    camPos: new THREE.Vector3(0, -28, 19),
+    camLook: new THREE.Vector3(0, 0, 4.8),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'tier5',
+    tag: 'STAGE 4 OF 9 • AVARANA 4',
+    name: 'सर्वसौभाग्यदायक चक्रम्',
+    sub: '14 PERIMETER TRIANGLES • BESTOWER OF AUSPICIOUS FORTUNE',
+    camPos: new THREE.Vector3(0, -21, 15),
+    camLook: new THREE.Vector3(0, 0, 5.8),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'tier4',
+    tag: 'STAGE 5 OF 9 • AVARANA 5',
+    name: 'सर्वार्थसाधक चक्रम्',
+    sub: '10 OUTER CONVERGENT TRIANGLES • ACCOMPLISHER OF ALL GOALS',
+    camPos: new THREE.Vector3(0, -15, 13),
+    camLook: new THREE.Vector3(0, 0, 6.8),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'tier3',
+    tag: 'STAGE 6 OF 9 • AVARANA 6',
+    name: 'सर्वरक्षाकर चक्रम्',
+    sub: '10 INNER FLAME TRIANGLES • THE ALL-PROTECTING INNER FIRE',
+    camPos: new THREE.Vector3(0, -11, 11),
+    camLook: new THREE.Vector3(0, 0, 7.6),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'tier2',
+    tag: 'STAGE 7 OF 9 • AVARANA 7',
+    name: 'सर्वरोगहर चक्रम्',
+    sub: '8 INNERMOST RUBY TRIANGLES • DESTROYER OF ALL AFFLICTIONS & DUALITY',
+    camPos: new THREE.Vector3(0, -7.5, 9.6),
+    camLook: new THREE.Vector3(0, 0, 8.2),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'tier1',
+    tag: 'STAGE 8 OF 9 • AVARANA 8',
+    name: 'सर्वसिद्धिप्रद चक्रम्',
+    sub: 'KAMAKALA TRIANGLE • PRIMORDIAL WOMB OF BRAHMAN, VISHNU & SHIVA',
+    camPos: new THREE.Vector3(0, -4.5, 9.2),
+    camLook: new THREE.Vector3(0, 0, 8.6),
+    duration: 6500
+  },
+  {
+    avaranaKey: 'bindu',
+    tag: 'STAGE 9 OF 9 • AVARANA 9',
+    name: 'सर्वानन्दमय चक्रम्',
+    sub: 'THE BINDU SINGULARITY • MAHA TRIPURA SUNDARI • TRANSCENDENTAL BLISS',
+    camPos: new THREE.Vector3(0, -1.8, 8.8),
+    camLook: new THREE.Vector3(0, 0, 8.6),
+    duration: 8500
+  }
+];
+
+function togglePilgrimage() {
+  if (isPilgrimage) {
+    stopPilgrimage();
+  } else {
+    startPilgrimage();
+  }
+}
+
+function startPilgrimage() {
+  isPilgrimage = true;
+  hypnoticPushIn = false;
+  isOdyssey = false;
+  autoPilot = false;
+
+  const btnPush = document.getElementById('btn-hypnotic-flight');
+  if (btnPush) {
+    btnPush.classList.remove('active');
+    btnPush.textContent = '🎬 HYPNOTIC PUSH-IN: OFF';
+    btnPush.style.color = '#94a3b8';
+    btnPush.style.borderColor = 'rgba(255, 215, 0, 0.35)';
+  }
+
+  const btnP = document.getElementById('btn-pilgrimage');
+  if (btnP) {
+    btnP.classList.add('active');
+    btnP.style.background = '#ec4899';
+    btnP.style.color = '#fff';
+    btnP.style.boxShadow = '0 0 20px #ec4899';
+  }
+
+  const pHud = document.getElementById('pilgrimage-hud');
+  if (pHud) pHud.style.display = 'block';
+
+  pilgrimageCurrentIndex = 0;
+  pilgrimagePaused = false;
+  const pBtn = document.getElementById('btn-pilgrimage-play');
+  if (pBtn) pBtn.textContent = '⏸ PAUSE';
+  goToPilgrimageStage(pilgrimageCurrentIndex);
+}
+
+function stopPilgrimage() {
+  isPilgrimage = false;
+  clearTimeout(pilgrimageTimer);
+  const pHud = document.getElementById('pilgrimage-hud');
+  if (pHud) pHud.style.display = 'none';
+
+  const btnP = document.getElementById('btn-pilgrimage');
+  if (btnP) {
+    btnP.classList.remove('active');
+    btnP.style.background = 'rgba(18, 9, 36, 0.85)';
+    btnP.style.color = '#f472b6';
+    btnP.style.boxShadow = 'none';
+  }
+  if (inspectorHud) inspectorHud.classList.remove('active');
+  setCameraView('cinematic');
+}
+
+function goToPilgrimageStage(idx) {
+  if (!isPilgrimage) return;
+  clearTimeout(pilgrimageTimer);
+  pilgrimageCurrentIndex = idx;
+  const stage = pilgrimageStages[idx];
+
+  const tagEl = document.getElementById('pilgrimage-stage-tag');
+  const titleEl = document.getElementById('pilgrimage-stage-title');
+  const subEl = document.getElementById('pilgrimage-stage-sub');
+  if (tagEl) tagEl.textContent = stage.tag;
+  if (titleEl) titleEl.textContent = stage.name;
+  if (subEl) subEl.textContent = stage.sub;
+
+  const avaranaData = avaranasData[stage.avaranaKey];
+  if (avaranaData && inspectorHud) {
+    document.getElementById('hud-chakra-num').textContent = avaranaData.num;
+    document.getElementById('hud-chakra-name').textContent = avaranaData.name;
+    document.getElementById('hud-chakra-desc').textContent = avaranaData.desc;
+    document.getElementById('hud-chakra-shakti').textContent = avaranaData.shakti;
+    inspectorHud.classList.add('active');
+  }
+
+  smoothMoveCamera(stage.camPos, stage.camLook);
+
+  if (!pilgrimagePaused) {
+    pilgrimageStepStartTime = performance.now();
+    pilgrimageTimeRemaining = stage.duration;
+    pilgrimageTimer = setTimeout(() => {
+      const nextIdx = (pilgrimageCurrentIndex + 1) % pilgrimageStages.length;
+      goToPilgrimageStage(nextIdx);
+    }, stage.duration);
+  }
+}
+
+function prevPilgrimageStage() {
+  if (!isPilgrimage) return;
+  let prevIdx = pilgrimageCurrentIndex - 1;
+  if (prevIdx < 0) prevIdx = pilgrimageStages.length - 1;
+  goToPilgrimageStage(prevIdx);
+}
+
+function nextPilgrimageStage() {
+  if (!isPilgrimage) return;
+  const nextIdx = (pilgrimageCurrentIndex + 1) % pilgrimageStages.length;
+  goToPilgrimageStage(nextIdx);
+}
+
+function togglePilgrimagePause() {
+  if (!isPilgrimage) return;
+  pilgrimagePaused = !pilgrimagePaused;
+  const btn = document.getElementById('btn-pilgrimage-play');
+  if (pilgrimagePaused) {
+    clearTimeout(pilgrimageTimer);
+    if (btn) btn.textContent = '▶ RESUME';
+  } else {
+    if (btn) btn.textContent = '⏸ PAUSE';
+    goToPilgrimageStage(pilgrimageCurrentIndex);
+  }
+}
+
 function setCameraView(view) {
+  if (isPilgrimage) stopPilgrimage();
   isOdyssey = false;
   const oBtn = document.getElementById('btn-view-odyssey');
   if (oBtn) oBtn.classList.remove('active');
