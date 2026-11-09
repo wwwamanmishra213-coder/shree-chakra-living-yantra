@@ -3,107 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>श्री यन्त्रम् • Living Cosmic Sacred Geometry & Shree Suktam Studio</title>
+<title>श्री यन्त्रम् • Living Cosmic Sacred Geometry</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉</text></svg>">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Yatra+One&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================================
+   SACRED DESIGN TOKENS
+   ========================================================================== */
 :root {
-  --bg-deep: #030008;
-  --bg-surface: rgba(14, 7, 26, 0.92);
-  --bg-card: rgba(24, 12, 42, 0.85);
-  --gold-primary: #ffd700;
-  --gold-glow: rgba(255, 215, 0, 0.45);
-  --cyan-primary: #38bdf8;
-  --cyan-glow: rgba(56, 189, 248, 0.4);
-  --amethyst-primary: #c084fc;
-  --font-display: 'Cinzel', serif;
-  --font-devanagari: 'Yatra One', 'Nirmala UI', serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg-deep:       #030008;
+  --gold-primary:  #ffd700;
+  --gold-glow:     rgba(255, 215, 0, 0.45);
+  --cyan-primary:  #38bdf8;
+  --amethyst-pri:  #c084fc;
+  --font-display:  'Cinzel', serif;
+  --font-deva:     'Yatra One', 'Nirmala UI', serif;
+  --font-mono:     'JetBrains Mono', monospace;
 }
 
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body, html {
+html, body {
   width: 100%;
   height: 100%;
   height: 100dvh;
   overflow: hidden;
   background-color: var(--bg-deep);
   color: #fff;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   user-select: none;
   -webkit-user-select: none;
 }
 
 /* ==========================================================================
-   AMBIENT SYNCHRONIZED BACKDROP (VERTICAL FIT-TO-SCREEN TECHNIQUE)
+   AMBIENT SYNCHRONIZED BACKDROP (EXPANDED AURA PROJECTION)
    ========================================================================== */
-.ambient-container {
+#ambient-wrap {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
   z-index: 1;
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.ambient-backdrop {
+#ambient-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(75px) brightness(0.4) saturate(2.4);
-  transform: scale(1.22);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
-  opacity: 0.95;
+  transform: scale(1.25);
+  filter: blur(85px) brightness(0.38) saturate(2.4);
+  transition: opacity 0.5s ease;
+  will-change: filter, opacity;
 }
 
-.ambient-vignette {
+#ambient-vig {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 28%, rgba(3, 0, 8, 0.78) 72%, #030008 100%);
+  background: radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(3, 0, 8, 0.72) 68%, #030008 100%);
 }
 
-#space-canvas {
+#star-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
 }
 
 /* ==========================================================================
-   TOP FLOATING APP BAR (SEMI-TRANSPARENT HUD OVERLAY)
+   TOP FLOATING HUD NAV BAR
    ========================================================================== */
-.top-nav {
+#top-nav {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 60px;
+  height: 54px;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-  background: linear-gradient(180deg, rgba(3, 0, 8, 0.92) 0%, rgba(3, 0, 8, 0.4) 70%, transparent 100%);
-  backdrop-filter: blur(14px);
+  padding: 0 16px;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(3, 0, 8, 0.94) 0%, rgba(3, 0, 8, 0.3) 85%, transparent 100%);
+  backdrop-filter: blur(16px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.top-nav.hud-hidden {
+#top-nav.hud-hidden {
   opacity: 0;
   transform: translateY(-100%);
   pointer-events: none;
@@ -111,220 +103,247 @@ body, html {
 
 .brand-section {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
 }
 
 .brand-title {
-  font-family: var(--font-devanagari);
-  font-size: 1.4rem;
-  background: linear-gradient(135deg, #ffffff 10%, #ffd700 60%, #ff8c00 100%);
+  font-family: var(--font-deva);
+  font-size: 1.25rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 10%, var(--gold-primary) 60%, #ff8c00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 25px rgba(255, 215, 0, 0.45);
-  line-height: 1;
 }
 
 .brand-sub {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.53rem;
   letter-spacing: 2.5px;
   color: var(--cyan-primary);
   text-transform: uppercase;
 }
 
-/* Center Edition Switcher Pills: ONLY THE 2 MASTER DESIGNS */
+/* Edition Switcher Pills - ONLY THE 2 MASTER DESIGNS */
 .edition-pills {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   background: rgba(18, 9, 34, 0.88);
-  border: 1px solid rgba(255, 215, 0, 0.38);
-  padding: 4px;
-  border-radius: 30px;
-  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 3px;
+  border-radius: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
 }
 
 .pill-btn {
-  padding: 6px 18px;
-  background: transparent;
+  padding: 5px 16px;
   border: 1px solid transparent;
-  color: #cbd5e1;
   border-radius: 20px;
+  background: transparent;
+  color: #94a3b8;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .pill-btn:hover {
   color: var(--gold-primary);
-  background: rgba(255, 215, 0, 0.12);
+  background: rgba(255, 215, 0, 0.1);
 }
 
 .pill-btn.active {
   background: linear-gradient(135deg, #d97706, #b45309);
   color: #fff;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
 }
 
-/* Right Action Buttons */
+/* Right Nav Actions */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .nav-btn {
-  padding: 6px 12px;
-  background: rgba(24, 12, 42, 0.88);
-  border: 1px solid rgba(255, 215, 0, 0.32);
+  padding: 5px 10px;
+  background: rgba(24, 12, 42, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.28);
   color: #fef08a;
-  border-radius: 8px;
+  border-radius: 7px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
 }
 
 .nav-btn:hover {
   background: var(--gold-primary);
   color: #030008;
-  box-shadow: 0 0 16px var(--gold-primary);
+  box-shadow: 0 0 14px var(--gold-primary);
 }
 
-.nav-btn.special {
+.nav-btn.special-purple {
   background: linear-gradient(135deg, #581c87, #1e1b4b);
   border-color: #a855f7;
   color: #f5d0fe;
-  box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
 }
 
-.nav-btn.special:hover {
+.nav-btn.special-purple:hover {
   background: #a855f7;
   color: #fff;
-  box-shadow: 0 0 20px #a855f7;
+  box-shadow: 0 0 18px #a855f7;
 }
 
 /* ==========================================================================
-   CENTER HERO STAGE (TRUE VERTICAL FIT TO SCREEN TECHNIQUE)
+   HERO STAGE: TRUE VERTICAL FIT-TO-SCREEN (9:16 WITH ZERO DISTORTION)
    ========================================================================== */
-.hero-stage {
-  position: relative;
+#hero-stage {
+  position: fixed;
+  inset: 0;
   z-index: 10;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
 }
 
 #preview-frame {
-  height: 100vh;
-  height: 100dvh;
-  max-height: 100vh;
-  max-height: 100dvh;
-  width: auto;
-  max-width: 100vw;
-  aspect-ratio: 9 / 16;
   position: relative;
-  border-radius: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: calc(100dvh * 768 / 1376); /* Exact native aspect ratio 0.5581 */
+  max-width: 100dvw;
   overflow: hidden;
-  border-left: 1px solid rgba(255, 215, 0, 0.45);
-  border-right: 1px solid rgba(255, 215, 0, 0.45);
-  box-shadow: 0 0 80px rgba(255, 215, 0, 0.35), 0 0 160px rgba(168, 85, 247, 0.28);
-  background: #030008;
+  background: var(--bg-deep);
   cursor: pointer;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 215, 0, 0.25),
+    inset  1px 0 0 rgba(255, 215, 0, 0.25),
+    0 0 100px rgba(255, 215, 0, 0.3),
+    0 0 200px rgba(168, 85, 247, 0.2);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 #preview-frame.cover-mode {
-  width: 100vw;
-  max-width: 100vw;
-  aspect-ratio: auto;
-  border: none;
+  width: 100dvw;
+  height: 100dvh;
+  box-shadow: none;
 }
 
-.artwork-canvas, .artwork-img {
+/* Master pre-rendered 60FPS GIFs */
+#img-pushin, #img-pinnacle {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-#preview-frame.contain-fit .artwork-img {
-  object-fit: contain;
-}
-
-/* ==========================================================================
-   BOTTOM FLOATING STUDIO DOCK
-   ========================================================================== */
-.bottom-dock {
-  position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-  background: rgba(12, 6, 24, 0.94);
-  border: 1px solid rgba(255, 215, 0, 0.38);
-  backdrop-filter: blur(20px);
-  border-radius: 30px;
-  padding: 7px 18px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.9);
-  max-width: 96vw;
-  overflow-x: auto;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.bottom-dock::-webkit-scrollbar {
+#img-pinnacle {
   display: none;
 }
 
-.bottom-dock.hud-hidden {
+/* Three.js 3D WebGL engine */
+#frame-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg-deep);
+  display: none;
+}
+
+/* Tantra Matrix Living Canvas: Native 768x1376 coordinate space */
+#sacred-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  image-rendering: high-quality;
+}
+
+/* Google Slides presentation deck */
+#frame-slides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg-deep);
+  display: none;
+}
+
+/* ==========================================================================
+   BOTTOM STUDIO HUD DOCK (STREAMLINED & FULLY RESPONSIVE)
+   ========================================================================== */
+#bottom-dock {
+  position: fixed;
+  bottom: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(9, 4, 18, 0.95);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.92);
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#bottom-dock::-webkit-scrollbar {
+  display: none;
+}
+
+#bottom-dock.hud-hidden {
   opacity: 0;
   transform: translate(-50%, 120%);
   pointer-events: none;
 }
 
-/* Engine Mode Pill */
+/* Engine mode buttons */
 .engine-toggle-group {
   display: flex;
   background: rgba(0, 0, 0, 0.55);
-  border-radius: 20px;
-  padding: 3px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 18px;
+  padding: 2px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
 }
 
 .engine-btn {
-  padding: 5px 12px;
-  background: transparent;
+  padding: 4px 9px;
   border: none;
+  background: transparent;
   color: #94a3b8;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.61rem;
   font-weight: 600;
   cursor: pointer;
-  border-radius: 16px;
+  border-radius: 14px;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -333,38 +352,39 @@ body, html {
   background: var(--cyan-primary);
   color: #030008;
   font-weight: 700;
-  box-shadow: 0 0 12px var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-primary);
 }
 
-/* Audio Player Dock & Live Mic */
-.audio-dock-item {
+/* Audio Player Dock */
+.audio-dock-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border-left: 1px solid rgba(255, 215, 0, 0.2);
-  padding-left: 10px;
+  padding-left: 8px;
+  flex-shrink: 0;
 }
 
 .btn-play-round {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffd700, #b45309);
+  background: linear-gradient(135deg, var(--gold-primary), #b45309);
   border: none;
   color: #030008;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
 
 .btn-play-round:hover {
   transform: scale(1.08);
-  box-shadow: 0 0 18px var(--gold-primary);
+  box-shadow: 0 0 16px var(--gold-primary);
 }
 
 .audio-track-info {
@@ -374,22 +394,22 @@ body, html {
 }
 
 .track-name {
-  font-family: var(--font-devanagari);
-  font-size: 0.72rem;
+  font-family: var(--font-deva);
+  font-size: 0.68rem;
   color: #fef08a;
   white-space: nowrap;
 }
 
-.track-progress {
+.track-controls-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 #audio-seek {
   -webkit-appearance: none;
-  width: 85px;
-  height: 4px;
+  width: 68px;
+  height: 3px;
   background: rgba(255, 215, 0, 0.2);
   border-radius: 2px;
   outline: none;
@@ -397,69 +417,60 @@ body, html {
 
 #audio-seek::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--gold-primary);
   cursor: pointer;
 }
 
 .time-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.56rem;
   color: #94a3b8;
 }
 
-/* Mic Reactivity Button */
+/* Mic Chanting Button */
 .btn-mic {
-  padding: 5px 10px;
-  background: rgba(30, 16, 52, 0.85);
+  padding: 3px 8px;
+  background: rgba(28, 14, 48, 0.85);
   border: 1px solid rgba(255, 215, 0, 0.35);
   color: #fef08a;
-  border-radius: 14px;
+  border-radius: 12px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.61rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 5px;
   white-space: nowrap;
-}
-
-.btn-mic:hover {
-  background: rgba(255, 215, 0, 0.2);
-  border-color: var(--gold-primary);
 }
 
 .btn-mic.active {
   background: #ef4444;
   border-color: #f87171;
   color: #fff;
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
 }
 
-/* Speed Slider & Direction */
-.dock-speed-item {
+/* Control tools */
+.tools-group {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   border-left: 1px solid rgba(255, 215, 0, 0.2);
-  padding-left: 10px;
+  padding-left: 8px;
+  flex-shrink: 0;
 }
 
 .dock-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   color: var(--gold-primary);
   white-space: nowrap;
 }
 
 #speed-slider {
   -webkit-appearance: none;
-  width: 60px;
-  height: 4px;
+  width: 50px;
+  height: 3px;
   background: rgba(255, 215, 0, 0.2);
   border-radius: 2px;
   outline: none;
@@ -467,184 +478,196 @@ body, html {
 
 #speed-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--gold-primary);
   cursor: pointer;
 }
 
-.btn-icon {
-  padding: 5px 9px;
-  background: rgba(30, 16, 52, 0.85);
-  border: 1px solid rgba(255, 215, 0, 0.35);
+.btn-tool {
+  padding: 3px 7px;
+  background: rgba(28, 14, 48, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.3);
   color: #fef08a;
-  border-radius: 6px;
+  border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.59rem;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
-.btn-icon:hover {
-  background: rgba(255, 215, 0, 0.2);
+.btn-tool:hover {
+  background: rgba(255, 215, 0, 0.18);
   border-color: var(--gold-primary);
 }
 
-.btn-icon.active {
-  background: rgba(255, 215, 0, 0.3);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+.btn-tool.active {
+  background: rgba(255, 215, 0, 0.28);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
 }
 
-/* Download Pill */
-.btn-dl-dock {
-  padding: 6px 12px;
+#download-btn {
+  padding: 4px 9px;
   background: linear-gradient(135deg, #d97706, #b45309);
   color: #fff;
   border: 1px solid var(--gold-primary);
-  border-radius: 16px;
+  border-radius: 14px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
   transition: all 0.2s ease;
 }
 
-.btn-dl-dock:hover {
+#download-btn:hover {
   background: var(--gold-primary);
   color: #030008;
-  box-shadow: 0 0 20px var(--gold-primary);
+  box-shadow: 0 0 16px var(--gold-primary);
 }
 
 /* ==========================================================================
-   SLIDE-OUT SACRED MATRIX & LAYER CONTROLLER DRAWER (LEFT SIDE)
+   SLIDE-OUT SACRED MATRIX CONTROLLER (LEFT DRAWER)
    ========================================================================== */
 #matrix-drawer {
   position: fixed;
   top: 0;
-  left: -520px;
-  width: 440px;
+  left: -480px;
+  width: 410px;
   max-width: 90vw;
-  height: 100vh;
-  background: rgba(10, 4, 20, 0.96);
-  border-right: 1px solid rgba(255, 215, 0, 0.35);
+  height: 100%;
+  background: rgba(7, 2, 16, 0.97);
+  border-right: 1px solid rgba(255, 215, 0, 0.3);
   backdrop-filter: blur(24px);
   z-index: 100;
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 15px 0 50px rgba(0, 0, 0, 0.9);
-  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 14px 0 50px rgba(0, 0, 0, 0.94);
+  transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #matrix-drawer.open {
   left: 0;
 }
 
-.matrix-ctrl-card {
-  background: rgba(20, 10, 36, 0.7);
-  border: 1px solid rgba(255, 215, 0, 0.2);
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.matrix-ctrl-header {
+.drawer-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  padding-bottom: 11px;
+  margin-bottom: 13px;
+}
+
+.drawer-title {
+  font-family: var(--font-deva);
+  font-size: 1.1rem;
+  color: var(--gold-primary);
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 3px 7px;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.drawer-close:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.matrix-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.matrix-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.matrix-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.22);
+  border-radius: 3px;
+}
+
+.ctrl-card {
+  background: rgba(16, 7, 30, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  border-radius: 7px;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ctrl-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.63rem;
   color: var(--gold-primary);
   font-weight: 700;
 }
 
-.matrix-ctrl-row {
+.ctrl-card-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: #cbd5e1;
+  gap: 7px;
+  font-size: 0.59rem;
+  color: #94a3b8;
 }
 
-.matrix-btn-mini {
-  padding: 3px 8px;
-  background: rgba(30, 16, 52, 0.85);
-  border: 1px solid rgba(255, 215, 0, 0.3);
+.mini-btn {
+  padding: 2px 7px;
+  background: rgba(26, 12, 44, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.28);
   color: #fef08a;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.59rem;
   cursor: pointer;
 }
 
-.matrix-btn-mini.active {
+.mini-btn.active {
   background: var(--gold-primary);
   color: #030008;
   font-weight: 700;
 }
 
 /* ==========================================================================
-   SLIDE-OUT SCRIPTURE DRAWER (RIGVEDIC SHREE SUKTAM 16 VERSES)
+   SLIDE-OUT SCRIPTURE DRAWER (RIGHT DRAWER)
    ========================================================================== */
 #scripture-drawer {
   position: fixed;
   top: 0;
-  right: -520px;
-  width: 460px;
+  right: -480px;
+  width: 430px;
   max-width: 90vw;
-  height: 100vh;
-  background: rgba(10, 4, 20, 0.96);
-  border-left: 1px solid rgba(255, 215, 0, 0.35);
+  height: 100%;
+  background: rgba(7, 2, 16, 0.97);
+  border-left: 1px solid rgba(255, 215, 0, 0.3);
   backdrop-filter: blur(24px);
   z-index: 100;
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.9);
-  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -14px 0 50px rgba(0, 0, 0, 0.94);
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #scripture-drawer.open {
   right: 0;
-}
-
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-}
-
-.drawer-title {
-  font-family: var(--font-devanagari);
-  font-size: 1.4rem;
-  color: var(--gold-primary);
-}
-
-.drawer-close-btn {
-  background: transparent;
-  border: none;
-  color: #cbd5e1;
-  font-size: 1.3rem;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-}
-
-.drawer-close-btn:hover {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
 }
 
 .verses-scroll-area {
@@ -652,109 +675,105 @@ body, html {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-right: 6px;
+  gap: 11px;
+  padding-right: 5px;
 }
 
 .verses-scroll-area::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .verses-scroll-area::-webkit-scrollbar-thumb {
-  background: rgba(255, 215, 0, 0.3);
-  border-radius: 4px;
+  background: rgba(255, 215, 0, 0.22);
+  border-radius: 3px;
 }
 
 .verse-item {
-  background: rgba(20, 10, 36, 0.7);
-  border: 1px solid rgba(255, 215, 0, 0.15);
-  border-radius: 10px;
-  padding: 14px;
+  background: rgba(16, 7, 30, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.12);
+  border-radius: 9px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: all 0.25s ease;
+  gap: 6px;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .verse-item:hover {
-  border-color: rgba(255, 215, 0, 0.45);
-  background: rgba(28, 14, 52, 0.85);
+  border-color: rgba(255, 215, 0, 0.4);
+  background: rgba(24, 10, 46, 0.85);
 }
 
 .verse-item.active {
   border-color: var(--gold-primary);
-  background: rgba(42, 20, 75, 0.95);
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+  background: rgba(38, 16, 68, 0.95);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
 }
 
 .verse-top-row {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.61rem;
   color: var(--gold-primary);
 }
 
 .verse-devanagari {
-  font-family: var(--font-devanagari);
-  font-size: 1.05rem;
+  font-family: var(--font-deva);
+  font-size: 0.98rem;
   color: #fff;
   line-height: 1.5;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
 }
 
-.verse-transliteration {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.verse-roman {
+  font-size: 0.66rem;
   color: var(--cyan-primary);
   line-height: 1.4;
   background: rgba(56, 189, 248, 0.05);
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 4px;
   border-left: 2px solid var(--cyan-primary);
 }
 
 .verse-meaning {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.73rem;
   color: #cbd5e1;
   line-height: 1.5;
 }
 
-/* Fullscreen Mode */
+/* Fullscreen */
 :fullscreen #preview-frame,
 :-webkit-full-screen #preview-frame {
-  height: 100vh;
-  max-height: 100vh;
-  border: none;
+  width: 100dvw;
+  height: 100dvh;
   box-shadow: none;
 }
 
-:fullscreen .top-nav,
-:-webkit-full-screen .top-nav {
+:fullscreen #top-nav,
+:-webkit-full-screen #top-nav {
   display: none;
 }
 </style>
 </head>
 <body>
 
-<!-- Ambient Atmospheric Synchronized Aura Backdrop -->
-<div class="ambient-container">
-  <img id="ambient-backdrop" class="ambient-backdrop" src="shree_chakra_cinematic_pushin.gif" alt="Ambient Cosmic Aura">
-  <div class="ambient-vignette"></div>
+<!-- Ambient Atmospheric Projection -->
+<div id="ambient-wrap">
+  <img id="ambient-img" src="shree_chakra_cinematic_pushin.gif" alt="" aria-hidden="true">
+  <div id="ambient-vig"></div>
 </div>
 
-<canvas id="space-canvas"></canvas>
+<!-- Starfield Canvas -->
+<canvas id="star-canvas"></canvas>
 
-<!-- Top Floating App Bar -->
-<header class="top-nav" id="main-top-nav">
+<!-- Top Floating HUD App Bar -->
+<header id="top-nav">
   <div class="brand-section">
     <span class="brand-title">श्री यन्त्रम्</span>
     <span class="brand-sub">LIVING SACRED GEOMETRY</span>
   </div>
 
-  <!-- Center Edition Switcher Pills: ONLY THE 2 MASTER DESIGNS -->
+  <!-- ONLY THE 2 MASTER DESIGNS -->
   <div class="edition-pills">
     <button class="pill-btn active" id="tab-pushin" onclick="switchVisual('pushin')">🚀 CINEMATIC PUSH-IN</button>
     <button class="pill-btn" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE</button>
@@ -762,399 +781,371 @@ body, html {
 
   <!-- Right Actions -->
   <div class="nav-actions">
-    <button class="nav-btn" id="btn-fit-mode" onclick="toggleFitMode()" title="Toggle Vertical 9:16 Fit vs Full Cover">📱 VERTICAL FIT (9:16)</button>
-    <a href="infinite_dimension.html" class="nav-btn special" title="Launch 3D WebGL Three.js Sacred Architecture">🌌 3D DIMENSION</a>
-    <a href="slides.html" class="nav-btn" title="Open 16:9 Google Slides & Sacred Geometry Presentation Deck">📊 SLIDES DECK</a>
-    <button class="nav-btn" onclick="toggleMatrixDrawer()" title="Granular Multi-Layer Matrix Controller">🎛 MATRIX</button>
-    <button class="nav-btn" onclick="toggleScriptureDrawer()">📜 16 VERSES</button>
-    <button class="nav-btn" onclick="toggleZenMode()" title="Zen Mode: Hide HUD Controls">🧘 ZEN</button>
-    <button class="nav-btn" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
+    <button class="nav-btn" id="btn-fit" onclick="toggleFit()" title="Toggle Vertical 9:16 Fit vs Cover Screen">📱 9:16 FIT</button>
+    <a href="infinite_dimension.html" class="nav-btn special-purple" title="Launch 3D WebGL Three.js Sacred Architecture">🌌 3D WEBGL</a>
+    <a href="slides.html" class="nav-btn" title="Open 16:9 Presentation Deck">📊 SLIDES</a>
+    <button class="nav-btn" onclick="toggleMatrix()" title="Tantric Layer Matrix Controller">🎛 MATRIX</button>
+    <button class="nav-btn" onclick="toggleScripture()" title="16 Rigvedic Shree Suktam Verses">📜 VERSES</button>
+    <button class="nav-btn" onclick="toggleZen()" title="Zen Mode: Hide HUD Controls">🧘 ZEN</button>
+    <button class="nav-btn" onclick="toggleFS()" title="Fullscreen Mode">⛶ FS</button>
   </div>
 </header>
 
-<!-- Center Hero Stage (True Vertical Fit To Screen Technique) -->
-<main class="hero-stage">
-  <div id="preview-frame" title="Click to toggle Zen HUD, Double-Click for Fullscreen">
-    <!-- 1. Pre-rendered 60FPS Looping GIFs (Default Hero - Zero Wobble, True 3D Depth) -->
-    <img id="img-pushin" class="artwork-img" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-in 3D Flight GIF">
-    <img id="img-pinnacle" class="artwork-img" src="shree_chakra_pinnacle_360.gif" alt="The Pinnacle Shree Chakra 360 GIF" style="display: none;">
+<!-- Center Hero Stage -->
+<main id="hero-stage">
+  <div id="preview-frame" title="Click to toggle Zen Mode, Double-Click for Fullscreen">
+    <!-- 1. Pre-rendered 60FPS GIF loops (Zero Wobble, True 3D Depth) -->
+    <img id="img-pushin" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-In 3D Flight">
+    <img id="img-pinnacle" src="shree_chakra_pinnacle_360.gif" alt="The Pinnacle 360 Masterpiece">
 
-    <!-- 2. Real-Time 3D WebGL Sacred Architecture (Three.js Engine) -->
-    <iframe id="frame-3d" data-src="infinite_dimension.html" style="display: none; width: 100%; height: 100%; border: none; background: #030008;" allow="fullscreen; autoplay"></iframe>
+    <!-- 2. Real-Time 3D WebGL Three.js engine -->
+    <iframe id="frame-3d" data-src="infinite_dimension.html" allow="fullscreen; autoplay"></iframe>
 
-    <!-- 3. Interactive Multi-Layer Canvas (Tantra Matrix Engine) -->
-    <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024" style="display: none;"></canvas>
+    <!-- 3. Tantra Matrix Interactive Canvas (Native 768x1376 coordinate space) -->
+    <canvas id="sacred-canvas" width="768" height="1376"></canvas>
 
-    <!-- 4. 16:9 Google Slides Interactive Deck (Lazy Loaded) -->
-    <iframe id="frame-slides" data-src="slides.html" style="display: none; width: 100%; height: 100%; border: none; background: #030008;" allow="fullscreen; autoplay"></iframe>
+    <!-- 4. Google Slides Presentation Deck -->
+    <iframe id="frame-slides" data-src="slides.html" allow="fullscreen; autoplay"></iframe>
   </div>
 </main>
 
-<!-- Bottom Floating Studio Dock -->
-<footer class="bottom-dock" id="main-bottom-dock">
-  <!-- Engine Toggle -->
+<!-- Bottom Studio Dock -->
+<footer id="bottom-dock">
+  <!-- Engine Switcher -->
   <div class="engine-toggle-group">
-    <button class="engine-btn active" id="btn-mode-gif" onclick="setEngineMode('gif')">🎞 60FPS CINEMATIC</button>
-    <button class="engine-btn" id="btn-mode-3d" onclick="setEngineMode('3d')">🌌 REAL-TIME 3D</button>
-    <button class="engine-btn" id="btn-mode-canvas" onclick="setEngineMode('canvas')">⚡ TANTRA MATRIX</button>
-    <button class="engine-btn" id="btn-mode-slides" onclick="setEngineMode('slides')">📊 SLIDES DECK</button>
+    <button class="engine-btn active" id="btn-mode-gif" onclick="setMode('gif')">🎞 CINEMATIC</button>
+    <button class="engine-btn" id="btn-mode-3d" onclick="setMode('3d')">🌌 3D WEBGL</button>
+    <button class="engine-btn" id="btn-mode-canvas" onclick="setMode('canvas')">⚡ MATRIX</button>
+    <button class="engine-btn" id="btn-mode-slides" onclick="setMode('slides')">📊 SLIDES</button>
   </div>
 
-  <!-- Audio Player & Live Chanting Mic -->
-  <div class="audio-dock-item">
-    <button class="btn-play-round" id="btn-play-pause" onclick="toggleAudio()" title="Play Rigvedic Shree Suktam Female Chanting">▶</button>
+  <!-- Audio Player & Live Mic -->
+  <div class="audio-dock-group">
+    <button class="btn-play-round" id="btn-play-pause" onclick="toggleAudio()" title="Play Rigvedic Shree Suktam 432Hz">▶</button>
     <div class="audio-track-info">
       <span class="track-name">ऋग्वेदोक्तं श्रीसूक्तम् (432Hz)</span>
-      <div class="track-progress">
+      <div class="track-controls-row">
         <input type="range" id="audio-seek" min="0" max="100" value="0">
         <span class="time-label" id="time-current">0:00</span>
       </div>
     </div>
     <audio id="audio-player" src="shree_suktam_female.mp3" preload="auto"></audio>
-
-    <!-- Live Microphone Audio Chanting Reactivity -->
-    <button class="btn-mic" id="btn-mic" onclick="toggleLiveMic()" title="Chant 'OM' or 'SHREEM' to pulse sacred geometry">🎙️ MIC</button>
+    <button class="btn-mic" id="btn-mic" onclick="toggleLiveMic()" title="Chant 'OM' or 'SHREEM' to pulse sacred aura">🎙️ MIC</button>
   </div>
 
-  <!-- Speed & Direction (Active in Canvas / 3D Mode) -->
-  <div class="dock-speed-item" id="dock-speed-ctrl">
-    <span class="dock-label">SPEED:</span>
+  <!-- Speed & Direction -->
+  <div class="tools-group">
+    <span class="dock-label">SPD:</span>
     <input type="range" id="speed-slider" min="0" max="30" value="8" step="1" oninput="updateSpeed(this.value)">
-    <span id="speed-val" class="dock-label" style="min-width: 28px; color: #cbd5e1;">1.0x</span>
-    <button class="btn-icon" id="btn-reverse" onclick="toggleDirection()" title="Change Rotation Direction">↻</button>
-    <button class="btn-icon active" id="btn-resonance" onclick="toggleAudioResonance()" title="Audio Reactive Breathing Pulse">✨ PULSE</button>
-    <button class="btn-icon active" id="btn-all-rotation" onclick="toggleAllRotation()" title="Toggle 360 Rotation of Each Object vs Circle Only">🔄 360° ALL</button>
-    <button class="btn-icon" id="btn-tunnel-dock" onclick="toggleTunnelZoom()" title="Infinite Dimensional Fractal Depth Corridor">🌀 TUNNEL</button>
-    <button class="btn-icon" id="btn-record-dock" onclick="recordCanvasLoop(6)" title="Record Lossless 60FPS Video Loop">🎥 60FPS VIDEO</button>
+    <span id="speed-val" class="dock-label" style="min-width: 24px; color: #cbd5e1;">1.0x</span>
+    <button class="btn-tool" id="btn-reverse" onclick="toggleDirection()" title="Change Rotation Direction">↻</button>
+    <button class="btn-tool active" id="btn-pulse" onclick="togglePulse()" title="Audio Reactive Breathing Pulse">✨ PULSE</button>
+    <button class="btn-tool active" id="btn-all-rot" onclick="toggleAllRotation()" title="Toggle 360° All vs Ring Only">🔄 360°</button>
+    <button class="btn-tool" id="btn-tunnel" onclick="toggleTunnel()" title="Infinite Dimensional Depth Tunnel">🌀 TUNNEL</button>
+    <button class="btn-tool" id="btn-rec" onclick="startRecording(6)" title="Record Lossless 60FPS Video">🎥 60FPS</button>
   </div>
 
   <!-- Download GIF Link -->
-  <a id="download-current-btn" class="btn-dl-dock" href="shree_chakra_cinematic_pushin.gif" download="shree_chakra_cinematic_pushin.gif">⬇ DOWNLOAD .GIF</a>
+  <a id="download-btn" href="shree_chakra_cinematic_pushin.gif" download="shree_chakra_cinematic_pushin.gif">⬇ GIF</a>
 </footer>
 
-<!-- Slide-Out Sacred Matrix Layer Controller Drawer (Left Side) -->
+<!-- Left Slide-Out: Tantra Matrix Drawer -->
 <aside id="matrix-drawer">
   <div class="drawer-header">
-    <h2 class="drawer-title" style="font-size: 1.15rem;">🎛 SACRED MATRIX ENGINE</h2>
-    <button class="drawer-close-btn" onclick="toggleMatrixDrawer()">✕</button>
+    <span class="drawer-title">🎛 SACRED MATRIX ENGINE</span>
+    <button class="drawer-close" onclick="toggleMatrix()">✕</button>
   </div>
-  <p style="font-family: var(--font-mono); font-size: 0.65rem; color: #94a3b8; margin-bottom: 12px;">Tantric Multi-Layer Independent Rotations & Optical Caustics</p>
-
-  <div style="overflow-y: auto; flex: 1; padding-right: 4px;">
-    <!-- 1. Outer Bhupura Obsidian Citadel -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>1. BHUPURA CITADEL (OBSIDIAN)</span>
-        <input type="checkbox" id="chk-bhupura" checked onchange="updateLayerVisibility('bhupura', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>SPEED:</span>
-        <input type="range" id="layer-speed-bhupura" min="-30" max="30" value="0" oninput="updateLayerSpeed('bhupura', this.value)">
-        <span id="lbl-bhupura">0.0x (Fixed)</span>
-        <button class="matrix-btn-mini" onclick="toggleLayerDir('bhupura')">↻/↺</button>
-      </div>
+  <p style="font-size: 0.6rem; color: #64748b; margin-bottom: 10px;">Empirically verified rotation centers & sub-pixel annular masks</p>
+  
+  <div class="matrix-scroll-area">
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>1. BHUPURA (OBSIDIAN CITADEL)</span><input type="checkbox" id="chk-bhupura" checked onchange="layerVis('bhupura', this.checked)"></div>
+      <div class="ctrl-card-row"><span>SPD:</span><input type="range" id="ls-bhupura" min="-30" max="30" value="0" oninput="layerSpd('bhupura', this.value)"><span id="lbl-bhupura">0.0x</span><button class="mini-btn" onclick="layerFlip('bhupura')">↻↺</button></div>
     </div>
-
-    <!-- 2. Sacred Devanagari Mantra Ring -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>2. SANSKRIT MANTRAS (24K GOLD)</span>
-        <input type="checkbox" id="chk-mantra" checked onchange="updateLayerVisibility('mantra', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>SPEED:</span>
-        <input type="range" id="layer-speed-mantra" min="-30" max="30" value="10" oninput="updateLayerSpeed('mantra', this.value)">
-        <span id="lbl-mantra">1.0x</span>
-        <button class="matrix-btn-mini" onclick="toggleLayerDir('mantra')">↻/↺</button>
-      </div>
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>2. SANSKRIT MANTRAS (24K GOLD)</span><input type="checkbox" id="chk-mantra" checked onchange="layerVis('mantra', this.checked)"></div>
+      <div class="ctrl-card-row"><span>SPD:</span><input type="range" id="ls-mantra" min="-30" max="30" value="10" oninput="layerSpd('mantra', this.value)"><span id="lbl-mantra">1.0x</span><button class="mini-btn" onclick="layerFlip('mantra')">↻↺</button></div>
     </div>
-
-    <!-- 3. 16-Petal Royal Sapphire Lotus -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>3. 16-PETAL LOTUS (SAPPHIRE CRYSTAL)</span>
-        <input type="checkbox" id="chk-lotus16" checked onchange="updateLayerVisibility('lotus16', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>SPEED:</span>
-        <input type="range" id="layer-speed-lotus16" min="-30" max="30" value="-8" oninput="updateLayerSpeed('lotus16', this.value)">
-        <span id="lbl-lotus16">-0.8x</span>
-        <button class="matrix-btn-mini" onclick="toggleLayerDir('lotus16')">↻/↺</button>
-      </div>
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>3. 16-PETAL LOTUS (SAPPHIRE)</span><input type="checkbox" id="chk-lotus16" checked onchange="layerVis('lotus16', this.checked)"></div>
+      <div class="ctrl-card-row"><span>SPD:</span><input type="range" id="ls-lotus16" min="-30" max="30" value="-8" oninput="layerSpd('lotus16', this.value)"><span id="lbl-lotus16">-0.8x</span><button class="mini-btn" onclick="layerFlip('lotus16')">↻↺</button></div>
     </div>
-
-    <!-- 4. 8-Petal Colombian Emerald Lotus -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>4. 8-PETAL LOTUS (EMERALD CRYSTAL)</span>
-        <input type="checkbox" id="chk-lotus8" checked onchange="updateLayerVisibility('lotus8', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>SPEED:</span>
-        <input type="range" id="layer-speed-lotus8" min="-30" max="30" value="6" oninput="updateLayerSpeed('lotus8', this.value)">
-        <span id="lbl-lotus8">0.6x</span>
-        <button class="matrix-btn-mini" onclick="toggleLayerDir('lotus8')">↻/↺</button>
-      </div>
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>4. 8-PETAL LOTUS (EMERALD)</span><input type="checkbox" id="chk-lotus8" checked onchange="layerVis('lotus8', this.checked)"></div>
+      <div class="ctrl-card-row"><span>SPD:</span><input type="range" id="ls-lotus8" min="-30" max="30" value="6" oninput="layerSpd('lotus8', this.value)"><span id="lbl-lotus8">0.6x</span><button class="mini-btn" onclick="layerFlip('lotus8')">↻↺</button></div>
     </div>
-
-    <!-- 5. 43 Nava-Yoni Ruby Triangles Core -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>5. 43 NAVA-YONI TRIANGLES (RUBY & GOLD)</span>
-        <input type="checkbox" id="chk-triangles" checked onchange="updateLayerVisibility('triangles', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>SPEED:</span>
-        <input type="range" id="layer-speed-triangles" min="-30" max="30" value="-4" oninput="updateLayerSpeed('triangles', this.value)">
-        <span id="lbl-triangles">-0.4x</span>
-        <button class="matrix-btn-mini" onclick="toggleLayerDir('triangles')">↻/↺</button>
-      </div>
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>5. 43 NAVA-YONI TRIANGLES (RUBY)</span><input type="checkbox" id="chk-triangles" checked onchange="layerVis('triangles', this.checked)"></div>
+      <div class="ctrl-card-row"><span>SPD:</span><input type="range" id="ls-triangles" min="-30" max="30" value="-4" oninput="layerSpd('triangles', this.value)"><span id="lbl-triangles">-0.4x</span><button class="mini-btn" onclick="layerFlip('triangles')">↻↺</button></div>
     </div>
-
-    <!-- 6. Central Bindu Singularity -->
-    <div class="matrix-ctrl-card">
-      <div class="matrix-ctrl-header">
-        <span>6. BINDU SINGULARITY & PRISMATIC FLARE</span>
-        <input type="checkbox" id="chk-bindu" checked onchange="updateLayerVisibility('bindu', this.checked)">
-      </div>
-      <div class="matrix-ctrl-row">
-        <span>FLARE SIZE:</span>
-        <input type="range" id="bindu-flare-slider" min="10" max="100" value="40" oninput="updateBinduFlare(this.value)">
-        <span id="lbl-bindu">40px</span>
-      </div>
+    <div class="ctrl-card">
+      <div class="ctrl-card-header"><span>6. BINDU SINGULARITY (FLARE)</span><input type="checkbox" id="chk-bindu" checked onchange="layerVis('bindu', this.checked)"></div>
+      <div class="ctrl-card-row"><span>FLARE:</span><input type="range" id="ls-bindu" min="10" max="100" value="40" oninput="updateBinduFlare(this.value)"><span id="lbl-bindu">40px</span></div>
     </div>
-
-    <!-- 7. Infinite Dimensional Depth Controls -->
-    <div class="matrix-ctrl-card" style="border-color: rgba(56, 189, 248, 0.4);">
-      <div class="matrix-ctrl-header" style="color: var(--cyan-primary);">
-        <span>🌀 INFINITE TUNNEL ILLUSION</span>
-        <button class="matrix-btn-mini" id="btn-matrix-tunnel" onclick="toggleTunnelZoom()">ACTIVATE</button>
-      </div>
-      <p style="font-family: var(--font-mono); font-size: 0.62rem; color: #94a3b8;">Recursive cosmic perspective corridor flying into the Bindu singularity.</p>
+    <div class="ctrl-card" style="border-color: rgba(56, 189, 248, 0.35);">
+      <div class="ctrl-card-header" style="color: var(--cyan-primary);"><span>🌀 TUNNEL DEPTH CORRIDOR</span><button class="mini-btn" id="btn-drawer-tunnel" onclick="toggleTunnel()">ACTIVATE</button></div>
+      <p style="font-size: 0.58rem; color: #64748b;">Recursive optical corridor flying into the Bindu singularity</p>
     </div>
-
-    <!-- 8. Lossless 60FPS Video Export -->
-    <div class="matrix-ctrl-card" style="border-color: rgba(245, 158, 11, 0.4);">
-      <div class="matrix-ctrl-header" style="color: var(--gold-primary);">
-        <span>🎥 LOSSLESS 60FPS EXPORTER</span>
-      </div>
-      <div style="display: flex; gap: 8px; margin-top: 4px;">
-        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(4)">4 SECONDS</button>
-        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(8)">8 SECONDS</button>
-        <button class="matrix-btn-mini" style="flex: 1;" onclick="recordCanvasLoop(15)">15 SECONDS</button>
+    <div class="ctrl-card" style="border-color: rgba(245, 158, 11, 0.35);">
+      <div class="ctrl-card-header" style="color: var(--gold-primary);">🎥 60FPS WEBM VIDEO EXPORTER</div>
+      <div style="display: flex; gap: 6px; margin-top: 4px;">
+        <button class="mini-btn" style="flex: 1;" onclick="startRecording(4)">4s</button>
+        <button class="mini-btn" style="flex: 1;" onclick="startRecording(8)">8s</button>
+        <button class="mini-btn" style="flex: 1;" onclick="startRecording(15)">15s</button>
       </div>
     </div>
   </div>
 </aside>
 
-<!-- Slide-Out Scripture Drawer (16 Verses) -->
+<!-- Right Slide-Out: Scripture Drawer -->
 <aside id="scripture-drawer">
   <div class="drawer-header">
-    <h2 class="drawer-title">ऋग्वेदोक्तं श्रीसूक्तम्</h2>
-    <button class="drawer-close-btn" onclick="toggleScriptureDrawer()">✕</button>
+    <span class="drawer-title">ऋग्वेदोक्तं श्रीसूक्तम्</span>
+    <button class="drawer-close" onclick="toggleScripture()">✕</button>
   </div>
-  <p style="font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8; margin-bottom: 14px;">16 Sacred Rigvedic Verses of Goddess Mahalakshmi with Nazir Phonetics</p>
-
+  <p style="font-size: 0.63rem; color: #64748b; margin-bottom: 11px;">16 Rigvedic Verses with Sanskrit Devanagari & Phonetics</p>
+  
   <div class="verses-scroll-area" id="verses-container">
-    <div class="verse-item active" id="v-1">
-      <div class="verse-top-row"><span>VERSE ०१</span><span>HIRANYA-VARNAM</span></div>
-      <div class="verse-devanagari">ॐ हिरण्यवर्णां हरिणीं सुवर्णरजतस्रजाम् ।<br>चन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १ ॥</div>
-      <div class="verse-transliteration">oṃ hiraṇyavarṇāṃ hariṇīṃ suvarṇarajatasrajām ।<br>candrāṃ hiraṇmayīṃ lakṣmīṃ jātavedo ma āvaha ॥ 1 ॥</div>
-      <div class="verse-meaning">O Agni! Invoke for me Goddess Lakshmi, radiant like molten gold, of deer-like grace, adorned with garlands of gold and silver, cooling like the full moon.</div>
-    </div>
-    <div class="verse-item" id="v-2">
-      <div class="verse-top-row"><span>VERSE ०२</span><span>ANAPAGAMINEEM</span></div>
-      <div class="verse-devanagari">तां म आवह जातवेदो लक्ष्मीमनपगामिनीम् ।<br>यस्यां हिरण्यं विन्देयं गामश्वं पुरुषानहम् ॥ २ ॥</div>
-      <div class="verse-transliteration">tāṃ ma āvaha jātavedo lakṣmīmanapagāminīm ।<br>yasyāṃ hiraṇyaṃ vindeyaṃ gāmaśvaṃ puruṣānaham ॥ 2 ॥</div>
-      <div class="verse-meaning">Invoke for me that immutable Lakshmi who never departs, through whom I shall receive eternal prosperity, cattle, horses, and loyal allies.</div>
-    </div>
-    <div class="verse-item" id="v-3">
-      <div class="verse-top-row"><span>VERSE ०३</span><span>ASHWAPURVAAM</span></div>
-      <div class="verse-devanagari">अश्वपूर्वां रथमध्यां हस्तिनादप्रबोधिनीम् ।<br>श्रियं देवीमुपह्वये श्रीर्मा देवी जुषताम् ॥ ३ ॥</div>
-      <div class="verse-transliteration">aśvapūrvāṃ rathamadhyāṃ hastinādaprabodhinīm ।<br>śriyaṃ devīmupahvaye śrīrmā devī juṣatām ॥ 3 ॥</div>
-      <div class="verse-meaning">Preceded by noble steeds, seated in the center of the chariot, awakened by the trumpeting of celestial elephants — I invoke that Divine Mother Sri!</div>
-    </div>
-    <div class="verse-item" id="v-4">
-      <div class="verse-top-row"><span>VERSE ०४</span><span>KAAMSOSMITAAM</span></div>
-      <div class="verse-devanagari">कां सोस्मितां हिरण्यप्राकारामार्द्रां ज्वलन्तीं तृप्तां तर्पयन्तीम् ।<br>पद्मे स्थितां पद्मवर्णां तामिहोपह्वये श्रियम् ॥ ४ ॥</div>
-      <div class="verse-transliteration">kāṃ sosmitāṃ hiraṇyaprākārāmārdrāṃ jvalantīṃ tṛptāṃ tarpayantīm ।<br>padme sthitāṃ padmavarṇāṃ tāmihopahvaye śriyam ॥ 4 ॥</div>
-      <div class="verse-meaning">She who possesses a divine smile, enclosed in ramparts of gold, supremely satisfied and showering fulfillment, seated on a lotus, lotus-complexioned — I invoke Her here!</div>
-    </div>
-    <div class="verse-item" id="v-5">
-      <div class="verse-top-row"><span>VERSE ०५</span><span>CHANDRAAM PRABHAASAAM</span></div>
-      <div class="verse-devanagari">चन्द्रां प्रभासां यशसा ज्वलन्तीं श्रियं लोके देवजुष्टामुदाराम् ।<br>तां पद्मिनीमीं शरणमहं प्रपद्येऽलक्ष्मीर्मे नश्यतां त्वां वृणे ॥ ५ ॥</div>
-      <div class="verse-transliteration">candrāṃ prabhāsāṃ yaśasā jvalantīṃ śriyaṃ loke devajuṣṭāmudārām ।<br>tāṃ padminīmīṃ śaraṇamahaṃ prapadye'lakṣmīrme naśyatāṃ tvāṃ vṛṇe ॥ 5 ॥</div>
-      <div class="verse-meaning">Luminous like the moon, blazing with glory, adored by gods, generous sovereign Mother — in You I take total refuge. May all misfortune dissolve!</div>
-    </div>
-    <div class="verse-item" id="v-6">
-      <div class="verse-top-row"><span>VERSE ०६</span><span>AADITYAVARNE</span></div>
-      <div class="verse-devanagari">आदित्यवर्णे तपसोऽधिजातो वनस्पतिस्तव वृक्षोऽथ बिल्वः ।<br>तस्य फलानि तपसा नुदन्तु मायान्तरायाश्च बाह्या अलक्ष्मीः ॥ ६ ॥</div>
-      <div class="verse-transliteration">ādityavarṇe tapaso'dhijāto vanaspatistava vṛkṣo'tha bilvaḥ ।<br>tasya phalāni tapasā nudantu māyāntarāyāśca bāhyā alakṣmīḥ ॥ 6 ॥</div>
-      <div class="verse-meaning">O Sun-complexioned Mother! Born of Your spiritual austerities is the sacred Bilva tree; may its fruits banish inner ignorance and external scarcity.</div>
-    </div>
-    <div class="verse-item" id="v-7">
-      <div class="verse-top-row"><span>VERSE ०७</span><span>UPAITU MAAM</span></div>
-      <div class="verse-devanagari">उपैतु मां देवसखः कीर्तिश्च मणिना सह ।<br>प्रादुर्भूतोऽस्मि राष्ट्रेऽस्मिन् कीर्तिमृद्धिं ददातु मे ॥ ७ ॥</div>
-      <div class="verse-transliteration">upaitu māṃ devasakhaḥ kīrtiśca maṇinā saha ।<br>prādurbhūto'smi rāṣṭre'smin kīrtimṛddhiṃ dadātu me ॥ 7 ॥</div>
-      <div class="verse-meaning">May Kubera (friend of the gods) approach me along with pure Fame and the Chintamani jewel. Grant me sovereign expansion and eternal spiritual wealth!</div>
-    </div>
-    <div class="verse-item" id="v-8">
-      <div class="verse-top-row"><span>VERSE ०८</span><span>KSHUTPIPAASAMALAAM</span></div>
-      <div class="verse-devanagari">क्षुत्पिपासामलां ज्येष्ठामलक्ष्मीं नाशयाम्यहम् ।<br>अभूतिमसमृद्धिं च सर्वान् निर्णुद मे गृहात् ॥ ८ ॥</div>
-      <div class="verse-transliteration">kṣutpipāsāmalāṃ jyeṣṭhāmalakṣmīṃ nāśayāmyaham ।<br>abhūtimasamṛddhiṃ ca sarvān nirṇuda me gṛhāt ॥ 8 ॥</div>
-      <div class="verse-meaning">I eradicate Alakshmi (scarcity, hunger, thirst, decay). Expel all poverty and stagnant lack completely from my dwelling and mind!</div>
-    </div>
-    <div class="verse-item" id="v-9">
-      <div class="verse-top-row"><span>VERSE ०९</span><span>GANDHADVAARAAM</span></div>
-      <div class="verse-devanagari">गन्धद्वारां दुराधर्षां नित्यपुष्टां करीषिणीम् ।<br>ईश्वरीं सर्वभूतानां तामिहोपह्वये श्रियम् ॥ ९ ॥</div>
-      <div class="verse-transliteration">gandhadvārāṃ durādharṣāṃ nityapuṣṭāṃ karīṣiṇīm ।<br>īśvarīṃ sarvabhūtānāṃ tāmihopahvaye śriyam ॥ 9 ॥</div>
-      <div class="verse-meaning">Perceivable through divine fragrance, invincible, perpetually abundant, reigning supreme over all creation — I invoke that sovereign Mother Sri!</div>
-    </div>
-    <div class="verse-item" id="v-10">
-      <div class="verse-top-row"><span>VERSE १०</span><span>MANASAH KAAMAM</span></div>
-      <div class="verse-devanagari">मनसः काममाकूतिं वाचः सत्यमशीमहि ।<br>पशूनां रूपमन्नस्य मयि श्रीः श्रयतां यशः ॥ १० ॥</div>
-      <div class="verse-transliteration">manasaḥ kāmamākūtiṃ vācaḥ satyamaśīmahi ।<br>paśūnāṃ rūpamannasya mayi śrīḥ śrayatāṃ yaśaḥ ॥ 10 ॥</div>
-      <div class="verse-meaning">May the noble aspirations of my heart, truth in my speech, abundance of food, and divine glory reside permanently within me!</div>
-    </div>
-    <div class="verse-item" id="v-11">
-      <div class="verse-top-row"><span>VERSE ११</span><span>KARDAMENA PRAJAA</span></div>
-      <div class="verse-devanagari">कर्दमेन प्रजाभूता मयि सम्भव कर्दम ।<br>श्रियं वासय मे कुले मातरं पद्ममालिनीम् ॥ ११ ॥</div>
-      <div class="verse-transliteration">kardamena prajābhūtā mayi sambhava kardama ।<br>śriyaṃ vāsaya me kule mātaraṃ padmamālinīm ॥ 11 ॥</div>
-      <div class="verse-meaning">Through sage Kardama was Lakshmi manifest. O Kardama, dwell within me and establish Mother Sri, crowned with lotuses, forever in my lineage!</div>
-    </div>
-    <div class="verse-item" id="v-12">
-      <div class="verse-top-row"><span>VERSE १२</span><span>AAPAH SRJANTU</span></div>
-      <div class="verse-devanagari">आपः सृजन्तु स्निग्धानि चिक्लीत वस मे गृहे ।<br>नि च देवीं मातरं श्रियं वासय मे कुले ॥ १२ ॥</div>
-      <div class="verse-transliteration">āpaḥ sṛjantu snigdhāni ciklīta vasa me gṛhe ।<br>ni ca devīṃ mātaraṃ śriyaṃ vāsaya me kule ॥ 12 ॥</div>
-      <div class="verse-meaning">May the waters create harmonious nectar! O Chiklita (son of Sri), dwell in my abode and seat Mother Lakshmi permanently in my home!</div>
-    </div>
-    <div class="verse-item" id="v-13">
-      <div class="verse-top-row"><span>VERSE १३</span><span>AARDRAAM PUSHKARINEEM</span></div>
-      <div class="verse-devanagari">आर्द्रां पुष्करिणीं पुष्टिं पिङ्गलां पद्ममालिनीम् ।<br>चन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १३ ॥</div>
-      <div class="verse-transliteration">ārdrāṃ puṣkariṇīṃ puṣṭiṃ piṅgalāṃ padmamālinīm ।<br>candrāṃ hiraṇmayīṃ lakṣmīṃ jātavedo ma āvaha ॥ 13 ॥</div>
-      <div class="verse-meaning">O Agni! Invoke for me Lakshmi, compassionate, bountiful, golden-hued, garlanded with lotuses, radiant like the cooling moon.</div>
-    </div>
-    <div class="verse-item" id="v-14">
-      <div class="verse-top-row"><span>VERSE १४</span><span>AARDRAAM YAH KARINEEM</span></div>
-      <div class="verse-devanagari">आर्द्रां यः करिणीं यष्टिं सुवर्णां हेममालिनीम् ।<br>सूर्यां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १४ ॥</div>
-      <div class="verse-transliteration">ārdrāṃ yaḥ kariṇīṃ yaṣṭiṃ suvarṇāṃ hemamālinīm ।<br>sūryāṃ hiraṇmayīṃ lakṣmīṃ jātavedo ma āvaha ॥ 14 ॥</div>
-      <div class="verse-meaning">O Agni! Invoke for me that Lakshmi who wields sovereign majesty, adorned with golden chains, radiant like the life-giving Sun!</div>
-    </div>
-    <div class="verse-item" id="v-15">
-      <div class="verse-top-row"><span>VERSE १५</span><span>TAAM MA AAVAHA</span></div>
-      <div class="verse-devanagari">तां म आवह जातवेदो लक्ष्मीमनपगामिनीम् ।<br>यस्यां हिरण्यं प्रभूतं गावो दास्योऽश्वान् विन्देयं पुरुषानहम् ॥ १५ ॥</div>
-      <div class="verse-transliteration">tāṃ ma āvaha jātavedo lakṣmīmanapagāminīm ।<br>yasyāṃ hiraṇyaṃ prabhūtaṃ gāvo dāsyo'śvān vindeyaṃ puruṣānaham ॥ 15 ॥</div>
-      <div class="verse-meaning">O Agni! Invoke for me that Lakshmi who never departs, through whom abundant gold, cattle, loyal companions, and swift steeds are gained!</div>
-    </div>
-    <div class="verse-item" id="v-16">
-      <div class="verse-top-row"><span>VERSE १६</span><span>PHALASHRUTI</span></div>
-      <div class="verse-devanagari">यः शुचिः प्रयतो भूत्वा जुहुयादाज्यमन्वहम् ।<br>सूक्तं पञ्चदशर्चं च श्रीकामः सततं जपेत् ॥ १६ ॥<br><br>ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि । तन्नो लक्ष्मीः प्रचोदयात् ॥</div>
-      <div class="verse-transliteration">yaḥ śuciḥ prayato bhūtvā juhuyādājyamanvaham ।<br>sūktaṃ pañcadaśarcaṃ ca śrīkāmaḥ satataṃ japet ॥ 16 ॥<br><br>oṃ mahālakṣmyai ca vidmahe viṣṇupatnī ca dhīmahi । tanno lakṣmīḥ pracodayāt ॥</div>
-      <div class="verse-meaning">He who, pure and self-controlled, meditates continuously on this fifteen-verse hymn shall attain supreme Grace. Gayatri: We meditate upon Mahalakshmi; may She inspire and guide our consciousness!</div>
-    </div>
+    <div class="verse-item active" id="v-1"><div class="verse-top-row"><span>VERSE ०१</span><span>HIRANYA-VARNAM</span></div>
+    <div class="verse-devanagari">ॐ हिरण्यवर्णां हरिणीं सुवर्णरजतस्रजाम् ।<br>चन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १ ॥</div>
+    <div class="verse-roman">oṃ hiraṇyavarṇāṃ hariṇīṃ suvarṇarajatasrajām ।<br>candrāṃ hiraṇmayīṃ lakṣmīṃ jātavedo ma āvaha ॥ 1 ॥</div>
+    <div class="verse-meaning">O Agni! Invoke for me Goddess Lakshmi, radiant like molten gold, cooling like the full moon.</div></div>
+
+    <div class="verse-item" id="v-2"><div class="verse-top-row"><span>VERSE ०२</span><span>ANAPAGAMINEEM</span></div>
+    <div class="verse-devanagari">तां म आवह जातवेदो लक्ष्मीमनपगामिनीम् ।<br>यस्यां हिरण्यं विन्देयं गामश्वं पुरुषानहम् ॥ २ ॥</div>
+    <div class="verse-roman">tāṃ ma āvaha jātavedo lakṣmīmanapagāminīm ।</div>
+    <div class="verse-meaning">Invoke the immutable Lakshmi who never departs, through whom eternal prosperity is attained.</div></div>
+
+    <div class="verse-item" id="v-3"><div class="verse-top-row"><span>VERSE ०३</span><span>ASHWAPURVAAM</span></div>
+    <div class="verse-devanagari">अश्वपूर्वां रथमध्यां हस्तिनादप्रबोधिनीम् ।<br>श्रियं देवीमुपह्वये श्रीर्मा देवी जुषताम् ॥ ३ ॥</div>
+    <div class="verse-roman">aśvapūrvāṃ rathamadhyāṃ hastinādaprabodhinīm ।</div>
+    <div class="verse-meaning">Preceded by noble steeds, awakened by celestial elephants — I invoke Divine Mother Sri!</div></div>
+
+    <div class="verse-item" id="v-4"><div class="verse-top-row"><span>VERSE ०४</span><span>KAAMSOSMITAAM</span></div>
+    <div class="verse-devanagari">कां सोस्मितां हिरण्यप्राकारामार्द्रां ज्वलन्तीं तृप्तां तर्पयन्तीम् ।<br>पद्मे स्थितां पद्मवर्णां तामिहोपह्वये श्रियम् ॥ ४ ॥</div>
+    <div class="verse-roman">padme sthitāṃ padmavarṇāṃ tāmihopahvaye śriyam ॥ 4 ॥</div>
+    <div class="verse-meaning">She who possesses a divine smile, seated on a lotus, lotus-complexioned — I invoke Her here!</div></div>
+
+    <div class="verse-item" id="v-5"><div class="verse-top-row"><span>VERSE ०५</span><span>CHANDRAAM PRABHAASAAM</span></div>
+    <div class="verse-devanagari">चन्द्रां प्रभासां यशसा ज्वलन्तीं श्रियं लोके देवजुष्टामुदाराम् ।<br>तां पद्मिनीमीं शरणमहं प्रपद्येऽलक्ष्मीर्मे नश्यतां त्वां वृणे ॥ ५ ॥</div>
+    <div class="verse-roman">candrāṃ prabhāsāṃ yaśasā jvalantīṃ śriyaṃ loke ।</div>
+    <div class="verse-meaning">Luminous like the moon, blazing with glory — in You I take total refuge. May all lack dissolve!</div></div>
+
+    <div class="verse-item" id="v-6"><div class="verse-top-row"><span>VERSE ०६</span><span>AADITYAVARNE</span></div>
+    <div class="verse-devanagari">आदित्यवर्णे तपसोऽधिजातो वनस्पतिस्तव वृक्षोऽथ बिल्वः ।<br>तस्य फलानि तपसा नुदन्तु मायान्तरायाश्च बाह्या अलक्ष्मीः ॥ ६ ॥</div>
+    <div class="verse-roman">ādityavarṇe tapaso'dhijāto vanaspatistava vṛkṣo'tha bilvaḥ ।</div>
+    <div class="verse-meaning">O Sun-complexioned Mother! Born of Your austerities is the Bilva tree; may its fruits banish all scarcity.</div></div>
+
+    <div class="verse-item" id="v-7"><div class="verse-top-row"><span>VERSE ०७</span><span>UPAITU MAAM</span></div>
+    <div class="verse-devanagari">उपैतु मां देवसखः कीर्तिश्च मणिना सह ।<br>प्रादुर्भूतोऽस्मि राष्ट्रेऽस्मिन् कीर्तिमृद्धिं ददातु मे ॥ ७ ॥</div>
+    <div class="verse-roman">upaitu māṃ devasakhaḥ kīrtiśca maṇinā saha ।</div>
+    <div class="verse-meaning">May Kubera approach me with the Chintamani gem. Grant me sovereign expansion and spiritual wealth!</div></div>
+
+    <div class="verse-item" id="v-8"><div class="verse-top-row"><span>VERSE ०८</span><span>KSHUTPIPAASAMALAAM</span></div>
+    <div class="verse-devanagari">क्षुत्पिपासामलां ज्येष्ठामलक्ष्मीं नाशयाम्यहम् ।<br>अभूतिमसमृद्धिं च सर्वान् निर्णुद मे गृहात् ॥ ८ ॥</div>
+    <div class="verse-roman">kṣutpipāsāmalāṃ jyeṣṭhāmalakṣmīṃ nāśayāmyaham ।</div>
+    <div class="verse-meaning">I eradicate Alakshmi! Expel all poverty and stagnant scarcity completely from my home.</div></div>
+
+    <div class="verse-item" id="v-9"><div class="verse-top-row"><span>VERSE ०९</span><span>GANDHADVAARAAM</span></div>
+    <div class="verse-devanagari">गन्धद्वारां दुराधर्षां नित्यपुष्टां करीषिणीम् ।<br>ईश्वरीं सर्वभूतानां तामिहोपह्वये श्रियम् ॥ ९ ॥</div>
+    <div class="verse-roman">gandhadvārāṃ durādharṣāṃ nityapuṣṭāṃ karīṣiṇīm ।</div>
+    <div class="verse-meaning">Perceivable through divine fragrance, invincible, perpetually abundant — I invoke sovereign Mother Sri!</div></div>
+
+    <div class="verse-item" id="v-10"><div class="verse-top-row"><span>VERSE १०</span><span>MANASAH KAAMAM</span></div>
+    <div class="verse-devanagari">मनसः काममाकूतिं वाचः सत्यमशीमहि ।<br>पशूनां रूपमन्नस्य मयि श्रीः श्रयतां यशः ॥ १० ॥</div>
+    <div class="verse-roman">manasaḥ kāmamākūtiṃ vācaḥ satyamaśīmahi ।</div>
+    <div class="verse-meaning">May the noble aspirations of my heart, truth in my speech, and divine glory reside permanently within me!</div></div>
+
+    <div class="verse-item" id="v-11"><div class="verse-top-row"><span>VERSE ११</span><span>KARDAMENA PRAJAA</span></div>
+    <div class="verse-devanagari">कर्दमेन प्रजाभूता मयि सम्भव कर्दम ।<br>श्रियं वासय मे कुले मातरं पद्ममालिनीम् ॥ ११ ॥</div>
+    <div class="verse-roman">kardamena prajābhūtā mayi sambhava kardama ।</div>
+    <div class="verse-meaning">Through sage Kardama was Lakshmi manifest. O Kardama, establish Mother Sri forever in my lineage!</div></div>
+
+    <div class="verse-item" id="v-12"><div class="verse-top-row"><span>VERSE १२</span><span>AAPAH SRJANTU</span></div>
+    <div class="verse-devanagari">आपः सृजन्तु स्निग्धानि चिक्लीत वस मे गृहे ।<br>नि च देवीं मातरं श्रियं वासय मे कुले ॥ १२ ॥</div>
+    <div class="verse-roman">āpaḥ sṛjantu snigdhāni ciklīta vasa me gṛhe ।</div>
+    <div class="verse-meaning">May the waters create harmonious nectar! Seat Mother Lakshmi permanently in my abode!</div></div>
+
+    <div class="verse-item" id="v-13"><div class="verse-top-row"><span>VERSE १३</span><span>AARDRAAM PUSHKARINEEM</span></div>
+    <div class="verse-devanagari">आर्द्रां पुष्करिणीं पुष्टिं पिङ्गलां पद्ममालिनीम् ।<br>चन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १३ ॥</div>
+    <div class="verse-roman">ārdrāṃ puṣkariṇīṃ puṣṭiṃ piṅgalāṃ padmamālinīm ।</div>
+    <div class="verse-meaning">Invoke for me Lakshmi, compassionate, bountiful, golden-hued, radiant like the cooling moon.</div></div>
+
+    <div class="verse-item" id="v-14"><div class="verse-top-row"><span>VERSE १४</span><span>AARDRAAM YAH KARINEEM</span></div>
+    <div class="verse-devanagari">आर्द्रां यः करिणीं यष्टिं सुवर्णां हेममालिनीम् ।<br>सूर्यां हिरण्मयीं लक्ष्मीं जातवेदो म आवह ॥ १४ ॥</div>
+    <div class="verse-roman">ārdrāṃ yaḥ kariṇīṃ yaṣṭiṃ suvarṇāṃ hemamālinīm ।</div>
+    <div class="verse-meaning">Invoke that Lakshmi who wields sovereign majesty, radiant like the life-giving Sun!</div></div>
+
+    <div class="verse-item" id="v-15"><div class="verse-top-row"><span>VERSE १५</span><span>TAAM MA AAVAHA</span></div>
+    <div class="verse-devanagari">तां म आवह जातवेदो लक्ष्मीमनपगामिनीम् ।<br>यस्यां हिरण्यं प्रभूतं गावो दास्योऽश्वान् विन्देयं पुरुषानहम् ॥ १५ ॥</div>
+    <div class="verse-roman">tāṃ ma āvaha jātavedo lakṣmīmanapagāminīm ।</div>
+    <div class="verse-meaning">Invoke that Lakshmi who never departs, through whom abundant gold and loyal allies are gained!</div></div>
+
+    <div class="verse-item" id="v-16"><div class="verse-top-row"><span>VERSE १६</span><span>PHALASHRUTI</span></div>
+    <div class="verse-devanagari">यः शुचिः प्रयतो भूत्वा जुहुयादाज्यमन्वहम् ।<br>सूक्तं पञ्चदशर्चं च श्रीकामः सततं जपेत् ॥ १६ ॥<br><br>ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि । तन्नो लक्ष्मीः प्रचोदयात् ॥</div>
+    <div class="verse-roman">oṃ mahālakṣmyai ca vidmahe viṣṇupatnī ca dhīmahi । tanno lakṣmīḥ pracodayāt ॥</div>
+    <div class="verse-meaning">Gayatri: We meditate upon Mahalakshmi; may She inspire and guide our consciousness!</div></div>
   </div>
 </aside>
 
 <script>
 /* ==========================================================================
-   APP STATE & 100% PERFECT LIVING ENGINE
+   STATE & DOM BINDINGS (EMPIRICALLY VERIFIED)
    ========================================================================== */
-let engineMode = 'gif'; // Default Hero: 'gif' (Pure 60FPS Ray-traced Loop - ZERO Wobble!)
-let currentVisual = 'pushin'; // ONLY 'pushin' (Last) or 'pinnacle' (Second Last)
+let mode = 'gif'; // 'gif' | '3d' | 'canvas' | 'slides'
+let currentVisual = 'pushin'; // 'pushin' (Last) | 'pinnacle' (Second Last)
 let rotAngle = 0;
 let rotSpeed = 0.008;
-let rotDirection = 1;
-let resonanceEnabled = true;
-let allRotationEnabled = true;
+let rotDir = 1;
+let pulseEnabled = true;
+let rot360Enabled = true;
+let tunnelEnabled = false;
+let tunnelProgress = 0;
 let isCoverMode = false;
 let isZenMode = false;
+let isMicActive = false;
+let isRecording = false;
+let lastTimestamp = 0;
+let smoothedEnergy = 0;
 
-const sacredCanvas = document.getElementById('sacred-canvas');
-const ctx = sacredCanvas.getContext('2d');
 const previewFrame = document.getElementById('preview-frame');
-const ambientBackdrop = document.getElementById('ambient-backdrop');
-const mainTopNav = document.getElementById('main-top-nav');
-const mainBottomDock = document.getElementById('main-bottom-dock');
-const btnModeGif = document.getElementById('btn-mode-gif');
-const btnMode3D = document.getElementById('btn-mode-3d');
-const btnModeCanvas = document.getElementById('btn-mode-canvas');
-const btnModeSlides = document.getElementById('btn-mode-slides');
-const speedVal = document.getElementById('speed-val');
-const btnReverse = document.getElementById('btn-reverse');
-const btnResonance = document.getElementById('btn-resonance');
-const btnAllRotation = document.getElementById('btn-all-rotation');
-const btnFitMode = document.getElementById('btn-fit-mode');
-const scriptureDrawer = document.getElementById('scripture-drawer');
-const matrixDrawer = document.getElementById('matrix-drawer');
+const ambientImg = document.getElementById('ambient-img');
+const topNav = document.getElementById('top-nav');
+const bottomDock = document.getElementById('bottom-dock');
 const imgPushin = document.getElementById('img-pushin');
 const imgPinnacle = document.getElementById('img-pinnacle');
 const frame3D = document.getElementById('frame-3d');
+const sacredCanvas = document.getElementById('sacred-canvas');
 const frameSlides = document.getElementById('frame-slides');
+const ctx = sacredCanvas.getContext('2d');
+const audioPlayer = document.getElementById('audio-player');
+const matrixDrawer = document.getElementById('matrix-drawer');
+const scriptureDrawer = document.getElementById('scripture-drawer');
 
-function toggleScriptureDrawer() {
-  scriptureDrawer.classList.toggle('open');
-}
-
-function toggleMatrixDrawer() {
-  matrixDrawer.classList.toggle('open');
-}
-
-/* Vertical Fit vs Cover Mode */
-function toggleFitMode() {
-  isCoverMode = !isCoverMode;
-  previewFrame.classList.toggle('cover-mode', isCoverMode);
-  if (btnFitMode) {
-    btnFitMode.textContent = isCoverMode ? '📺 COVER SCREEN' : '📱 VERTICAL FIT (9:16)';
-    btnFitMode.style.borderColor = isCoverMode ? 'var(--cyan-primary)' : 'rgba(255, 215, 0, 0.32)';
-  }
-}
-
-/* Zen Mode (Hide all HUD controls for pure distraction-free viewing) */
-function toggleZenMode() {
-  isZenMode = !isZenMode;
-  mainTopNav.classList.toggle('hud-hidden', isZenMode);
-  mainBottomDock.classList.toggle('hud-hidden', isZenMode);
-}
-
-previewFrame.addEventListener('click', (e) => {
-  if (!matrixDrawer.classList.contains('open') && !scriptureDrawer.classList.contains('open')) {
-    toggleZenMode();
-  }
-});
-
-// Granular Layer Matrix State
+/* 6-Layer Matrix Configuration */
 const layerControls = {
-  bhupura: { visible: true, speed: 0.0, dir: 1 },
-  mantra: { visible: true, speed: 1.0, dir: 1 },
-  lotus16: { visible: true, speed: 0.8, dir: -1 },
-  lotus8: { visible: true, speed: 0.6, dir: 1 },
+  bhupura:   { visible: true, speed: 0.0, dir: 1 },
+  mantra:    { visible: true, speed: 1.0, dir: 1 },
+  lotus16:   { visible: true, speed: 0.8, dir: -1 },
+  lotus8:    { visible: true, speed: 0.6, dir: 1 },
   triangles: { visible: true, speed: 0.4, dir: -1 },
-  bindu: { visible: true, size: 40 }
+  bindu:     { visible: true, size: 40 }
 };
 
-function updateLayerVisibility(layer, isVisible) {
-  if (layerControls[layer]) layerControls[layer].visible = isVisible;
+/* ==========================================================================
+   DISPLAY ENGINE MODE CONTROLLER
+   ========================================================================== */
+function hideAllMedia() {
+  imgPushin.style.display = 'none';
+  imgPinnacle.style.display = 'none';
+  frame3D.style.display = 'none';
+  sacredCanvas.style.display = 'none';
+  frameSlides.style.display = 'none';
 }
 
-function updateLayerSpeed(layer, val) {
-  if (layerControls[layer]) {
-    const s = parseFloat(val) / 10.0;
-    layerControls[layer].speed = Math.abs(s);
-    layerControls[layer].dir = s >= 0 ? 1 : -1;
-    const lbl = document.getElementById('lbl-' + layer);
-    if (lbl) lbl.textContent = s.toFixed(1) + 'x';
+function setMode(m) {
+  mode = m;
+  ['btn-mode-gif', 'btn-mode-3d', 'btn-mode-canvas', 'btn-mode-slides'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+
+  hideAllMedia();
+
+  if (m === 'gif') {
+    document.getElementById('btn-mode-gif').classList.add('active');
+    if (currentVisual === 'pushin') imgPushin.style.display = 'block';
+    else imgPinnacle.style.display = 'block';
+  } else if (m === '3d') {
+    document.getElementById('btn-mode-3d').classList.add('active');
+    if (!frame3D.src || frame3D.src === 'about:blank') {
+      frame3D.src = frame3D.getAttribute('data-src');
+    }
+    frame3D.style.display = 'block';
+  } else if (m === 'canvas') {
+    document.getElementById('btn-mode-canvas').classList.add('active');
+    sacredCanvas.style.display = 'block';
+  } else if (m === 'slides') {
+    document.getElementById('btn-mode-slides').classList.add('active');
+    if (!frameSlides.src || frameSlides.src === 'about:blank') {
+      frameSlides.src = frameSlides.getAttribute('data-src');
+    }
+    frameSlides.style.display = 'block';
   }
 }
 
-function toggleLayerDir(layer) {
-  if (layerControls[layer]) {
-    layerControls[layer].dir *= -1;
-    const curSpeed = layerControls[layer].speed * layerControls[layer].dir;
-    const slider = document.getElementById('layer-speed-' + layer);
-    if (slider) slider.value = Math.round(curSpeed * 10);
-    const lbl = document.getElementById('lbl-' + layer);
-    if (lbl) lbl.textContent = curSpeed.toFixed(1) + 'x';
+function switchVisual(type) {
+  currentVisual = type;
+  document.querySelectorAll('.edition-pills .pill-btn').forEach(b => b.classList.remove('active'));
+  const activeTab = document.getElementById('tab-' + type);
+  if (activeTab) activeTab.classList.add('active');
+
+  const gifSrc = type === 'pushin' ? 'shree_chakra_cinematic_pushin.gif' : 'shree_chakra_pinnacle_360.gif';
+  ambientImg.src = gifSrc;
+
+  const downloadBtn = document.getElementById('download-btn');
+  if (downloadBtn) {
+    downloadBtn.href = gifSrc;
+    downloadBtn.download = gifSrc;
   }
+
+  setMode(mode);
+}
+
+/* ==========================================================================
+   VIEWPORT FIT / ZEN / FULLSCREEN
+   ========================================================================== */
+function toggleFit() {
+  isCoverMode = !isCoverMode;
+  previewFrame.classList.toggle('cover-mode', isCoverMode);
+  document.getElementById('btn-fit').textContent = isCoverMode ? '📺 COVER' : '📱 9:16 FIT';
+}
+
+function toggleZen() {
+  isZenMode = !isZenMode;
+  topNav.classList.toggle('hud-hidden', isZenMode);
+  bottomDock.classList.toggle('hud-hidden', isZenMode);
+}
+
+function toggleFS() {
+  if (!document.fullscreenElement) {
+    previewFrame.requestFullscreen().catch(() => document.documentElement.requestFullscreen());
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+previewFrame.addEventListener('click', () => {
+  if (!matrixDrawer.classList.contains('open') && !scriptureDrawer.classList.contains('open')) {
+    toggleZen();
+  }
+});
+previewFrame.addEventListener('dblclick', toggleFS);
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') toggleFS();
+  if (e.key === 'z' || e.key === 'Z') toggleZen();
+  if (e.key === 'v' || e.key === 'V') toggleFit();
+  if (e.key === ' ') { e.preventDefault(); toggleAudio(); }
+});
+
+/* ==========================================================================
+   DRAWERS
+   ========================================================================== */
+function toggleMatrix() { matrixDrawer.classList.toggle('open'); }
+function toggleScripture() { scriptureDrawer.classList.toggle('open'); }
+
+/* ==========================================================================
+   LAYER MATRIX CONTROLS
+   ========================================================================== */
+function layerVis(k, v) { layerControls[k].visible = v; }
+function layerFlip(k) { layerControls[k].dir *= -1; }
+function layerSpd(k, val) {
+  const s = parseFloat(val) / 10.0;
+  layerControls[k].speed = Math.abs(s);
+  layerControls[k].dir = s >= 0 ? 1 : -1;
+  const lbl = document.getElementById('lbl-' + k);
+  if (lbl) lbl.textContent = s.toFixed(1) + 'x';
 }
 
 function updateBinduFlare(val) {
@@ -1163,425 +1154,108 @@ function updateBinduFlare(val) {
   if (lbl) lbl.textContent = val + 'px';
 }
 
-// Infinite Dimensional Depth Tunnel Zoom
-let tunnelZoomActive = false;
-let tunnelProgress = 0;
-
-function toggleTunnelZoom() {
-  tunnelZoomActive = !tunnelZoomActive;
-  const btnDock = document.getElementById('btn-tunnel-dock');
-  const btnMatrix = document.getElementById('btn-matrix-tunnel');
-  if (btnDock) btnDock.classList.toggle('active', tunnelZoomActive);
-  if (btnMatrix) {
-    btnMatrix.classList.toggle('active', tunnelZoomActive);
-    btnMatrix.textContent = tunnelZoomActive ? 'ACTIVE' : 'ACTIVATE';
-  }
-  if (tunnelZoomActive && engineMode !== 'canvas') {
-    setEngineMode('canvas');
-  }
-}
-
-// Lossless 60FPS Video Recorder
-let mediaRecorder = null;
-let recordedChunks = [];
-let isRecording = false;
-
-function recordCanvasLoop(durationSec = 6) {
-  if (isRecording) return;
-  if (engineMode !== 'canvas') setEngineMode('canvas');
-
-  const stream = sacredCanvas.captureStream(60);
-  let mimeType = 'video/webm;codecs=vp9';
-  if (!MediaRecorder.isTypeSupported(mimeType)) {
-    mimeType = 'video/webm';
-  }
-  
-  recordedChunks = [];
-  try {
-    mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 16000000 });
-  } catch(e) {
-    mediaRecorder = new MediaRecorder(stream);
-  }
-  
-  mediaRecorder.ondataavailable = (e) => {
-    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-  };
-  
-  mediaRecorder.onstop = () => {
-    isRecording = false;
-    const blob = new Blob(recordedChunks, { type: 'video/webm' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `shree_chakra_60fps_${currentVisual}.webm`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    const recDock = document.getElementById('btn-record-dock');
-    if (recDock) recDock.textContent = '🎥 60FPS VIDEO';
-  };
-  
-  isRecording = true;
-  mediaRecorder.start();
-  const recDock = document.getElementById('btn-record-dock');
-  if (recDock) recDock.textContent = '🔴 RECORDING...';
-  
-  setTimeout(() => {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      mediaRecorder.stop();
-    }
-  }, durationSec * 1000);
-}
-
-function toggleAllRotation() {
-  allRotationEnabled = !allRotationEnabled;
-  if (btnAllRotation) {
-    btnAllRotation.classList.toggle('active', allRotationEnabled);
-    btnAllRotation.textContent = allRotationEnabled ? '🔄 360° ALL' : '⭕ CIRCLE ONLY';
-  }
-}
-
-/* Engine Mode Handler */
-function setEngineMode(mode) {
-  engineMode = mode;
-  [btnModeGif, btnMode3D, btnModeCanvas, btnModeSlides].forEach(b => { if (b) b.classList.remove('active'); });
-
-  function hideAll() {
-    sacredCanvas.style.display = 'none';
-    if (frame3D) frame3D.style.display = 'none';
-    if (frameSlides) frameSlides.style.display = 'none';
-    if (imgPushin) imgPushin.style.display = 'none';
-    if (imgPinnacle) imgPinnacle.style.display = 'none';
-  }
-
-  hideAll();
-
-  if (mode === 'gif') {
-    btnModeGif.classList.add('active');
-    if (currentVisual === 'pushin' && imgPushin) imgPushin.style.display = 'block';
-    else if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
-  } else if (mode === '3d') {
-    btnMode3D.classList.add('active');
-    if (frame3D) {
-      if (!frame3D.src || frame3D.src === 'about:blank' || frame3D.src === window.location.href) {
-        frame3D.src = frame3D.getAttribute('data-src') || 'infinite_dimension.html';
-      }
-      frame3D.style.display = 'block';
-    }
-  } else if (mode === 'canvas') {
-    btnModeCanvas.classList.add('active');
-    sacredCanvas.style.display = 'block';
-  } else if (mode === 'slides') {
-    btnModeSlides.classList.add('active');
-    if (frameSlides) {
-      if (!frameSlides.src || frameSlides.src === 'about:blank' || frameSlides.src === window.location.href) {
-        frameSlides.src = frameSlides.getAttribute('data-src') || 'slides.html';
-      }
-      frameSlides.style.display = 'block';
-    }
-  }
-}
-
 function updateSpeed(val) {
   rotSpeed = (val / 8.0) * 0.008;
-  speedVal.textContent = (val / 8.0).toFixed(1) + 'x';
+  document.getElementById('speed-val').textContent = (val / 8.0).toFixed(1) + 'x';
 }
 
 function toggleDirection() {
-  rotDirection *= -1;
-  btnReverse.textContent = rotDirection === 1 ? '↻' : '↺';
+  rotDir *= -1;
+  document.getElementById('btn-reverse').textContent = rotDir === 1 ? '↻' : '↺';
 }
 
-function toggleAudioResonance() {
-  resonanceEnabled = !resonanceEnabled;
-  btnResonance.classList.toggle('active', resonanceEnabled);
+function togglePulse() {
+  pulseEnabled = !pulseEnabled;
+  document.getElementById('btn-pulse').classList.toggle('active', pulseEnabled);
 }
 
-/* Master Visual Switcher (STRICTLY THE 2 MASTER DESIGNS ONLY) */
-function switchVisual(type) {
-  currentVisual = type;
-  document.querySelectorAll('.edition-pills .pill-btn').forEach(b => b.classList.remove('active'));
-  const activeTab = document.getElementById('tab-' + type);
-  if (activeTab) activeTab.classList.add('active');
+function toggleAllRotation() {
+  rot360Enabled = !rot360Enabled;
+  const b = document.getElementById('btn-all-rot');
+  b.textContent = rot360Enabled ? '🔄 360°' : '⭕ RING';
+  b.classList.toggle('active', rot360Enabled);
+}
 
-  const downloadBtn = document.getElementById('download-current-btn');
-
-  if (type === 'pushin') {
-    if (downloadBtn) {
-      downloadBtn.href = 'shree_chakra_cinematic_pushin.gif';
-      downloadBtn.setAttribute('download', 'shree_chakra_cinematic_pushin.gif');
-    }
-    if (ambientBackdrop) ambientBackdrop.src = 'shree_chakra_cinematic_pushin.gif';
-  } else if (type === 'pinnacle') {
-    if (downloadBtn) {
-      downloadBtn.href = 'shree_chakra_pinnacle_360.gif';
-      downloadBtn.setAttribute('download', 'shree_chakra_pinnacle_360.gif');
-    }
-    if (ambientBackdrop) ambientBackdrop.src = 'shree_chakra_pinnacle_360.gif';
+function toggleTunnel() {
+  tunnelEnabled = !tunnelEnabled;
+  document.getElementById('btn-tunnel').classList.toggle('active', tunnelEnabled);
+  const btnD = document.getElementById('btn-drawer-tunnel');
+  if (btnD) {
+    btnD.classList.toggle('active', tunnelEnabled);
+    btnD.textContent = tunnelEnabled ? 'ACTIVE' : 'ACTIVATE';
   }
-
-  // Reflect active media in hero stage
-  setEngineMode(engineMode);
+  if (tunnelEnabled && mode !== 'canvas') setMode('canvas');
 }
 
-/* Master visual configurations (ONLY the 2 Kept Designs) */
-const artConfigs = {
-  pushin: {
-    src: 'shree_chakra_cinematic_pushin.jpg',
-    cx: 384,
-    cy: 683,
-    rInner: 155,
-    rOuter: 385,
-    rLotus16: 310,
-    rLotus8: 230
-  },
-  pinnacle: {
-    src: 'shree_chakra_pinnacle_masterpiece.jpg',
-    cx: 384,
-    cy: 683,
-    rInner: 155,
-    rOuter: 385,
-    rLotus16: 310,
-    rLotus8: 230
-  }
-};
-
-const visualCaches = {};
-
-const SANSKRIT_MANTRA_OUTER = "ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॐ ";
-const SANSKRIT_MANTRA_INNER = "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि तन्नो लक्ष्मीः प्रचोदयात् ॐ ";
-
-function drawCurvedMantra(ctx, text, cx, cy, radius, startAngle, color, glow) {
-  ctx.save();
-  ctx.font = '700 11px "Yatra One", "Cinzel", "Nirmala UI", sans-serif';
-  ctx.fillStyle = color || '#ffd700';
-  ctx.shadowColor = glow || 'rgba(255, 215, 0, 0.85)';
-  ctx.shadowBlur = 10;
-  const chars = text.split('');
-  const totalAngle = Math.PI * 2;
-  const step = totalAngle / chars.length;
-  for (let i = 0; i < chars.length; i++) {
-    const a = startAngle + i * step;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(a);
-    ctx.translate(0, -radius);
-    ctx.fillText(chars[i], -ctx.measureText(chars[i]).width / 2, 0);
-    ctx.restore();
-  }
-  ctx.restore();
-}
-
-function initLayersFor(type) {
-  const cfg = artConfigs[type];
-  if (!cfg) return;
-  const img = new Image();
-  img.src = cfg.src;
-  img.onload = () => {
-    const w = sacredCanvas.width;
-    const h = sacredCanvas.height;
-    const sx = w / img.width;
-    const sy = h / img.height;
-    const cx = cfg.cx * sx;
-    const cy = cfg.cy * sy;
-    const rIn = cfg.rInner * sx;
-    const rOut = cfg.rOuter * sx;
-    const rL16 = (cfg.rLotus16 || cfg.rOuter) * sx;
-    const rL8 = (cfg.rLotus8 || (cfg.rInner + cfg.rOuter)/2) * sx;
-
-    // 1. Offscreen Background (Stationary)
-    const offBg = document.createElement('canvas');
-    offBg.width = w; offBg.height = h;
-    const ctxBg = offBg.getContext('2d');
-    ctxBg.drawImage(img, 0, 0, w, h);
-    ctxBg.save();
-    ctxBg.beginPath();
-    ctxBg.arc(cx, cy, rOut + 2, 0, Math.PI * 2);
-    ctxBg.arc(cx, cy, Math.max(0, rIn - 2), 0, Math.PI * 2, true);
-    ctxBg.fillStyle = '#030008';
-    ctxBg.fill();
-    ctxBg.restore();
-
-    // 2. Offscreen Rotating Ring / Mantra Track
-    const offRing = document.createElement('canvas');
-    offRing.width = w; offRing.height = h;
-    const ctxRing = offRing.getContext('2d');
-    ctxRing.save();
-    ctxRing.beginPath();
-    ctxRing.arc(cx, cy, rOut, 0, Math.PI * 2);
-    ctxRing.arc(cx, cy, rL16, 0, Math.PI * 2, true);
-    ctxRing.clip();
-    ctxRing.drawImage(img, 0, 0, w, h);
-    ctxRing.restore();
-
-    // 3. Offscreen 16-Petal Lotus
-    const offLotus16 = document.createElement('canvas');
-    offLotus16.width = w; offLotus16.height = h;
-    const ctxL16 = offLotus16.getContext('2d');
-    ctxL16.save();
-    ctxL16.beginPath();
-    ctxL16.arc(cx, cy, rL16, 0, Math.PI * 2);
-    ctxL16.arc(cx, cy, rL8, 0, Math.PI * 2, true);
-    ctxL16.clip();
-    ctxL16.drawImage(img, 0, 0, w, h);
-    ctxL16.restore();
-
-    // 4. Offscreen 8-Petal Lotus
-    const offLotus8 = document.createElement('canvas');
-    offLotus8.width = w; offLotus8.height = h;
-    const ctxL8 = offLotus8.getContext('2d');
-    ctxL8.save();
-    ctxL8.beginPath();
-    ctxL8.arc(cx, cy, rL8, 0, Math.PI * 2);
-    ctxL8.arc(cx, cy, rIn, 0, Math.PI * 2, true);
-    ctxL8.clip();
-    ctxL8.drawImage(img, 0, 0, w, h);
-    ctxL8.restore();
-
-    // 5. Offscreen Core (Lotus + Triangles / Center Gem)
-    const offCore = document.createElement('canvas');
-    offCore.width = w; offCore.height = h;
-    const ctxCore = offCore.getContext('2d');
-    ctxCore.save();
-    ctxCore.beginPath();
-    ctxCore.arc(cx, cy, rIn + 0.5, 0, Math.PI * 2);
-    ctxCore.clip();
-    ctxCore.drawImage(img, 0, 0, w, h);
-    ctxCore.restore();
-
-    visualCaches[type] = {
-      ready: true,
-      offBg,
-      offRing,
-      offLotus16,
-      offLotus8,
-      offCore,
-      cx,
-      cy,
-      rIn,
-      rOut,
-      rL16,
-      rL8
-    };
-  };
-}
-
-initLayersFor('pushin');
-initLayersFor('pinnacle');
-
-// Audio Reactivity & Live Microphone
-const audio = document.getElementById('audio-player');
-const btnPlayPause = document.getElementById('btn-play-pause');
-const audioSeek = document.getElementById('audio-seek');
-const timeCurrent = document.getElementById('time-current');
-const btnMic = document.getElementById('btn-mic');
-
+/* ==========================================================================
+   WEB AUDIO API & LIVE MIC CHANTING REACTIVITY
+   ========================================================================== */
 let audioCtxNode = null;
-let audioAnalyser = null;
-let audioFreqData = null;
-let micStream = null;
-let micSource = null;
-let isMicActive = false;
+let analyserNode = null;
+let frequencyData = null;
+let micMediaStream = null;
 
 function initAudioAnalyser() {
-  if (audioAnalyser) return;
+  if (analyserNode) return;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    if (!audioCtxNode) audioCtxNode = new AC();
+    audioCtxNode = new AC();
     if (audioCtxNode.state === 'suspended') audioCtxNode.resume();
-    const source = audioCtxNode.createMediaElementSource(audio);
-    audioAnalyser = audioCtxNode.createAnalyser();
-    audioAnalyser.fftSize = 64;
-    audioFreqData = new Uint8Array(audioAnalyser.frequencyBinCount);
-    source.connect(audioAnalyser);
-    audioAnalyser.connect(audioCtxNode.destination);
+    const source = audioCtxNode.createMediaElementSource(audioPlayer);
+    analyserNode = audioCtxNode.createAnalyser();
+    analyserNode.fftSize = 64;
+    frequencyData = new Uint8Array(analyserNode.frequencyBinCount);
+    source.connect(analyserNode);
+    analyserNode.connect(audioCtxNode.destination);
   } catch (e) {
-    console.log("Audio analyser note:", e);
+    console.warn("Audio Context notice:", e);
   }
 }
 
-// Live Microphone Chanting Reactive Engine
-async function toggleLiveMic() {
-  if (isMicActive) {
-    // Disable mic
-    if (micStream) {
-      micStream.getTracks().forEach(track => track.stop());
-      micStream = null;
-    }
-    isMicActive = false;
-    btnMic.classList.remove('active');
-    btnMic.textContent = '🎙️ MIC';
+function toggleAudio() {
+  const btn = document.getElementById('btn-play-pause');
+  if (audioPlayer.paused) {
+    initAudioAnalyser();
+    audioPlayer.play();
+    btn.textContent = '⏸';
   } else {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtxNode) audioCtxNode = new AC();
-      if (audioCtxNode.state === 'suspended') await audioCtxNode.resume();
-
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-      if (!audioAnalyser) {
-        audioAnalyser = audioCtxNode.createAnalyser();
-        audioAnalyser.fftSize = 64;
-        audioFreqData = new Uint8Array(audioAnalyser.frequencyBinCount);
-      }
-      micSource = audioCtxNode.createMediaStreamSource(micStream);
-      micSource.connect(audioAnalyser);
-      isMicActive = true;
-      btnMic.classList.add('active');
-      btnMic.textContent = '🔴 CHANTING';
-    } catch(err) {
-      console.warn("Microphone access denied or unavailable:", err);
-      alert("Microphone permission requested for sacred chanting reactivity. Please allow audio access in your browser.");
-    }
+    audioPlayer.pause();
+    btn.textContent = '▶';
   }
 }
 
 function formatTime(sec) {
-  if (isNaN(sec)) return "0:00";
+  if (isNaN(sec)) return '0:00';
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
-function toggleAudio() {
-  if (audio.paused) {
-    initAudioAnalyser();
-    audio.play();
-    btnPlayPause.textContent = "⏸";
-  } else {
-    audio.pause();
-    btnPlayPause.textContent = "▶";
-  }
-}
+audioPlayer.addEventListener('timeupdate', () => {
+  if (!audioPlayer.duration) return;
+  const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+  document.getElementById('audio-seek').value = pct;
+  document.getElementById('time-current').textContent = formatTime(audioPlayer.currentTime);
+  const verseIndex = Math.min(16, Math.max(1, Math.floor((audioPlayer.currentTime / audioPlayer.duration) * 16) + 1));
+  highlightVerse(verseIndex);
+});
 
-audio.addEventListener('timeupdate', () => {
-  if (audio.duration) {
-    const pct = (audio.currentTime / audio.duration) * 100;
-    audioSeek.value = pct;
-    timeCurrent.textContent = formatTime(audio.currentTime);
-
-    // Auto-highlight verse
-    const verseIndex = Math.min(16, Math.max(1, Math.floor((audio.currentTime / audio.duration) * 16) + 1));
-    highlightVerse(verseIndex);
+document.getElementById('audio-seek').addEventListener('input', (e) => {
+  if (audioPlayer.duration) {
+    audioPlayer.currentTime = (e.target.value / 100) * audioPlayer.duration;
   }
 });
 
-audioSeek.addEventListener('input', (e) => {
-  if (audio.duration) {
-    audio.currentTime = (e.target.value / 100) * audio.duration;
-  }
-});
-
-audio.addEventListener('ended', () => {
-  btnPlayPause.textContent = "▶";
-  audio.currentTime = 0;
+audioPlayer.addEventListener('ended', () => {
+  document.getElementById('btn-play-pause').textContent = '▶';
+  audioPlayer.currentTime = 0;
 });
 
 function highlightVerse(num) {
   document.querySelectorAll('.verse-item').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('v-' + num);
-  if (target) {
-    target.classList.add('active');
-  }
+  if (target) target.classList.add('active');
 }
 
 document.querySelectorAll('.verse-item').forEach(item => {
@@ -1591,229 +1265,361 @@ document.querySelectorAll('.verse-item').forEach(item => {
   });
 });
 
-/* Fullscreen */
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    previewFrame.requestFullscreen().catch(() => {});
+async function toggleLiveMic() {
+  const btn = document.getElementById('btn-mic');
+  if (isMicActive) {
+    if (micMediaStream) micMediaStream.getTracks().forEach(t => t.stop());
+    micMediaStream = null;
+    isMicActive = false;
+    btn.classList.remove('active');
+    btn.textContent = '🎙️ MIC';
   } else {
-    document.exitFullscreen().catch(() => {});
-  }
-}
-previewFrame.addEventListener('dblclick', toggleFullscreen);
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-  if (e.key === 'z' || e.key === 'Z') toggleZenMode();
-  if (e.key === 'v' || e.key === 'V') toggleFitMode();
-  if (e.key === ' ') {
-    toggleAudio();
-  }
-});
-
-/* 60FPS Living Animation Loop */
-function renderLoop(time) {
-  requestAnimationFrame(renderLoop);
-
-  // Measure audio / chanting resonance
-  let energy = 0;
-  if (resonanceEnabled && audioAnalyser && (!audio.paused || isMicActive)) {
-    audioAnalyser.getByteFrequencyData(audioFreqData);
-    let sum = 0;
-    for (let i = 0; i < 8; i++) sum += audioFreqData[i];
-    energy = sum / (8 * 255.0);
-
-    // Pulse ambient aura with chanting volume
-    if (ambientBackdrop) {
-      ambientBackdrop.style.filter = `blur(75px) brightness(${0.38 + energy * 0.4}) saturate(${2.2 + energy * 1.5})`;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtxNode) audioCtxNode = new AC();
+      if (audioCtxNode.state === 'suspended') await audioCtxNode.resume();
+      micMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      if (!analyserNode) {
+        analyserNode = audioCtxNode.createAnalyser();
+        analyserNode.fftSize = 64;
+        frequencyData = new Uint8Array(analyserNode.frequencyBinCount);
+      }
+      audioCtxNode.createMediaStreamSource(micMediaStream).connect(analyserNode);
+      isMicActive = true;
+      btn.classList.add('active');
+      btn.textContent = '🔴 CHANTING';
+    } catch (err) {
+      alert("Microphone permission requested for live Vedic chanting reactivity.");
     }
   }
+}
 
-  if (engineMode !== 'canvas') return;
+/* ==========================================================================
+   60FPS LOSSLESS VIDEO RECORDER
+   ========================================================================== */
+let mediaRec = null;
+let recChunks = [];
 
-  rotAngle += rotSpeed * rotDirection;
+function startRecording(sec) {
+  if (isRecording) return;
+  if (mode !== 'canvas') setMode('canvas');
+
+  const stream = sacredCanvas.captureStream(60);
+  let mimeType = 'video/webm;codecs=vp9';
+  if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm';
+
+  recChunks = [];
+  try {
+    mediaRec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 16000000 });
+  } catch (e) {
+    mediaRec = new MediaRecorder(stream);
+  }
+
+  mediaRec.ondataavailable = (e) => {
+    if (e.data && e.data.size > 0) recChunks.push(e.data);
+  };
+
+  mediaRec.onstop = () => {
+    isRecording = false;
+    const blob = new Blob(recChunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shree_chakra_${currentVisual}_${sec}s.webm`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    document.getElementById('btn-rec').textContent = '🎥 60FPS';
+  };
+
+  isRecording = true;
+  mediaRec.start();
+  document.getElementById('btn-rec').textContent = '🔴 REC…';
+  setTimeout(() => {
+    if (mediaRec && mediaRec.state === 'recording') mediaRec.stop();
+  }, sec * 1000);
+}
+
+/* ==========================================================================
+   TANTRA MATRIX: EMPIRICAL ROTATION ENGINE (ZERO ELLIPTICAL WOBBLE)
+   Image Size: 768 x 1376. Canvas: 768 x 1376 (Exact 1:1 pixel match).
+   Verified Centers:
+     pushin:   cx = 384, cy = 673
+     pinnacle: cx = 382, cy = 671
+   ========================================================================== */
+const artConfigs = {
+  pushin:   { src: 'shree_chakra_cinematic_pushin.jpg',    cx: 384, cy: 673, rIn: 156, rOut: 382, rL16: 312, rL8: 232 },
+  pinnacle: { src: 'shree_chakra_pinnacle_masterpiece.jpg', cx: 382, cy: 671, rIn: 156, rOut: 382, rL16: 312, rL8: 232 }
+};
+
+const visualCaches = {};
+
+const MANTRA_OUTER = "ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॐ ";
+const MANTRA_INNER = "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्नी च धीमहि तन्नो लक्ष्मीः प्रचोदयात् ॐ ";
+
+function createOffscreen(w, h) {
+  if (typeof OffscreenCanvas !== 'undefined') {
+    return new OffscreenCanvas(w, h);
+  }
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
+function buildAnnularLayer(img, W, H, cx, cy, rOuter, rInner, overlap = 2.0) {
+  const off = createOffscreen(W, H);
+  const octx = off.getContext('2d');
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
+
+  octx.save();
+  octx.beginPath();
+  octx.arc(cx, cy, rOuter + overlap, 0, Math.PI * 2, false);
+  if (rInner > 0) {
+    octx.arc(cx, cy, Math.max(0, rInner - overlap), 0, Math.PI * 2, true);
+  }
+  octx.clip('evenodd');
+
+  octx.fillStyle = '#030008';
+  octx.fillRect(0, 0, W, H);
+  octx.drawImage(img, 0, 0, W, H);
+  octx.restore();
+
+  return off;
+}
+
+function initVisualLayers(type) {
+  const cfg = artConfigs[type];
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const W = sacredCanvas.width;  // 768
+    const H = sacredCanvas.height; // 1376
+    const { cx, cy, rIn, rOut, rL16, rL8 } = cfg;
+
+    visualCaches[type] = {
+      ready: true,
+      cx, cy, rIn, rOut, rL16, rL8,
+      lBhupura: buildAnnularLayer(img, W, H, cx, cy, rOut + 70, rOut, 0),
+      lMantra:  buildAnnularLayer(img, W, H, cx, cy, rOut, rL16, 2.0),
+      lLotus16: buildAnnularLayer(img, W, H, cx, cy, rL16, rL8, 2.0),
+      lLotus8:  buildAnnularLayer(img, W, H, cx, cy, rL8, rIn, 2.0),
+      lCore:    buildAnnularLayer(img, W, H, cx, cy, rIn, 0, 2.0)
+    };
+  };
+  img.src = cfg.src;
+}
+
+initVisualLayers('pushin');
+initVisualLayers('pinnacle');
+
+/* Unicode-aware Grapheme Cluster Mantra Arc Renderer */
+function drawCurvedMantra(c2, text, cx, cy, radius, startAngle, color, glow) {
+  c2.save();
+  c2.font = '700 13px "Yatra One", "Cinzel", "Nirmala UI", sans-serif';
+  c2.fillStyle = color;
+  c2.shadowColor = glow;
+  c2.shadowBlur = 12;
+  c2.textAlign = 'center';
+  c2.textBaseline = 'middle';
+
+  const chars = Array.from(text);
+  const step = (Math.PI * 2) / chars.length;
+  for (let i = 0; i < chars.length; i++) {
+    const angle = startAngle + i * step;
+    c2.save();
+    c2.translate(cx, cy);
+    c2.rotate(angle);
+    c2.translate(0, -radius);
+    c2.rotate(Math.PI);
+    c2.fillText(chars[i], 0, 0);
+    c2.restore();
+  }
+  c2.restore();
+}
+
+/* Audio & Chanting Energy */
+function getAudioEnergy() {
+  if (!analyserNode || !frequencyData) return 0;
+  if (audioPlayer.paused && !isMicActive) return 0;
+  analyserNode.getByteFrequencyData(frequencyData);
+  let sum = 0;
+  for (let i = 0; i < 8; i++) sum += frequencyData[i];
+  return sum / (8 * 255.0);
+}
+
+/* 60FPS Delta-Time Precision Living Loop */
+function animationLoop(timestamp) {
+  requestAnimationFrame(animationLoop);
+
+  const delta = Math.min((timestamp - lastTimestamp) / 16.67, 2.0);
+  lastTimestamp = timestamp;
+
+  const rawEnergy = getAudioEnergy();
+  smoothedEnergy = smoothedEnergy * 0.82 + rawEnergy * 0.18;
+
+  // Peripheral Atmospheric Lighting Pulse
+  if (smoothedEnergy > 0.02) {
+    ambientImg.style.filter = `blur(85px) brightness(${0.38 + smoothedEnergy * 0.45}) saturate(${2.4 + smoothedEnergy * 1.8})`;
+  } else {
+    if (ambientImg.style.filter) ambientImg.style.filter = '';
+  }
+
+  if (mode !== 'canvas') return;
+
+  rotAngle += rotSpeed * rotDir * delta;
   if (rotAngle >= Math.PI * 2) rotAngle -= Math.PI * 2;
   if (rotAngle < 0) rotAngle += Math.PI * 2;
 
   const cache = visualCaches[currentVisual];
   if (!cache || !cache.ready) return;
 
-  const w = sacredCanvas.width;
-  const h = sacredCanvas.height;
-  const { cx, cy, offBg, offRing, offLotus16, offLotus8, offCore, rOut, rL16, rL8, rIn } = cache;
+  const W = sacredCanvas.width;
+  const H = sacredCanvas.height;
+  const { cx, cy, rOut, rL16, rL8, rIn } = cache;
 
-  ctx.clearRect(0, 0, w, h);
+  ctx.clearRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
-  // 1. Part 1: Outer Border -> Bhupura
-  if (layerControls.bhupura.visible) {
-    if (layerControls.bhupura.speed !== 0) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * layerControls.bhupura.speed * layerControls.bhupura.dir);
-      ctx.drawImage(offBg, -cx, -cy);
-      ctx.restore();
-    } else {
-      ctx.drawImage(offBg, 0, 0);
-    }
+  const breath = 1.0 + (pulseEnabled ? smoothedEnergy * 0.045 + Math.sin(timestamp * 0.0015) * 0.008 : 0);
+
+  function drawRotatedLayer(layer, angle) {
+    if (!layer) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.drawImage(layer, -cx, -cy);
+    ctx.restore();
   }
 
-  // 2. Audio Resonance & Organic Breathing
-  let breath = 1.0;
-  if (resonanceEnabled && (energy > 0)) {
-    breath += energy * 0.045;
-  } else {
-    breath += Math.sin(time * 0.002) * 0.012;
-  }
-
-  // 3. Multi-Layer 360 Rotation or Circle Only with Granular Layer Matrix
   const sMantra = layerControls.mantra.speed * layerControls.mantra.dir;
-  const sL16 = layerControls.lotus16.speed * layerControls.lotus16.dir;
-  const sL8 = layerControls.lotus8.speed * layerControls.lotus8.dir;
-  const sTri = layerControls.triangles.speed * layerControls.triangles.dir;
+  const sLotus16 = layerControls.lotus16.speed * layerControls.lotus16.dir;
+  const sLotus8 = layerControls.lotus8.speed * layerControls.lotus8.dir;
+  const sTriangles = layerControls.triangles.speed * layerControls.triangles.dir;
+  const sBhupura = layerControls.bhupura.speed * layerControls.bhupura.dir;
 
-  if (allRotationEnabled && offLotus16 && offLotus8) {
-    // A. Outer Mantra Ring
-    if (layerControls.mantra.visible) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * sMantra);
-      ctx.drawImage(offRing, -cx, -cy);
-      ctx.restore();
-    }
+  // 1. Bhupura Obsidian Frame
+  if (layerControls.bhupura.visible) {
+    if (layerControls.bhupura.speed === 0) ctx.drawImage(cache.lBhupura, 0, 0);
+    else drawRotatedLayer(cache.lBhupura, rotAngle * sBhupura);
+  }
 
-    // B. 16-Petal Lotus
-    if (layerControls.lotus16.visible) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * sL16);
-      ctx.drawImage(offLotus16, -cx, -cy);
-      ctx.restore();
-    }
-
-    // C. 8-Petal Lotus
-    if (layerControls.lotus8.visible) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * sL8);
-      ctx.drawImage(offLotus8, -cx, -cy);
-      ctx.restore();
-    }
-
-    // D. Core Triangles
+  // 2. Multilayer Opposing Rotations
+  if (rot360Enabled) {
+    if (layerControls.mantra.visible) drawRotatedLayer(cache.lMantra, rotAngle * sMantra);
+    if (layerControls.lotus16.visible) drawRotatedLayer(cache.lLotus16, rotAngle * sLotus16);
+    if (layerControls.lotus8.visible) drawRotatedLayer(cache.lLotus8, rotAngle * sLotus8);
     if (layerControls.triangles.visible) {
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * sTri);
+      ctx.rotate(rotAngle * sTriangles);
       ctx.scale(breath, breath);
-      ctx.drawImage(offCore, -cx, -cy);
+      ctx.drawImage(cache.lCore, -cx, -cy);
       ctx.restore();
     }
   } else {
-    // Circle only rotation
-    if (layerControls.mantra.visible) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rotAngle * sMantra);
-      ctx.drawImage(offRing, -cx, -cy);
-      ctx.restore();
-    }
-    if (layerControls.lotus16.visible && offLotus16) ctx.drawImage(offLotus16, 0, 0);
-    if (layerControls.lotus8.visible && offLotus8) ctx.drawImage(offLotus8, 0, 0);
+    if (layerControls.mantra.visible) drawRotatedLayer(cache.lMantra, rotAngle * sMantra);
+    if (layerControls.lotus16.visible) ctx.drawImage(cache.lLotus16, 0, 0);
+    if (layerControls.lotus8.visible) ctx.drawImage(cache.lLotus8, 0, 0);
     if (layerControls.triangles.visible) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(breath, breath);
-      ctx.drawImage(offCore, -cx, -cy);
+      ctx.drawImage(cache.lCore, -cx, -cy);
       ctx.restore();
     }
   }
 
-  // 4. Overlaid Dynamic Curved Sanskrit Mantras
+  // 3. Dynamic Sanskrit Mantra Arcs
   if (layerControls.mantra.visible) {
-    drawCurvedMantra(ctx, SANSKRIT_MANTRA_OUTER, cx, cy, (rOut || 200) - 10, rotAngle * 1.25 * sMantra, '#fff1a8', 'rgba(255, 215, 0, 0.9)');
-    drawCurvedMantra(ctx, SANSKRIT_MANTRA_INNER, cx, cy, (rL8 || 120) - 8, -rotAngle * 1.6 * sL8, '#ffd700', 'rgba(255, 180, 0, 0.85)');
+    drawCurvedMantra(ctx, MANTRA_OUTER, cx, cy, rOut - 10, rotAngle * 1.3 * sMantra, '#fff1a8', 'rgba(255, 215, 0, 0.92)');
+    drawCurvedMantra(ctx, MANTRA_INNER, cx, cy, rL8 - 8, -rotAngle * 1.6 * sLotus8, '#ffd700', 'rgba(255, 185, 0, 0.88)');
   }
 
-  // 5. Infinite Dimensional Depth Tunnel Zoom Corridor
-  if (tunnelZoomActive) {
-    tunnelProgress += 0.005 * (rotSpeed / 0.008);
+  // 4. Infinite Dimensional Tunnel Corridor
+  if (tunnelEnabled) {
+    tunnelProgress += 0.004 * (rotSpeed / 0.008) * delta;
     if (tunnelProgress >= 1.0) tunnelProgress -= 1.0;
     for (let p = 2; p >= 0; p--) {
-      const pRatio = (tunnelProgress + p / 3.0) % 1.0;
-      const tScale = Math.pow(pRatio, 2.0) * 2.2 + 0.05;
-      const tAlpha = Math.sin(pRatio * Math.PI) * 0.72;
+      const ratio = (tunnelProgress + p / 3.0) % 1.0;
+      const sc = Math.pow(ratio, 1.7) * 2.1 + 0.06;
+      const alpha = Math.sin(ratio * Math.PI) * 0.65;
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.translate(cx, cy);
-      ctx.scale(tScale, tScale);
-      ctx.rotate(rotAngle * (p % 2 === 0 ? 0.35 : -0.35));
-      ctx.globalAlpha = tAlpha;
-      ctx.drawImage(offCore, -cx, -cy);
+      ctx.scale(sc, sc);
+      ctx.rotate(rotAngle * (p % 2 === 0 ? 0.3 : -0.3));
+      ctx.drawImage(cache.lCore, -cx, -cy);
       ctx.restore();
     }
     ctx.globalAlpha = 1.0;
   }
 
-  // 6. Central Singularity Divine Flare & Rainbow Caustics
+  // 5. Central Bindu Singularity Diamond Flare
   if (layerControls.bindu.visible) {
-    ctx.save();
-    const baseR = layerControls.bindu.size || 35;
-    const radius = baseR * (1.0 + energy * 0.6);
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-    grad.addColorStop(0, `rgba(255, 255, 220, ${0.85 + energy * 0.15})`);
-    grad.addColorStop(0.3, `rgba(255, 215, 0, ${0.5 + energy * 0.3})`);
-    grad.addColorStop(0.7, `rgba(239, 68, 68, ${0.25 + energy * 0.2})`);
+    const baseRadius = layerControls.bindu.size * (1.0 + smoothedEnergy * 0.7);
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseRadius);
+    grad.addColorStop(0, `rgba(255, 255, 220, ${0.9 + smoothedEnergy * 0.1})`);
+    grad.addColorStop(0.3, `rgba(255, 215, 0, ${0.55 + smoothedEnergy * 0.3})`);
+    grad.addColorStop(0.65, `rgba(220, 80, 80, ${0.2 + smoothedEnergy * 0.2})`);
     grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    // Anamorphic flare ray
-    ctx.strokeStyle = `rgba(255, 250, 200, ${0.5 + energy * 0.4})`;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cx - radius * 3, cy);
-    ctx.lineTo(cx + radius * 3, cy);
-    ctx.stroke();
+    // Cinematic Anamorphic Lens Flare
+    ctx.save();
+    for (let s = 1; s <= 3; s++) {
+      ctx.globalAlpha = (0.38 + smoothedEnergy * 0.42) / s;
+      ctx.strokeStyle = 'rgba(255, 248, 200, 0.85)';
+      ctx.lineWidth = 1.6 / s;
+      ctx.beginPath();
+      ctx.moveTo(cx - baseRadius * (3.5 + s * 0.8), cy);
+      ctx.lineTo(cx + baseRadius * (3.5 + s * 0.8), cy);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;
     ctx.restore();
   }
 }
 
-requestAnimationFrame(renderLoop);
+requestAnimationFrame(animationLoop);
 
-/* Cosmic Background Stars */
-const bgCanvas = document.getElementById("space-canvas");
-const bgCtx = bgCanvas.getContext("2d");
+/* ==========================================================================
+   STARFIELD ENGINE
+   ========================================================================== */
+const starCanvas = document.getElementById('star-canvas');
+const starCtx = starCanvas.getContext('2d');
 let stars = [];
 
-function resizeBg() {
-  bgCanvas.width = window.innerWidth;
-  bgCanvas.height = window.innerHeight;
-  stars = [];
-  const count = Math.floor((window.innerWidth * window.innerHeight) / 14000);
-  for (let i = 0; i < count; i++) {
-    stars.push({
-      x: Math.random() * bgCanvas.width,
-      y: Math.random() * bgCanvas.height,
-      r: Math.random() * 1.5 + 0.4,
-      alpha: Math.random() * 0.7 + 0.2,
-      speed: Math.random() * 0.2 + 0.06
-    });
-  }
+function resizeStars() {
+  starCanvas.width = window.innerWidth;
+  starCanvas.height = window.innerHeight;
+  stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 14000) }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.4 + 0.3,
+    alpha: Math.random() * 0.65 + 0.2,
+    speed: Math.random() * 0.17 + 0.05,
+    hue: Math.random() * 70
+  }));
 }
-window.addEventListener("resize", resizeBg);
-resizeBg();
+window.addEventListener('resize', resizeStars);
+resizeStars();
 
 function renderStars() {
-  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-  for (let s of stars) {
-    bgCtx.fillStyle = `rgba(255, 215, 0, ${s.alpha})`;
-    bgCtx.beginPath();
-    bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    bgCtx.fill();
+  starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+  for (const s of stars) {
+    starCtx.fillStyle = `hsla(${38 + s.hue}, 85%, 82%, ${s.alpha})`;
+    starCtx.beginPath();
+    starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    starCtx.fill();
     s.y -= s.speed;
     if (s.y < 0) {
-      s.y = bgCanvas.height;
-      s.x = Math.random() * bgCanvas.width;
+      s.y = starCanvas.height;
+      s.x = Math.random() * starCanvas.width;
     }
   }
   requestAnimationFrame(renderStars);
