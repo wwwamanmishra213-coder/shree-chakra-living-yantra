@@ -13,8 +13,8 @@
 <style>
 :root {
   --bg-deep: #030008;
-  --bg-surface: rgba(14, 7, 26, 0.88);
-  --bg-card: rgba(24, 12, 42, 0.8);
+  --bg-surface: rgba(14, 7, 26, 0.92);
+  --bg-card: rgba(24, 12, 42, 0.85);
   --gold-primary: #ffd700;
   --gold-glow: rgba(255, 215, 0, 0.45);
   --cyan-primary: #38bdf8;
@@ -62,16 +62,16 @@ body, html {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(60px) brightness(0.38) saturate(2.0);
-  transform: scale(1.18);
-  transition: opacity 0.5s ease;
-  opacity: 0.9;
+  filter: blur(75px) brightness(0.4) saturate(2.4);
+  transform: scale(1.22);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  opacity: 0.95;
 }
 
 .ambient-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 30%, rgba(3, 0, 8, 0.75) 75%, #030008 100%);
+  background: radial-gradient(circle at center, transparent 28%, rgba(3, 0, 8, 0.78) 72%, #030008 100%);
 }
 
 #space-canvas {
@@ -98,8 +98,8 @@ body, html {
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  background: linear-gradient(180deg, rgba(3, 0, 8, 0.88) 0%, rgba(3, 0, 8, 0.35) 70%, transparent 100%);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(3, 0, 8, 0.92) 0%, rgba(3, 0, 8, 0.4) 70%, transparent 100%);
+  backdrop-filter: blur(14px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -133,25 +133,25 @@ body, html {
   text-transform: uppercase;
 }
 
-/* Center Edition Switcher Pills (ONLY THE 2 MASTER DESIGNS) */
+/* Center Edition Switcher Pills: ONLY THE 2 MASTER DESIGNS */
 .edition-pills {
   display: flex;
   gap: 6px;
-  background: rgba(18, 9, 34, 0.85);
-  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(18, 9, 34, 0.88);
+  border: 1px solid rgba(255, 215, 0, 0.38);
   padding: 4px;
   border-radius: 30px;
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
 }
 
 .pill-btn {
-  padding: 6px 16px;
+  padding: 6px 18px;
   background: transparent;
   border: 1px solid transparent;
   color: #cbd5e1;
   border-radius: 20px;
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -168,7 +168,7 @@ body, html {
   background: linear-gradient(135deg, #d97706, #b45309);
   color: #fff;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
 }
 
 /* Right Action Buttons */
@@ -180,8 +180,8 @@ body, html {
 
 .nav-btn {
   padding: 6px 12px;
-  background: rgba(24, 12, 42, 0.85);
-  border: 1px solid rgba(255, 215, 0, 0.3);
+  background: rgba(24, 12, 42, 0.88);
+  border: 1px solid rgba(255, 215, 0, 0.32);
   color: #fef08a;
   border-radius: 8px;
   font-family: var(--font-mono);
@@ -246,10 +246,10 @@ body, html {
   overflow: hidden;
   border-left: 1px solid rgba(255, 215, 0, 0.45);
   border-right: 1px solid rgba(255, 215, 0, 0.45);
-  box-shadow: 0 0 70px rgba(255, 215, 0, 0.35), 0 0 140px rgba(168, 85, 247, 0.3);
-  background: transparent;
+  box-shadow: 0 0 80px rgba(255, 215, 0, 0.35), 0 0 160px rgba(168, 85, 247, 0.28);
+  background: #030008;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,13 +265,12 @@ body, html {
 .artwork-canvas, .artwork-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
-#preview-frame.cover-mode .artwork-canvas,
-#preview-frame.cover-mode .artwork-img {
-  object-fit: cover;
+#preview-frame.contain-fit .artwork-img {
+  object-fit: contain;
 }
 
 /* ==========================================================================
@@ -283,15 +282,15 @@ body, html {
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
-  background: rgba(12, 6, 24, 0.92);
-  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(12, 6, 24, 0.94);
+  border: 1px solid rgba(255, 215, 0, 0.38);
   backdrop-filter: blur(20px);
   border-radius: 30px;
-  padding: 7px 16px;
+  padding: 7px 18px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.88);
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.9);
   max-width: 96vw;
   overflow-x: auto;
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -310,19 +309,19 @@ body, html {
 /* Engine Mode Pill */
 .engine-toggle-group {
   display: flex;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.55);
   border-radius: 20px;
   padding: 3px;
   border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .engine-btn {
-  padding: 5px 11px;
+  padding: 5px 12px;
   background: transparent;
   border: none;
   color: #94a3b8;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 600;
   cursor: pointer;
   border-radius: 16px;
@@ -333,10 +332,11 @@ body, html {
 .engine-btn.active {
   background: var(--cyan-primary);
   color: #030008;
-  box-shadow: 0 0 10px var(--cyan-primary);
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--cyan-primary);
 }
 
-/* Audio Player Dock */
+/* Audio Player Dock & Live Mic */
 .audio-dock-item {
   display: flex;
   align-items: center;
@@ -388,7 +388,7 @@ body, html {
 
 #audio-seek {
   -webkit-appearance: none;
-  width: 90px;
+  width: 85px;
   height: 4px;
   background: rgba(255, 215, 0, 0.2);
   border-radius: 2px;
@@ -410,6 +410,36 @@ body, html {
   color: #94a3b8;
 }
 
+/* Mic Reactivity Button */
+.btn-mic {
+  padding: 5px 10px;
+  background: rgba(30, 16, 52, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  color: #fef08a;
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.btn-mic:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: var(--gold-primary);
+}
+
+.btn-mic.active {
+  background: #ef4444;
+  border-color: #f87171;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
 /* Speed Slider & Direction */
 .dock-speed-item {
   display: flex;
@@ -428,7 +458,7 @@ body, html {
 
 #speed-slider {
   -webkit-appearance: none;
-  width: 65px;
+  width: 60px;
   height: 4px;
   background: rgba(255, 215, 0, 0.2);
   border-radius: 2px;
@@ -724,12 +754,10 @@ body, html {
     <span class="brand-sub">LIVING SACRED GEOMETRY</span>
   </div>
 
-  <!-- Center Edition Switcher Pills -->
+  <!-- Center Edition Switcher Pills: ONLY THE 2 MASTER DESIGNS -->
   <div class="edition-pills">
     <button class="pill-btn active" id="tab-pushin" onclick="switchVisual('pushin')">🚀 CINEMATIC PUSH-IN</button>
     <button class="pill-btn" id="tab-pinnacle" onclick="switchVisual('pinnacle')">👑 THE PINNACLE</button>
-    <button class="pill-btn" id="tab-flight" onclick="switchVisual('flight')">🎬 4K MP4 FLIGHT</button>
-    <button class="pill-btn" id="tab-uservid" onclick="switchVisual('uservid')">📹 GOOGLE VIDS</button>
   </div>
 
   <!-- Right Actions -->
@@ -747,24 +775,18 @@ body, html {
 <!-- Center Hero Stage (True Vertical Fit To Screen Technique) -->
 <main class="hero-stage">
   <div id="preview-frame" title="Click to toggle Zen HUD, Double-Click for Fullscreen">
-    <!-- Live 60FPS Interactive Living Canvas -->
-    <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024"></canvas>
-
-    <!-- Native 30FPS Cinematic Push-in Flight Video -->
-    <video id="vid-flight" class="artwork-img" src="shree_chakra_cinematic_flight.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
-
-    <!-- User Uploaded Google Vids Master Video -->
-    <video id="vid-uservid" class="artwork-img" src="user_google_vids.mp4" autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: inherit;"></video>
-
-    <!-- Real-Time 3D WebGL Sacred Architecture (Three.js Engine - Lazy Loaded) -->
-    <iframe id="frame-3d" data-src="infinite_dimension.html" style="display: none; width: 100%; height: 100%; border: none; border-radius: inherit; background: #030008;" allow="fullscreen; autoplay"></iframe>
-
-    <!-- 16:9 Google Slides Interactive Deck (Lazy Loaded) -->
-    <iframe id="frame-slides" data-src="slides.html" style="display: none; width: 100%; height: 100%; border: none; border-radius: inherit; background: #030008;" allow="fullscreen; autoplay"></iframe>
-
-    <!-- Pre-rendered Looping GIFs (Only the 2 Master Designs) -->
-    <img id="img-pushin" class="artwork-img" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-in 3D Flight GIF" style="display: none;">
+    <!-- 1. Pre-rendered 60FPS Looping GIFs (Default Hero - Zero Wobble, True 3D Depth) -->
+    <img id="img-pushin" class="artwork-img" src="shree_chakra_cinematic_pushin.gif" alt="Cinematic Push-in 3D Flight GIF">
     <img id="img-pinnacle" class="artwork-img" src="shree_chakra_pinnacle_360.gif" alt="The Pinnacle Shree Chakra 360 GIF" style="display: none;">
+
+    <!-- 2. Real-Time 3D WebGL Sacred Architecture (Three.js Engine) -->
+    <iframe id="frame-3d" data-src="infinite_dimension.html" style="display: none; width: 100%; height: 100%; border: none; background: #030008;" allow="fullscreen; autoplay"></iframe>
+
+    <!-- 3. Interactive Multi-Layer Canvas (Tantra Matrix Engine) -->
+    <canvas id="sacred-canvas" class="artwork-canvas" width="576" height="1024" style="display: none;"></canvas>
+
+    <!-- 4. 16:9 Google Slides Interactive Deck (Lazy Loaded) -->
+    <iframe id="frame-slides" data-src="slides.html" style="display: none; width: 100%; height: 100%; border: none; background: #030008;" allow="fullscreen; autoplay"></iframe>
   </div>
 </main>
 
@@ -772,13 +794,13 @@ body, html {
 <footer class="bottom-dock" id="main-bottom-dock">
   <!-- Engine Toggle -->
   <div class="engine-toggle-group">
-    <button class="engine-btn active" id="btn-mode-canvas" onclick="setEngineMode('canvas')">⚡ 60FPS CANVAS</button>
+    <button class="engine-btn active" id="btn-mode-gif" onclick="setEngineMode('gif')">🎞 60FPS CINEMATIC</button>
     <button class="engine-btn" id="btn-mode-3d" onclick="setEngineMode('3d')">🌌 REAL-TIME 3D</button>
+    <button class="engine-btn" id="btn-mode-canvas" onclick="setEngineMode('canvas')">⚡ TANTRA MATRIX</button>
     <button class="engine-btn" id="btn-mode-slides" onclick="setEngineMode('slides')">📊 SLIDES DECK</button>
-    <button class="engine-btn" id="btn-mode-gif" onclick="setEngineMode('gif')">🎞 GIF MODE</button>
   </div>
 
-  <!-- Audio Player -->
+  <!-- Audio Player & Live Chanting Mic -->
   <div class="audio-dock-item">
     <button class="btn-play-round" id="btn-play-pause" onclick="toggleAudio()" title="Play Rigvedic Shree Suktam Female Chanting">▶</button>
     <div class="audio-track-info">
@@ -789,9 +811,12 @@ body, html {
       </div>
     </div>
     <audio id="audio-player" src="shree_suktam_female.mp3" preload="auto"></audio>
+
+    <!-- Live Microphone Audio Chanting Reactivity -->
+    <button class="btn-mic" id="btn-mic" onclick="toggleLiveMic()" title="Chant 'OM' or 'SHREEM' to pulse sacred geometry">🎙️ MIC</button>
   </div>
 
-  <!-- Speed & Direction -->
+  <!-- Speed & Direction (Active in Canvas / 3D Mode) -->
   <div class="dock-speed-item" id="dock-speed-ctrl">
     <span class="dock-label">SPEED:</span>
     <input type="range" id="speed-slider" min="0" max="30" value="8" step="1" oninput="updateSpeed(this.value)">
@@ -1032,9 +1057,9 @@ body, html {
 
 <script>
 /* ==========================================================================
-   APP STATE & 60FPS LIVING CANVAS ENGINE
+   APP STATE & 100% PERFECT LIVING ENGINE
    ========================================================================== */
-let engineMode = 'canvas'; // 'canvas' or 'gif'
+let engineMode = 'gif'; // Default Hero: 'gif' (Pure 60FPS Ray-traced Loop - ZERO Wobble!)
 let currentVisual = 'pushin'; // ONLY 'pushin' (Last) or 'pinnacle' (Second Last)
 let rotAngle = 0;
 let rotSpeed = 0.008;
@@ -1050,8 +1075,10 @@ const previewFrame = document.getElementById('preview-frame');
 const ambientBackdrop = document.getElementById('ambient-backdrop');
 const mainTopNav = document.getElementById('main-top-nav');
 const mainBottomDock = document.getElementById('main-bottom-dock');
-const btnModeCanvas = document.getElementById('btn-mode-canvas');
 const btnModeGif = document.getElementById('btn-mode-gif');
+const btnMode3D = document.getElementById('btn-mode-3d');
+const btnModeCanvas = document.getElementById('btn-mode-canvas');
+const btnModeSlides = document.getElementById('btn-mode-slides');
 const speedVal = document.getElementById('speed-val');
 const btnReverse = document.getElementById('btn-reverse');
 const btnResonance = document.getElementById('btn-resonance');
@@ -1059,6 +1086,10 @@ const btnAllRotation = document.getElementById('btn-all-rotation');
 const btnFitMode = document.getElementById('btn-fit-mode');
 const scriptureDrawer = document.getElementById('scripture-drawer');
 const matrixDrawer = document.getElementById('matrix-drawer');
+const imgPushin = document.getElementById('img-pushin');
+const imgPinnacle = document.getElementById('img-pinnacle');
+const frame3D = document.getElementById('frame-3d');
+const frameSlides = document.getElementById('frame-slides');
 
 function toggleScriptureDrawer() {
   scriptureDrawer.classList.toggle('open');
@@ -1074,7 +1105,7 @@ function toggleFitMode() {
   previewFrame.classList.toggle('cover-mode', isCoverMode);
   if (btnFitMode) {
     btnFitMode.textContent = isCoverMode ? '📺 COVER SCREEN' : '📱 VERTICAL FIT (9:16)';
-    btnFitMode.style.borderColor = isCoverMode ? 'var(--cyan-primary)' : 'rgba(255, 215, 0, 0.3)';
+    btnFitMode.style.borderColor = isCoverMode ? 'var(--cyan-primary)' : 'rgba(255, 215, 0, 0.32)';
   }
 }
 
@@ -1145,6 +1176,9 @@ function toggleTunnelZoom() {
     btnMatrix.classList.toggle('active', tunnelZoomActive);
     btnMatrix.textContent = tunnelZoomActive ? 'ACTIVE' : 'ACTIVATE';
   }
+  if (tunnelZoomActive && engineMode !== 'canvas') {
+    setEngineMode('canvas');
+  }
 }
 
 // Lossless 60FPS Video Recorder
@@ -1154,6 +1188,8 @@ let isRecording = false;
 
 function recordCanvasLoop(durationSec = 6) {
   if (isRecording) return;
+  if (engineMode !== 'canvas') setEngineMode('canvas');
+
   const stream = sacredCanvas.captureStream(60);
   let mimeType = 'video/webm;codecs=vp9';
   if (!MediaRecorder.isTypeSupported(mimeType)) {
@@ -1204,111 +1240,44 @@ function toggleAllRotation() {
   }
 }
 
+/* Engine Mode Handler */
 function setEngineMode(mode) {
   engineMode = mode;
-  const imgPushin = document.getElementById('img-pushin');
-  const imgPinnacle = document.getElementById('img-pinnacle');
-  const vidUservid = document.getElementById('vid-uservid');
-  const vidFlight = document.getElementById('vid-flight');
-  const frame3D = document.getElementById('frame-3d');
-  const frameSlides = document.getElementById('frame-slides');
-  const btnMode3D = document.getElementById('btn-mode-3d');
-  const btnModeSlides = document.getElementById('btn-mode-slides');
+  [btnModeGif, btnMode3D, btnModeCanvas, btnModeSlides].forEach(b => { if (b) b.classList.remove('active'); });
 
-  function hideAllHeroMedia() {
+  function hideAll() {
     sacredCanvas.style.display = 'none';
     if (frame3D) frame3D.style.display = 'none';
     if (frameSlides) frameSlides.style.display = 'none';
     if (imgPushin) imgPushin.style.display = 'none';
     if (imgPinnacle) imgPinnacle.style.display = 'none';
-    if (vidUservid) {
-      vidUservid.pause();
-      vidUservid.style.display = 'none';
-    }
-    if (vidFlight) {
-      vidFlight.pause();
-      vidFlight.style.display = 'none';
-    }
   }
 
-  if (currentVisual === 'uservid') {
-    hideAllHeroMedia();
-    btnModeCanvas.classList.remove('active');
-    btnModeGif.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.remove('active');
-    if (vidUservid) {
-      vidUservid.style.display = 'block';
-      vidUservid.play().catch(e => {});
-    }
-    return;
-  }
+  hideAll();
 
-  if (currentVisual === 'flight') {
-    hideAllHeroMedia();
-    btnModeCanvas.classList.remove('active');
-    btnModeGif.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.remove('active');
-    if (vidFlight) {
-      vidFlight.style.display = 'block';
-      vidFlight.play().catch(e => {});
-    }
-    return;
-  }
-
-  const previewFrame = document.getElementById('preview-frame');
-
-  if (mode === '3d') {
-    if (previewFrame) previewFrame.classList.add('cover-mode');
-    btnModeCanvas.classList.remove('active');
-    btnModeGif.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.add('active');
-    hideAllHeroMedia();
+  if (mode === 'gif') {
+    btnModeGif.classList.add('active');
+    if (currentVisual === 'pushin' && imgPushin) imgPushin.style.display = 'block';
+    else if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
+  } else if (mode === '3d') {
+    btnMode3D.classList.add('active');
     if (frame3D) {
       if (!frame3D.src || frame3D.src === 'about:blank' || frame3D.src === window.location.href) {
         frame3D.src = frame3D.getAttribute('data-src') || 'infinite_dimension.html';
       }
       frame3D.style.display = 'block';
     }
-    return;
-  }
-
-  if (mode === 'slides') {
-    if (previewFrame) previewFrame.classList.add('cover-mode');
-    btnModeCanvas.classList.remove('active');
-    btnModeGif.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.add('active');
-    hideAllHeroMedia();
+  } else if (mode === 'canvas') {
+    btnModeCanvas.classList.add('active');
+    sacredCanvas.style.display = 'block';
+  } else if (mode === 'slides') {
+    btnModeSlides.classList.add('active');
     if (frameSlides) {
       if (!frameSlides.src || frameSlides.src === 'about:blank' || frameSlides.src === window.location.href) {
         frameSlides.src = frameSlides.getAttribute('data-src') || 'slides.html';
       }
       frameSlides.style.display = 'block';
     }
-    return;
-  }
-
-  if (mode === 'canvas') {
-    if (previewFrame) previewFrame.classList.remove('cover-mode');
-    btnModeCanvas.classList.add('active');
-    btnModeGif.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.remove('active');
-    hideAllHeroMedia();
-    sacredCanvas.style.display = 'block';
-  } else {
-    if (previewFrame) previewFrame.classList.remove('cover-mode');
-    btnModeGif.classList.add('active');
-    btnModeCanvas.classList.remove('active');
-    if (btnMode3D) btnMode3D.classList.remove('active');
-    if (btnModeSlides) btnModeSlides.classList.remove('active');
-    hideAllHeroMedia();
-
-    if (currentVisual === 'pushin' && imgPushin) imgPushin.style.display = 'block';
-    else if (currentVisual === 'pinnacle' && imgPinnacle) imgPinnacle.style.display = 'block';
   }
 }
 
@@ -1327,7 +1296,7 @@ function toggleAudioResonance() {
   btnResonance.classList.toggle('active', resonanceEnabled);
 }
 
-/* Master Visual Switcher */
+/* Master Visual Switcher (STRICTLY THE 2 MASTER DESIGNS ONLY) */
 function switchVisual(type) {
   currentVisual = type;
   document.querySelectorAll('.edition-pills .pill-btn').forEach(b => b.classList.remove('active'));
@@ -1335,63 +1304,6 @@ function switchVisual(type) {
   if (activeTab) activeTab.classList.add('active');
 
   const downloadBtn = document.getElementById('download-current-btn');
-  const vidUservid = document.getElementById('vid-uservid');
-  const vidFlight = document.getElementById('vid-flight');
-  const frame3D = document.getElementById('frame-3d');
-  const frameSlides = document.getElementById('frame-slides');
-  const imgPushin = document.getElementById('img-pushin');
-  const imgPinnacle = document.getElementById('img-pinnacle');
-
-  if (type === 'flight') {
-    if (downloadBtn) {
-      downloadBtn.href = 'shree_chakra_cinematic_flight.mp4';
-      downloadBtn.setAttribute('download', 'shree_chakra_cinematic_flight.mp4');
-    }
-    sacredCanvas.style.display = 'none';
-    if (frame3D) frame3D.style.display = 'none';
-    if (frameSlides) frameSlides.style.display = 'none';
-    if (imgPushin) imgPushin.style.display = 'none';
-    if (imgPinnacle) imgPinnacle.style.display = 'none';
-    if (vidUservid) {
-      vidUservid.pause();
-      vidUservid.style.display = 'none';
-    }
-    if (vidFlight) {
-      vidFlight.style.display = 'block';
-      vidFlight.play().catch(e => {});
-    }
-    return;
-  }
-
-  if (type === 'uservid') {
-    if (downloadBtn) {
-      downloadBtn.href = 'user_google_vids.mp4';
-      downloadBtn.setAttribute('download', 'user_google_vids.mp4');
-    }
-    sacredCanvas.style.display = 'none';
-    if (frame3D) frame3D.style.display = 'none';
-    if (frameSlides) frameSlides.style.display = 'none';
-    if (imgPushin) imgPushin.style.display = 'none';
-    if (imgPinnacle) imgPinnacle.style.display = 'none';
-    if (vidFlight) {
-      vidFlight.pause();
-      vidFlight.style.display = 'none';
-    }
-    if (vidUservid) {
-      vidUservid.style.display = 'block';
-      vidUservid.play().catch(e => {});
-    }
-    return;
-  }
-
-  if (vidUservid) {
-    vidUservid.pause();
-    vidUservid.style.display = 'none';
-  }
-  if (vidFlight) {
-    vidFlight.pause();
-    vidFlight.style.display = 'none';
-  }
 
   if (type === 'pushin') {
     if (downloadBtn) {
@@ -1407,13 +1319,8 @@ function switchVisual(type) {
     if (ambientBackdrop) ambientBackdrop.src = 'shree_chakra_pinnacle_360.gif';
   }
 
-  if (engineMode === 'gif') {
-    setEngineMode('gif');
-  } else if (engineMode === '3d') {
-    setEngineMode('3d');
-  } else {
-    sacredCanvas.style.display = 'block';
-  }
+  // Reflect active media in hero stage
+  setEngineMode(engineMode);
 }
 
 /* Master visual configurations (ONLY the 2 Kept Designs) */
@@ -1561,14 +1468,19 @@ function initLayersFor(type) {
 initLayersFor('pushin');
 initLayersFor('pinnacle');
 
-// Audio Reactivity
+// Audio Reactivity & Live Microphone
 const audio = document.getElementById('audio-player');
 const btnPlayPause = document.getElementById('btn-play-pause');
 const audioSeek = document.getElementById('audio-seek');
 const timeCurrent = document.getElementById('time-current');
+const btnMic = document.getElementById('btn-mic');
+
 let audioCtxNode = null;
 let audioAnalyser = null;
 let audioFreqData = null;
+let micStream = null;
+let micSource = null;
+let isMicActive = false;
 
 function initAudioAnalyser() {
   if (audioAnalyser) return;
@@ -1585,6 +1497,41 @@ function initAudioAnalyser() {
     audioAnalyser.connect(audioCtxNode.destination);
   } catch (e) {
     console.log("Audio analyser note:", e);
+  }
+}
+
+// Live Microphone Chanting Reactive Engine
+async function toggleLiveMic() {
+  if (isMicActive) {
+    // Disable mic
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      micStream = null;
+    }
+    isMicActive = false;
+    btnMic.classList.remove('active');
+    btnMic.textContent = '🎙️ MIC';
+  } else {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtxNode) audioCtxNode = new AC();
+      if (audioCtxNode.state === 'suspended') await audioCtxNode.resume();
+
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      if (!audioAnalyser) {
+        audioAnalyser = audioCtxNode.createAnalyser();
+        audioAnalyser.fftSize = 64;
+        audioFreqData = new Uint8Array(audioAnalyser.frequencyBinCount);
+      }
+      micSource = audioCtxNode.createMediaStreamSource(micStream);
+      micSource.connect(audioAnalyser);
+      isMicActive = true;
+      btnMic.classList.add('active');
+      btnMic.textContent = '🔴 CHANTING';
+    } catch(err) {
+      console.warn("Microphone access denied or unavailable:", err);
+      alert("Microphone permission requested for sacred chanting reactivity. Please allow audio access in your browser.");
+    }
   }
 }
 
@@ -1666,6 +1613,21 @@ window.addEventListener('keydown', (e) => {
 /* 60FPS Living Animation Loop */
 function renderLoop(time) {
   requestAnimationFrame(renderLoop);
+
+  // Measure audio / chanting resonance
+  let energy = 0;
+  if (resonanceEnabled && audioAnalyser && (!audio.paused || isMicActive)) {
+    audioAnalyser.getByteFrequencyData(audioFreqData);
+    let sum = 0;
+    for (let i = 0; i < 8; i++) sum += audioFreqData[i];
+    energy = sum / (8 * 255.0);
+
+    // Pulse ambient aura with chanting volume
+    if (ambientBackdrop) {
+      ambientBackdrop.style.filter = `blur(75px) brightness(${0.38 + energy * 0.4}) saturate(${2.2 + energy * 1.5})`;
+    }
+  }
+
   if (engineMode !== 'canvas') return;
 
   rotAngle += rotSpeed * rotDirection;
@@ -1696,15 +1658,10 @@ function renderLoop(time) {
 
   // 2. Audio Resonance & Organic Breathing
   let breath = 1.0;
-  let energy = 0;
-  if (resonanceEnabled && audioAnalyser && !audio.paused) {
-    audioAnalyser.getByteFrequencyData(audioFreqData);
-    let sum = 0;
-    for (let i = 0; i < 8; i++) sum += audioFreqData[i];
-    energy = sum / (8 * 255.0);
-    breath += energy * 0.035;
+  if (resonanceEnabled && (energy > 0)) {
+    breath += energy * 0.045;
   } else {
-    breath += Math.sin(time * 0.002) * 0.01;
+    breath += Math.sin(time * 0.002) * 0.012;
   }
 
   // 3. Multi-Layer 360 Rotation or Circle Only with Granular Layer Matrix
